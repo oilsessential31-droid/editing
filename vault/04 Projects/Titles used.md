@@ -18,3 +18,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - We hit a $100,000 Ohtani redemption 😳 (Card42-duo, Ohtani x Yamamoto dual patch auto)
 - "Don't you DARE"… then a $50K card hit 😳 (Card42-judge, Aaron Judge patch auto 1/1)
 - A customer hit a $50K card in our FREE box 😱 (Card42-free, Kon Knueppel super 1/1)
+- He said Matthew Dellavedova with a straight face 💀 (J41-goat-cold)
+- Ask a QB about basketball and this happens 💀 (J41-goat-ask)
+- You could feel the tension after this GOAT pick 💀 (J41-goat-tension)
+- POV: you ask an NFL QB who the NBA GOAT is 💀 (J41-goat-pov)

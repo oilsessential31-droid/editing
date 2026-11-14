@@ -1,0 +1,222 @@
+[
+ {
+  "id": "goat-cold",
+  "src": "b41/goat.mp4",
+  "segs": [
+   [
+    13100,
+    15000
+   ],
+   [
+    0,
+    1800
+   ],
+   [
+    2200,
+    8600
+   ],
+   [
+    12900,
+    18750
+   ]
+  ],
+  "top": "He said Matthew Dellavedova with a straight face",
+  "green": [
+   13840,
+   3280,
+   6640
+  ],
+  "red": [
+   14960
+  ],
+  "strobeSegs": [
+   1,
+   3
+  ],
+  "fix": {
+   "Del": "Dellavedova",
+   "Vadova": "",
+   "goat": "GOAT"
+  },
+  "colors": {
+   "GOAT": "#58EE28",
+   "Matthew": "#F9FC35",
+   "Dellavedova": "#58EE28",
+   "tension": "#21F5E6",
+   "Greatest": "#F9FC35",
+   "NBA": "#21F5E6"
+  },
+  "music": {
+   "file": "blue-yung-kai.mp3",
+   "beat": 37240
+  },
+  "cut": {
+   "file": "della.png",
+   "at": 13840,
+   "to": 15000
+  }
+ },
+ {
+  "id": "goat-ask",
+  "src": "b41/goat.mp4",
+  "segs": [
+   [
+    0,
+    1800
+   ],
+   [
+    2200,
+    7500
+   ],
+   [
+    7500,
+    10000
+   ],
+   [
+    12900,
+    18750
+   ]
+  ],
+  "top": "Ask a QB about basketball and this happens",
+  "green": [
+   3280,
+   13840
+  ],
+  "red": [
+   14960
+  ],
+  "strobeSegs": [
+   3
+  ],
+  "fix": {
+   "Del": "Dellavedova",
+   "Vadova": "",
+   "goat": "GOAT"
+  },
+  "colors": {
+   "GOAT": "#58EE28",
+   "Matthew": "#F9FC35",
+   "Dellavedova": "#58EE28",
+   "tension": "#21F5E6",
+   "Greatest": "#F9FC35",
+   "NBA": "#21F5E6"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "beat": 42050
+  },
+  "cut": {
+   "file": "della.png",
+   "at": 13840,
+   "to": 16500
+  }
+ },
+ {
+  "id": "goat-tension",
+  "src": "b41/goat.mp4",
+  "segs": [
+   [
+    17000,
+    18750
+   ],
+   [
+    0,
+    1800
+   ],
+   [
+    2200,
+    10000
+   ],
+   [
+    13000,
+    17000
+   ]
+  ],
+  "top": "You could feel the tension after this GOAT pick",
+  "green": [
+   18160,
+   3280,
+   13840
+  ],
+  "red": [
+   14960
+  ],
+  "strobeSegs": [
+   1,
+   3
+  ],
+  "fix": {
+   "Del": "Dellavedova",
+   "Vadova": "",
+   "goat": "GOAT"
+  },
+  "colors": {
+   "GOAT": "#58EE28",
+   "Matthew": "#F9FC35",
+   "Dellavedova": "#58EE28",
+   "tension": "#21F5E6",
+   "Greatest": "#F9FC35",
+   "NBA": "#21F5E6"
+  },
+  "music": {
+   "file": "joyful-chess-slowed.mp3",
+   "beat": 84700
+  }
+ },
+ {
+  "id": "goat-pov",
+  "src": "b41/goat.mp4",
+  "segs": [
+   [
+    0,
+    1800
+   ],
+   [
+    2200,
+    7500
+   ],
+   [
+    7500,
+    11000
+   ],
+   [
+    12900,
+    18750
+   ]
+  ],
+  "top": "POV: you ask an NFL QB who the NBA GOAT is",
+  "green": [
+   3280,
+   5700,
+   13840
+  ],
+  "red": [
+   14960
+  ],
+  "strobeSegs": [
+   3
+  ],
+  "fix": {
+   "Del": "Dellavedova",
+   "Vadova": "",
+   "goat": "GOAT"
+  },
+  "colors": {
+   "GOAT": "#58EE28",
+   "Matthew": "#F9FC35",
+   "Dellavedova": "#58EE28",
+   "tension": "#21F5E6",
+   "Greatest": "#F9FC35",
+   "NBA": "#21F5E6"
+  },
+  "music": {
+   "file": "du-bist-gut-genug.mp3",
+   "beat": 30000
+  },
+  "cut": {
+   "file": "lebron.png",
+   "at": 5700,
+   "to": 7400
+  }
+ }
+]
