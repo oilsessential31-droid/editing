@@ -15,3 +15,6 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - We pulled a $200,000 card on release day 😳 (Card42-dart, Jaxson Dart Black Finite 1/1)
 - The craziest guessing game for a $100K card 😱 (Card42-curry, Steph Curry Papa 1/1)
 - They thought it was over… then THIS shield hit 😱 (Card42-shield, Trevor Lawrence NFL shield auto)
+- We hit a $100,000 Ohtani redemption 😳 (Card42-duo, Ohtani x Yamamoto dual patch auto)
+- "Don't you DARE"… then a $50K card hit 😳 (Card42-judge, Aaron Judge patch auto 1/1)
+- A customer hit a $50K card in our FREE box 😱 (Card42-free, Kon Knueppel super 1/1)
