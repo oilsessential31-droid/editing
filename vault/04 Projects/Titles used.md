@@ -22,3 +22,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Ask a QB about basketball and this happens 💀 (J41-goat-ask)
 - You could feel the tension after this GOAT pick 💀 (J41-goat-tension)
 - POV: you ask an NFL QB who the NBA GOAT is 💀 (J41-goat-pov)
+- His NBA GOAT isn't LeBron… the pack disagreed 💀 (Combo44-lebron)
+- Pulled the WRONG Josh Allen… then the real one hit 😭 (Combo44-josh)
+- He reads defenses for a living… then his shield auto hit 😱 (Combo44-shield)
+- Asked his dream golf partner… then handed him THIS 💀 (Combo44-tiger)

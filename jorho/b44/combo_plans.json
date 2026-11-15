@@ -1,0 +1,312 @@
+[
+ {
+  "id": "lebron",
+  "top": "His NBA GOAT isn't LeBron\u2026 the pack disagreed",
+  "emoji": "1f480",
+  "clips": [
+   {
+    "src": "b44/goat.mp4",
+    "a": 2200,
+    "b": 7500,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/goat.mp4",
+    "a": 12900,
+    "b": 16000,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/lebron.mp4",
+    "a": 12000,
+    "b": 18000,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/lebron.mp4",
+    "a": 23500,
+    "b": 28500,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 3,
+   "at": 25000,
+   "still": "b44/card_lebron.png",
+   "name": "LEBRON JAMES",
+   "sub": "LOGOMAN 1/1 \u00b7 $350,000"
+  },
+  "music": {
+   "file": "blue-yung-kai.mp3",
+   "from": 30000,
+   "level": 0.14
+  },
+  "fix": {
+   "Del": "Dellavedova",
+   "Vadova": "",
+   "goat": "GOAT",
+   "fucking": "f*cking",
+   "101": "1/1",
+   "Heinz": "Hines",
+   "-stamps": "snaps",
+   "shit": "sh*t",
+   "for": "four",
+   "Smanky": "",
+   "Snelly": "",
+   "stamps": "snaps"
+  },
+  "colors": {
+   "GOAT": "#58EE28",
+   "LeBron": "#F9FC35",
+   "Dellavedova": "#58EE28",
+   "Josh": "#F9FC35",
+   "Allen": "#F9FC35",
+   "Hines": "#58EE28",
+   "Tiger": "#F9FC35",
+   "golf": "#58EE28",
+   "snaps": "#58EE28",
+   "open": "#F9FC35",
+   "1/1": "#58EE28"
+  }
+ },
+ {
+  "id": "josh",
+  "top": "Pulled the WRONG Josh Allen\u2026 then the real one hit",
+  "emoji": "1f62d",
+  "clips": [
+   {
+    "src": "b44/teammate.mp4",
+    "a": 11500,
+    "b": 13150,
+    "kind": "pod",
+    "x": 55
+   },
+   {
+    "src": "b44/teammate.mp4",
+    "a": 19100,
+    "b": 25750,
+    "kind": "pod",
+    "x": 55
+   },
+   {
+    "src": "b44/josh.mp4",
+    "a": 140000,
+    "b": 147000,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/josh.mp4",
+    "a": 149000,
+    "b": 153000,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 3,
+   "at": 149800,
+   "still": "b44/card_josh.png",
+   "name": "JOSH ALLEN",
+   "sub": "KAIJU \u00b7 $15,000"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 35000,
+   "level": 0.14
+  },
+  "fix": {
+   "Del": "Dellavedova",
+   "Vadova": "",
+   "goat": "GOAT",
+   "fucking": "f*cking",
+   "101": "1/1",
+   "Heinz": "Hines",
+   "-stamps": "snaps",
+   "shit": "sh*t",
+   "for": "four",
+   "Smanky": "",
+   "Snelly": "",
+   "stamps": "snaps"
+  },
+  "colors": {
+   "GOAT": "#58EE28",
+   "LeBron": "#F9FC35",
+   "Dellavedova": "#58EE28",
+   "Josh": "#F9FC35",
+   "Allen": "#F9FC35",
+   "Hines": "#58EE28",
+   "Tiger": "#F9FC35",
+   "golf": "#58EE28",
+   "snaps": "#58EE28",
+   "open": "#F9FC35",
+   "1/1": "#58EE28"
+  }
+ },
+ {
+  "id": "shield",
+  "top": "He reads defenses for a living\u2026 then his shield auto hit",
+  "emoji": "1f631",
+  "clips": [
+   {
+    "src": "b44/r3.mp4",
+    "a": 0,
+    "b": 5800,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/r3.mp4",
+    "a": 13100,
+    "b": 17400,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/shield.mp4",
+    "a": 14800,
+    "b": 17400,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/shield.mp4",
+    "a": 19500,
+    "b": 23500,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/shield.mp4",
+    "a": 27600,
+    "b": 31800,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 4,
+   "at": 29000,
+   "still": "b44/card_shield.png",
+   "name": "TREVOR LAWRENCE",
+   "sub": "NFL SHIELD AUTO \u00b7 $40K\u2013$100K"
+  },
+  "music": {
+   "file": "acido-iii.mp3",
+   "from": 20000,
+   "level": 0.14
+  },
+  "fix": {
+   "Del": "Dellavedova",
+   "Vadova": "",
+   "goat": "GOAT",
+   "fucking": "f*cking",
+   "101": "1/1",
+   "Heinz": "Hines",
+   "-stamps": "snaps",
+   "shit": "sh*t",
+   "for": "four",
+   "Smanky": "",
+   "Snelly": "",
+   "stamps": "snaps"
+  },
+  "colors": {
+   "GOAT": "#58EE28",
+   "LeBron": "#F9FC35",
+   "Dellavedova": "#58EE28",
+   "Josh": "#F9FC35",
+   "Allen": "#F9FC35",
+   "Hines": "#58EE28",
+   "Tiger": "#F9FC35",
+   "golf": "#58EE28",
+   "snaps": "#58EE28",
+   "open": "#F9FC35",
+   "1/1": "#58EE28"
+  }
+ },
+ {
+  "id": "tiger",
+  "top": "Asked his dream golf partner\u2026 then handed him THIS",
+  "emoji": "1f480",
+  "clips": [
+   {
+    "src": "b44/r5.mp4",
+    "a": 11200,
+    "b": 13700,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/r5.mp4",
+    "a": 17100,
+    "b": 18500,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/r5.mp4",
+    "a": 45100,
+    "b": 48300,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/r5.mp4",
+    "a": 50450,
+    "b": 53400,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/r9.mp4",
+    "a": 2600,
+    "b": 11100,
+    "kind": "pod",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 4,
+   "at": 6620,
+   "still": "b44/card_tiger.png",
+   "name": "TIGER WOODS",
+   "sub": "GAME-WORN PATCH AUTO \u00b7 9.5"
+  },
+  "music": {
+   "file": "joyful-chess-slowed.mp3",
+   "from": 84700,
+   "level": 0.14
+  },
+  "fix": {
+   "Del": "Dellavedova",
+   "Vadova": "",
+   "goat": "GOAT",
+   "fucking": "f*cking",
+   "101": "1/1",
+   "Heinz": "Hines",
+   "-stamps": "snaps",
+   "shit": "sh*t",
+   "for": "four",
+   "Smanky": "",
+   "Snelly": "",
+   "stamps": "snaps"
+  },
+  "colors": {
+   "GOAT": "#58EE28",
+   "LeBron": "#F9FC35",
+   "Dellavedova": "#58EE28",
+   "Josh": "#F9FC35",
+   "Allen": "#F9FC35",
+   "Hines": "#58EE28",
+   "Tiger": "#F9FC35",
+   "golf": "#58EE28",
+   "snaps": "#58EE28",
+   "open": "#F9FC35",
+   "1/1": "#58EE28"
+  }
+ }
+]
