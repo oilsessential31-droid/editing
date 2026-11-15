@@ -35,3 +35,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - A nice signature is a BIG deal… then two legends hit on one card 😳 (Combo44-jj, row 4 + Jeter x Judge dual auto /5 redemption)
 - Why receivers get WIDE open… then Mahomes hit 🔥 (Combo44-mahomes, row 7 76-86 s + Mahomes Magic Cards /10)
 - How an NFL game plan really works… then LeBron hit 🔥 (Combo44-lebron2, row 1 36-45 s + LeBron Flawless patch)
+- We pulled the GOAT on stream 😳 (Card42-messi, Messi superfractor 1/1)
+- Pulled from the back… in a FREE break 😱 (Card42-jokic, Jokic Glass Masters 1/1)
+- TWO 1/1s in the same box 😱 (Card42-twopapa, double Papa + red /5)
+- "Show us a nice forehead…" then a $44K card 😳 (Card42-ace, Ace Bailey Papa 1/1)

@@ -1,0 +1,231 @@
+[
+ {
+  "id": "messi",
+  "src": "b42/messi.mp4",
+  "segs": [
+   [
+    9300,
+    11400
+   ],
+   [
+    0,
+    14700
+   ]
+  ],
+  "fix": {
+   "101": "1/1",
+   "shit": "sh*t",
+   "-on": "",
+   "-one.": "",
+   "-one": "",
+   "-for": "",
+   "-two.": "",
+   "-two": "",
+   "Casparic": "",
+   "asparagus": "",
+   "pee": "",
+   "Coliseum": "",
+   "rat": "",
+   "cheese": ""
+  },
+  "banner": [
+   {
+    "t": "We pulled the "
+   },
+   {
+    "t": "GOAT",
+    "c": "#58EE28"
+   },
+   {
+    "t": " on stream"
+   }
+  ],
+  "emoji": "1f633",
+  "bannerY": 600,
+  "capY": 1000,
+  "reveal": 11000,
+  "player": "LIONEL MESSI",
+  "parallel": "SUPERFRACTOR 1/1",
+  "price": "$8K\u2013$30K",
+  "music": {
+   "file": "acido.mp3",
+   "from": 25000,
+   "level": 0.15
+  }
+ },
+ {
+  "id": "jokic",
+  "src": "b42/jokic.mp4",
+  "segs": [
+   [
+    21000,
+    23000
+   ],
+   [
+    0,
+    8500
+   ],
+   [
+    11400,
+    24500
+   ]
+  ],
+  "fix": {
+   "101": "1/1",
+   "shit": "sh*t",
+   "-on": "",
+   "-one.": "",
+   "-one": "",
+   "-for": "",
+   "-two.": "",
+   "-two": "",
+   "Casparic": "",
+   "asparagus": "",
+   "pee": "",
+   "Coliseum": "",
+   "rat": "",
+   "cheese": ""
+  },
+  "banner": [
+   {
+    "t": "Pulled from the back\u2026 in a "
+   },
+   {
+    "t": "FREE",
+    "c": "#FF2A2A"
+   },
+   {
+    "t": " break"
+   }
+  ],
+  "emoji": "1f631",
+  "bannerY": 600,
+  "capY": 1000,
+  "reveal": 21500,
+  "player": "NIKOLA JOKIC",
+  "parallel": "GLASS MASTERS 1/1",
+  "price": "$15K\u2013$30K",
+  "music": {
+   "file": "acido-iii.mp3",
+   "from": 25000,
+   "level": 0.15
+  }
+ },
+ {
+  "id": "twopapa",
+  "src": "b42/twopapa.mp4",
+  "segs": [
+   [
+    46800,
+    49900
+   ],
+   [
+    29600,
+    46000
+   ]
+  ],
+  "fix": {
+   "101": "1/1",
+   "shit": "sh*t",
+   "-on": "",
+   "-one.": "",
+   "-one": "",
+   "-for": "",
+   "-two.": "",
+   "-two": "",
+   "Casparic": "",
+   "asparagus": "",
+   "pee": "",
+   "Coliseum": "",
+   "rat": "",
+   "cheese": ""
+  },
+  "banner": [
+   {
+    "t": "TWO",
+    "c": "#FF2A2A"
+   },
+   {
+    "t": " 1/1s in the "
+   },
+   {
+    "t": "same box",
+    "c": "#58EE28"
+   }
+  ],
+  "emoji": "1f631",
+  "bannerY": 620,
+  "capY": 1000,
+  "reveal": 31700,
+  "player": "DOUBLE PAPA",
+  "parallel": "+ RED /5 SAME BOX",
+  "price": "$15,000+",
+  "music": {
+   "file": "acido_1e6rXyW.mp3",
+   "from": 25000,
+   "level": 0.15
+  }
+ },
+ {
+  "id": "ace",
+  "src": "b42/ace.mp4",
+  "segs": [
+   [
+    89300,
+    92000
+   ],
+   [
+    41700,
+    48000
+   ],
+   [
+    66700,
+    73000
+   ],
+   [
+    93000,
+    97000
+   ]
+  ],
+  "fix": {
+   "101": "1/1",
+   "shit": "sh*t",
+   "-on": "",
+   "-one.": "",
+   "-one": "",
+   "-for": "",
+   "-two.": "",
+   "-two": "",
+   "Casparic": "",
+   "asparagus": "",
+   "pee": "",
+   "Coliseum": "",
+   "rat": "",
+   "cheese": ""
+  },
+  "banner": [
+   {
+    "t": "\"Show us a nice forehead\u2026\" then a "
+   },
+   {
+    "t": "$44K",
+    "c": "#58EE28"
+   },
+   {
+    "t": " card"
+   }
+  ],
+  "emoji": "1f633",
+  "bannerY": 620,
+  "capY": 1000,
+  "reveal": 72300,
+  "player": "ACE BAILEY",
+  "parallel": "PAPA AUTO 1/1",
+  "price": "$40,000+",
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 25000,
+   "level": 0.15
+  }
+ }
+]
