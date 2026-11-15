@@ -1,0 +1,325 @@
+[
+ {
+  "id": "caleb",
+  "top": "He taught himself to throw LEFT\u2026 then this QB 1/1 hit",
+  "emoji": "1f631",
+  "clips": [
+   {
+    "src": "b44/r6.mp4",
+    "a": 32100,
+    "b": 39300,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/r6.mp4",
+    "a": 45000,
+    "b": 50700,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/caleb.mp4",
+    "a": 13500,
+    "b": 19500,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/caleb.mp4",
+    "a": 55500,
+    "b": 60000,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 3,
+   "at": 57000,
+   "still": "b44/card5_caleb.png",
+   "name": "CALEB WILLIAMS",
+   "sub": "PAPA 1/1 \u00b7 $20K\u2013$30K"
+  },
+  "music": {
+   "file": "acido-iii.mp3",
+   "from": 40000,
+   "level": 0.14
+  },
+  "fix": {
+   "101": "1/1",
+   "Jock": "Judge",
+   "-cart": "card",
+   "2": "",
+   ",000": "$2,000",
+   "Lebron": "LeBron",
+   "edge": "Edge",
+   "comb": "combe"
+  },
+  "colors": {
+   "left": "#58EE28",
+   "right": "#F9FC35",
+   "million": "#58EE28",
+   "1/1": "#58EE28",
+   "signature": "#F9FC35",
+   "beautiful": "#58EE28",
+   "Jeter": "#F9FC35",
+   "Judge": "#F9FC35",
+   "open": "#58EE28",
+   "Mahomes": "#F9FC35",
+   "LeBron": "#F9FC35",
+   "formation": "#58EE28",
+   "motion": "#58EE28",
+   "plays": "#58EE28"
+  }
+ },
+ {
+  "id": "curry",
+  "top": "A 1/1 can be worth up to a MILLION\u2026 then this 1/1 hit",
+  "emoji": "1f631",
+  "clips": [
+   {
+    "src": "b44/r8.mp4",
+    "a": 72400,
+    "b": 81000,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/curry.mp4",
+    "a": 7000,
+    "b": 12600,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/curry.mp4",
+    "a": 27200,
+    "b": 32000,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 2,
+   "at": 29600,
+   "still": "b44/card5_curry.png",
+   "name": "STEPH CURRY",
+   "sub": "BLACK FINISHERS 1/1 \u00b7 $10K\u2013$35K"
+  },
+  "music": {
+   "file": "blue-yung-kai.mp3",
+   "from": 45000,
+   "level": 0.14
+  },
+  "fix": {
+   "101": "1/1",
+   "Jock": "Judge",
+   "-cart": "card",
+   "2": "",
+   ",000": "$2,000",
+   "Lebron": "LeBron",
+   "edge": "Edge",
+   "comb": "combe"
+  },
+  "colors": {
+   "left": "#58EE28",
+   "right": "#F9FC35",
+   "million": "#58EE28",
+   "1/1": "#58EE28",
+   "signature": "#F9FC35",
+   "beautiful": "#58EE28",
+   "Jeter": "#F9FC35",
+   "Judge": "#F9FC35",
+   "open": "#58EE28",
+   "Mahomes": "#F9FC35",
+   "LeBron": "#F9FC35",
+   "formation": "#58EE28",
+   "motion": "#58EE28",
+   "plays": "#58EE28"
+  }
+ },
+ {
+  "id": "jj",
+  "top": "A nice signature is a BIG deal\u2026 then two legends hit on one card",
+  "emoji": "1f633",
+  "clips": [
+   {
+    "src": "b44/r4.mp4",
+    "a": 20600,
+    "b": 25300,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/r4.mp4",
+    "a": 33900,
+    "b": 40500,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/jj.mp4",
+    "a": 43500,
+    "b": 54600,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 2,
+   "at": 52400,
+   "still": "b44/card5_jj.png",
+   "name": "JETER x JUDGE",
+   "sub": "DUAL ON-CARD AUTO /5 \u00b7 REDEMPTION"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 50000,
+   "level": 0.14
+  },
+  "fix": {
+   "101": "1/1",
+   "Jock": "Judge",
+   "-cart": "card",
+   "2": "",
+   ",000": "$2,000",
+   "Lebron": "LeBron",
+   "edge": "Edge",
+   "comb": "combe"
+  },
+  "colors": {
+   "left": "#58EE28",
+   "right": "#F9FC35",
+   "million": "#58EE28",
+   "1/1": "#58EE28",
+   "signature": "#F9FC35",
+   "beautiful": "#58EE28",
+   "Jeter": "#F9FC35",
+   "Judge": "#F9FC35",
+   "open": "#58EE28",
+   "Mahomes": "#F9FC35",
+   "LeBron": "#F9FC35",
+   "formation": "#58EE28",
+   "motion": "#58EE28",
+   "plays": "#58EE28"
+  }
+ },
+ {
+  "id": "mahomes",
+  "top": "Why receivers get WIDE open\u2026 then Mahomes hit",
+  "emoji": "1f525",
+  "clips": [
+   {
+    "src": "b44/r7.mp4",
+    "a": 76500,
+    "b": 86000,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/mahomes.mp4",
+    "a": 52300,
+    "b": 62500,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 1,
+   "at": 59300,
+   "still": "b44/card5_mahomes.png",
+   "name": "PATRICK MAHOMES",
+   "sub": "MAGIC CARDS \u00b7 NUMBERED /10"
+  },
+  "music": {
+   "file": "acido.mp3",
+   "from": 50000,
+   "level": 0.14
+  },
+  "fix": {
+   "101": "1/1",
+   "Jock": "Judge",
+   "-cart": "card",
+   "2": "",
+   ",000": "$2,000",
+   "Lebron": "LeBron",
+   "edge": "Edge",
+   "comb": "combe"
+  },
+  "colors": {
+   "left": "#58EE28",
+   "right": "#F9FC35",
+   "million": "#58EE28",
+   "1/1": "#58EE28",
+   "signature": "#F9FC35",
+   "beautiful": "#58EE28",
+   "Jeter": "#F9FC35",
+   "Judge": "#F9FC35",
+   "open": "#58EE28",
+   "Mahomes": "#F9FC35",
+   "LeBron": "#F9FC35",
+   "formation": "#58EE28",
+   "motion": "#58EE28",
+   "plays": "#58EE28"
+  }
+ },
+ {
+  "id": "lebron2",
+  "top": "How an NFL game plan really works\u2026 then LeBron hit",
+  "emoji": "1f525",
+  "clips": [
+   {
+    "src": "b44/r1.mp4",
+    "a": 36800,
+    "b": 45200,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/laundry.mp4",
+    "a": 17700,
+    "b": 28800,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 1,
+   "at": 25700,
+   "still": "b44/card5_laundry.png",
+   "name": "LEBRON JAMES",
+   "sub": "FLAWLESS PATCH \u00b7 $25K\u2013$35K"
+  },
+  "music": {
+   "file": "joyful-chess-slowed.mp3",
+   "from": 60000,
+   "level": 0.14
+  },
+  "fix": {
+   "101": "1/1",
+   "Jock": "Judge",
+   "-cart": "card",
+   "2": "",
+   ",000": "$2,000",
+   "Lebron": "LeBron",
+   "edge": "Edge",
+   "comb": "combe"
+  },
+  "colors": {
+   "left": "#58EE28",
+   "right": "#F9FC35",
+   "million": "#58EE28",
+   "1/1": "#58EE28",
+   "signature": "#F9FC35",
+   "beautiful": "#58EE28",
+   "Jeter": "#F9FC35",
+   "Judge": "#F9FC35",
+   "open": "#58EE28",
+   "Mahomes": "#F9FC35",
+   "LeBron": "#F9FC35",
+   "formation": "#58EE28",
+   "motion": "#58EE28",
+   "plays": "#58EE28"
+  }
+ }
+]

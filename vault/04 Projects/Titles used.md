@@ -30,3 +30,8 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Trevor rips National Treasures… chasing his OWN card 🔥 (Combo44-nt, row 16 first 90 s)
 - They made packs where EVERY card is Trevor 😭 (Combo44-tlaw, row 15 + Trevor Silver Prizm PSA 9)
 - When the QB says he would come back to rip with you 🔥 (Combo44-lair, row 12 + Mahomes Gold Kaboom)
+- He taught himself to throw LEFT… then this QB 1/1 hit 😱 (Combo44-caleb, row 6 0-53 s + Caleb Williams Papa 1/1)
+- A 1/1 can be worth up to a MILLION… then this 1/1 hit 😱 (Combo44-curry, row 8 72-81 s + Steph Curry black Finishers 1/1)
+- A nice signature is a BIG deal… then two legends hit on one card 😳 (Combo44-jj, row 4 + Jeter x Judge dual auto /5 redemption)
+- Why receivers get WIDE open… then Mahomes hit 🔥 (Combo44-mahomes, row 7 76-86 s + Mahomes Magic Cards /10)
+- How an NFL game plan really works… then LeBron hit 🔥 (Combo44-lebron2, row 1 36-45 s + LeBron Flawless patch)
