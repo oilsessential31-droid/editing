@@ -190,7 +190,7 @@ index 75d0c96..9af89be 100644
 +});
 diff --git a/src/jorho/combo.tsx b/src/jorho/combo.tsx
 new file mode 100644
-index 0000000..127b1af
+index 0000000..a718a03
 --- /dev/null
 +++ b/src/jorho/combo.tsx
 @@ -0,0 +1,86 @@
@@ -206,7 +206,7 @@ index 0000000..127b1af
 +type Clip = {src: string; a: number; b: number; kind: 'pod' | 'pull'; x?: number};
 +type W = {text: string; startMs: number};
 +export type ComboPlan = {id: string; top: string; emoji: string; clips: Clip[]; words: Record<string, W[]>; fix?: Record<string, string>;
-+  colors?: Record<string, string>; reveal: {clip: number; at: number; still: string; name: string; sub: string; hold?: number; top?: number};
++  colors?: Record<string, string>; reveal?: {clip: number; at: number; still: string; name: string; sub: string; hold?: number; top?: number};
 +  music: {file: string; from: number; level: number}};
 +
 +const MONT = 'Montserrat';
@@ -219,8 +219,8 @@ index 0000000..127b1af
 +  for (const c of p.clips) { outs.push(t); t += c.b - c.a; }
 +  const total = t;
 +  const o2 = (i: number, src: number) => outs[i] + src - p.clips[i].a;
-+  const R = o2(p.reveal.clip, p.reveal.at);
-+  const HOLD = p.reveal.hold ?? 2400;
++  const R = p.reveal ? o2(p.reveal.clip, p.reveal.at) : 1e9;
++  const HOLD = p.reveal?.hold ?? 2400;
 +  const cuts = outs.slice(1);
 +  const strobes = cuts.map((c) => c - STROBE_CUT);
 +  // captions: words of each clip mapped to output time
@@ -241,7 +241,7 @@ index 0000000..127b1af
 +    const pop = inReveal ? interpolate(k, [0, 6], [1.6, 1], clamp) : 1;
 +    const sh = inReveal && k < 12 ? (12 - k) * 2.5 : 0;
 +    const push = 1 + 0.06 * ((o - outs[i]) / Math.max(1, p.clips[i].b - p.clips[i].a));
-+    const rTop = p.reveal.top ?? (kind === 'pod' ? BOX_T : 560);
++    const rTop = p.reveal?.top ?? (kind === 'pod' ? BOX_T : 560);
 +    return <AbsoluteFill style={{background: 'black'}}>
 +      <AbsoluteFill style={{filter: strobe(o, strobes) || undefined}}>
 +        {p.clips.map((c, j) => (
@@ -262,19 +262,19 @@ index 0000000..127b1af
 +          {p.top}<Img src={staticFile(`emoji-ios/${p.emoji}.png`)} style={{width: 54, height: 54, verticalAlign: '-8px', marginLeft: 6}} />
 +        </div>
 +      </div>}
-+      {inReveal && <div style={{position: 'absolute', left: 0, top: rTop, width: 1080, bottom: kind === 'pod' ? 1920 - BOX_B : 0, overflow: 'hidden',
++      {inReveal && p.reveal && <div style={{position: 'absolute', left: 0, top: rTop, width: 1080, bottom: kind === 'pod' ? 1920 - BOX_B : 0, overflow: 'hidden',
 +        background: 'radial-gradient(circle at 50% 55%, #6BFF3A 0%, #1FB51F 55%, #0B6E12 100%)', transform: sh ? `translate(${Math.sin(k * 2.9) * sh}px, ${Math.cos(k * 3.3) * sh}px)` : undefined}}>
 +        <div style={{position: 'absolute', top: 28, width: 1080, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontSize: 84, color: 'white',
-+          WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textShadow: '0 6px 14px rgba(0,0,0,0.6)'}}>{p.reveal.name}</div>
-+        <Img src={staticFile(p.reveal.still)} style={{position: 'absolute', left: '50%', top: '54%', maxWidth: 900, maxHeight: kind === 'pod' ? 720 : 1000, minWidth: kind === 'pod' ? 860 : 560,
++          WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textShadow: '0 6px 14px rgba(0,0,0,0.6)'}}>{p.reveal?.name}</div>
++        <Img src={staticFile(p.reveal?.still ?? '')} style={{position: 'absolute', left: '50%', top: '54%', maxWidth: 900, maxHeight: kind === 'pod' ? 720 : 1000, minWidth: kind === 'pod' ? 860 : 560,
 +          transform: `translate(-50%, -50%) scale(${pop}) rotate(-2deg)`, border: '6px solid white', borderRadius: 14, boxShadow: '0 18px 40px rgba(0,0,0,0.55)'}} />
 +        <div style={{position: 'absolute', bottom: 34, width: 1080, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontSize: 58, color: '#FFF34A',
-+          WebkitTextStroke: '7px #000', paintOrder: 'stroke fill'}}>{p.reveal.sub}</div>
++          WebkitTextStroke: '7px #000', paintOrder: 'stroke fill'}}>{p.reveal?.sub}</div>
 +      </div>}
 +      {!inReveal && <OneWord o={o} words={words} y={kind === 'pod' ? 1180 : 1150} />}
 +      <Music file={p.music.file} songFrom={p.music.from} level={(tt) => p.music.level * Math.min(1, (total - tt) / 400)} />
-+      <SfxTrack list={[sfx('jorho-ting', 0, 0.5), ...strobes.map((s) => sfx('jorho-flash', s, 0.55)), sfx('cinematic-suspense-riser', Math.max(0, R - 2000), 0.3),
-+        sfx('bass-boosted-vine-boom', R, 0.6), sfx('cha-ching', R + 400, 0.45), sfx('jorho-swish', R + HOLD, 0.4)]} />
++      <SfxTrack list={[sfx('jorho-ting', 0, 0.5), ...strobes.map((s) => sfx('jorho-flash', s, 0.55)), ...(p.reveal ? [sfx('cinematic-suspense-riser', Math.max(0, R - 2000), 0.3),
++        sfx('bass-boosted-vine-boom', R, 0.6), sfx('cha-ching', R + 400, 0.45), sfx('jorho-swish', R + HOLD, 0.4)] : [])]} />
 +    </AbsoluteFill>;
 +  };
 +  return [`Combo44-${p.id}`, C, total] as const;

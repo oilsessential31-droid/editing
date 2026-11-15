@@ -26,3 +26,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Pulled the WRONG Josh Allen… then the real one hit 😭 (Combo44-josh)
 - He reads defenses for a living… then his shield auto hit 😱 (Combo44-shield)
 - Asked his dream golf partner… then handed him THIS 💀 (Combo44-tiger)
+- Patches can be worth $15K+… then THIS shield hit 😱 (Combo44-patch, row 16 + Josh Allen Game Gear shield 1/1)
+- Trevor rips National Treasures… chasing his OWN card 🔥 (Combo44-nt, row 16 first 90 s)
+- They made packs where EVERY card is Trevor 😭 (Combo44-tlaw, row 15 + Trevor Silver Prizm PSA 9)
+- When the QB says he would come back to rip with you 🔥 (Combo44-lair, row 12 + Mahomes Gold Kaboom)

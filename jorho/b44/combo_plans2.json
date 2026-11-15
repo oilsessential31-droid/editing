@@ -1,0 +1,282 @@
+[
+ {
+  "id": "patch",
+  "top": "Patches can be worth $15K+\u2026 then THIS shield hit",
+  "emoji": "1f631",
+  "clips": [
+   {
+    "src": "b44/p16.mp4",
+    "a": 0,
+    "b": 6600,
+    "kind": "pod",
+    "x": 42
+   },
+   {
+    "src": "b44/p16.mp4",
+    "a": 12800,
+    "b": 15460,
+    "kind": "pod",
+    "x": 42
+   },
+   {
+    "src": "b44/shields.mp4",
+    "a": 1300,
+    "b": 6000,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/shields.mp4",
+    "a": 13500,
+    "b": 19500,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/shields.mp4",
+    "a": 33000,
+    "b": 35000,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 3,
+   "at": 15000,
+   "still": "b44/card_shield2.png",
+   "name": "JOSH ALLEN",
+   "sub": "NFL SHIELD 1/1 \u00b7 $5K\u2013$12K+"
+  },
+  "music": {
+   "file": "acido-iii.mp3",
+   "from": 30000,
+   "level": 0.14
+  },
+  "fix": {
+   "shit": "sh*t",
+   "Derek": "Derrick",
+   "-fil": "",
+   "-a": "",
+   "T-law": "T-Law",
+   "layer": "lair",
+   "Lord": "Law"
+  },
+  "colors": {
+   "Trevor": "#F9FC35",
+   "National": "#58EE28",
+   "Treasures": "#58EE28",
+   "patch": "#58EE28",
+   "15,000": "#58EE28",
+   "10,000": "#58EE28",
+   "Marino": "#F9FC35",
+   "electric": "#58EE28",
+   "Lawrence": "#F9FC35",
+   "every": "#58EE28",
+   "dead": "#F9FC35",
+   "insane": "#58EE28"
+  }
+ },
+ {
+  "id": "nt",
+  "top": "Trevor rips National Treasures\u2026 chasing his OWN card",
+  "emoji": "1f525",
+  "clips": [
+   {
+    "src": "b44/p16.mp4",
+    "a": 26900,
+    "b": 32400,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/p16.mp4",
+    "a": 50500,
+    "b": 52000,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/p16.mp4",
+    "a": 55400,
+    "b": 58500,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/p16.mp4",
+    "a": 62000,
+    "b": 69300,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/p16.mp4",
+    "a": 78000,
+    "b": 82800,
+    "kind": "pod",
+    "x": 50
+   }
+  ],
+  "music": {
+   "file": "blue-yung-kai.mp3",
+   "from": 20000,
+   "level": 0.14
+  },
+  "fix": {
+   "shit": "sh*t",
+   "Derek": "Derrick",
+   "-fil": "",
+   "-a": "",
+   "T-law": "T-Law",
+   "layer": "lair",
+   "Lord": "Law"
+  },
+  "colors": {
+   "Trevor": "#F9FC35",
+   "National": "#58EE28",
+   "Treasures": "#58EE28",
+   "patch": "#58EE28",
+   "15,000": "#58EE28",
+   "10,000": "#58EE28",
+   "Marino": "#F9FC35",
+   "electric": "#58EE28",
+   "Lawrence": "#F9FC35",
+   "every": "#58EE28",
+   "dead": "#F9FC35",
+   "insane": "#58EE28"
+  }
+ },
+ {
+  "id": "tlaw",
+  "top": "They made packs where EVERY card is Trevor",
+  "emoji": "1f62d",
+  "clips": [
+   {
+    "src": "b44/p15.mp4",
+    "a": 15500,
+    "b": 24960,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/tprizm.mp4",
+    "a": 0,
+    "b": 9000,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 1,
+   "at": 3000,
+   "still": "b44/card_tprizm.png",
+   "name": "TREVOR LAWRENCE",
+   "sub": "SILVER PRIZM \u00b7 PSA 9"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 35000,
+   "level": 0.14
+  },
+  "fix": {
+   "shit": "sh*t",
+   "Derek": "Derrick",
+   "-fil": "",
+   "-a": "",
+   "T-law": "T-Law",
+   "layer": "lair",
+   "Lord": "Law"
+  },
+  "colors": {
+   "Trevor": "#F9FC35",
+   "National": "#58EE28",
+   "Treasures": "#58EE28",
+   "patch": "#58EE28",
+   "15,000": "#58EE28",
+   "10,000": "#58EE28",
+   "Marino": "#F9FC35",
+   "electric": "#58EE28",
+   "Lawrence": "#F9FC35",
+   "every": "#58EE28",
+   "dead": "#F9FC35",
+   "insane": "#58EE28"
+  }
+ },
+ {
+  "id": "lair",
+  "top": "When the QB says he would come back to rip with you",
+  "emoji": "1f525",
+  "clips": [
+   {
+    "src": "b44/r12.mp4",
+    "a": 5560,
+    "b": 9500,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/r12.mp4",
+    "a": 12440,
+    "b": 17260,
+    "kind": "pod",
+    "x": 50
+   },
+   {
+    "src": "b44/mahomes.mp4",
+    "a": 7500,
+    "b": 10000,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/mahomes.mp4",
+    "a": 12500,
+    "b": 18500,
+    "kind": "pull",
+    "x": 50
+   },
+   {
+    "src": "b44/mahomes.mp4",
+    "a": 23200,
+    "b": 29000,
+    "kind": "pull",
+    "x": 50
+   }
+  ],
+  "reveal": {
+   "clip": 3,
+   "at": 14000,
+   "still": "b44/card_mahomes.png",
+   "name": "PATRICK MAHOMES",
+   "sub": "GOLD KABOOM \u00b7 $40K\u2013$60K"
+  },
+  "music": {
+   "file": "joyful-chess-slowed.mp3",
+   "from": 84700,
+   "level": 0.14
+  },
+  "fix": {
+   "shit": "sh*t",
+   "Derek": "Derrick",
+   "-fil": "",
+   "-a": "",
+   "T-law": "T-Law",
+   "layer": "lair",
+   "Lord": "Law"
+  },
+  "colors": {
+   "Trevor": "#F9FC35",
+   "National": "#58EE28",
+   "Treasures": "#58EE28",
+   "patch": "#58EE28",
+   "15,000": "#58EE28",
+   "10,000": "#58EE28",
+   "Marino": "#F9FC35",
+   "electric": "#58EE28",
+   "Lawrence": "#F9FC35",
+   "every": "#58EE28",
+   "dead": "#F9FC35",
+   "insane": "#58EE28"
+  }
+ }
+]
