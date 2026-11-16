@@ -51,3 +51,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Some hobby players have NO respect… wait for it 💀 (J41-ant4, row 4, Richardson photo)
 - His coach changed EVERYTHING for him… here is how 💀 (J41-coen4, row 7, Coen photo)
 - Wait till you see what he pulled out for him 💀 (J41-tiger4, row 5 Tiger gift, Tiger photo)
+- Wait for his answer to this question 💀 (J41-goat5, NBA GOAT, Dellavedova photo)
+- Wait till they read the name on this card 💀 (J41-josh5, row 10, Josh Allen + Hines-Allen photos)
+- Guess which legend he calls for advice 💀 (J41-peyton5, row 19 Peyton mentor, Peyton photo)
+- Would an NFL QB really do THIS celly after a TD? 💀 (J41-celly5, row 14 PSA 10 celly)

@@ -133,7 +133,7 @@ index 0000000..2115858
 +
 +export const CARD42 = (plans as unknown as CardPlan[]).map(makeCard);
 diff --git a/src/jorho/clips.tsx b/src/jorho/clips.tsx
-index 75d0c96..80a88c9 100644
+index 75d0c96..a735f2b 100644
 --- a/src/jorho/clips.tsx
 +++ b/src/jorho/clips.tsx
 @@ -65,6 +65,7 @@ type Spec = {
@@ -162,7 +162,7 @@ index 75d0c96..80a88c9 100644
        : <Img src={staticFile(`img/jorho/${REEL_IMG[i % 3]}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%'}} />}
    </div>;
  };
-@@ -1089,3 +1092,74 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
+@@ -1089,3 +1092,76 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
    tints: [[K26.della, '#FF4DCB'], [K26.tension, '#2b6cff']], music: {file: 'Sneaky_Snitch.mp3', from: 0, level: 0.12}};
  export const GOAT31_MS = GOAT26_MS;
  export const JorhoGoat31 = () => <Jorho s={GOAT31} />;
@@ -211,7 +211,9 @@ index 75d0c96..80a88c9 100644
 +  const tl = timeline(p.segs);
 +  const st = p.strobeSegs.map((i) => tl.segOut[i] - STROBE_CUT);
 +  const g = p.green.map(tl.out), r = p.red.map(tl.out);
-+  const near = (t: number) => { let o = 0; p.segs.forEach(([a, b], i) => { if (t >= a) o = tl.segOut[i] + Math.min(t, b) - a; }); return o; };
++  // source ms → output ms: the segment that plays it (first match, so cold-open hooks win), else the end of the one before
++  const near = (t: number) => { const i = p.segs.findIndex(([a, b]) => t >= a && t < b); if (i >= 0) return tl.segOut[i] + t - p.segs[i][0];
++    let o = 0; p.segs.forEach(([a, b], j) => { if (t >= a) o = tl.segOut[j] + Math.min(t, b) - a; }); return o; };
 +  return {tl, src: p.src, track: t5Track as unknown as Track, top: p.top, wordY: p.wordY ?? 1170, wideX: p.wideX ?? 960, push: !p.cams,
 +    words: wordsFrom(p.words, tl, p.fix ?? {}, p.colors ?? {}), shots: [[0, 'W'], ...p.strobeSegs.map((i) => [tl.segOut[i], 'W'] as Shot)],
 +    strobes: st, tints: [...g.map((t) => [t, GREEN] as [number, string]), ...r.map((t) => [t, RED] as [number, string])], swish: g,
