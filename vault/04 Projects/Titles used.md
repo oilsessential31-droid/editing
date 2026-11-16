@@ -43,3 +43,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - A college 1/1 vs an NFL 1/1 is a CRAZY difference 💀 (J41-college, row 8 end)
 - Ripping a National Treasures box with an NFL QB went like this 💀 (J41-nt2, row 16 first 90 s)
 - Imagine opening a pack and EVERY card is you 💀 (J41-tlaw2, row 15 T-Law packs)
+- Wait till you see what he brought him 💀 (J41-gift3, row 8 gift, speaker zoom)
+- They thought they pulled a Josh Allen rookie… wait for it 💀 (J41-josh3, row 10, speaker zoom)
+- Guess who called him about this 💀 (J41-peyton3, row 4 Peyton, speaker zoom)
+- Wait for the name on this card 💀 (J41-fields3, row 16 Justin Fields redemption, speaker zoom)

@@ -26,6 +26,28 @@ index b04e24b..e6bb5d3 100644
      <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />))}
    </>
  );
+diff --git a/src/e3/kit.tsx b/src/e3/kit.tsx
+index d2cf1c8..cfe9dd9 100644
+--- a/src/e3/kit.tsx
++++ b/src/e3/kit.tsx
+@@ -75,7 +75,7 @@ export type Track = {stepMs: number; fromMs: number} & Partial<Record<'L' | 'M'
+ export type Matte = {src: [number, number]; dir: string; n: number; rect: [number, number, number, number]};
+ export type CamCfg = {
+   src: string; tl: TL; track: Track; who: (src: number) => Seat; mattes?: Matte[]; grade: string;
+-  baseH?: number; wideX?: number | ((src: number) => number); zoom?: (o: number) => number; faceY?: number | ((o: number) => number);
++  baseH?: number; wideX?: number | ((src: number) => number); wideY?: (src: number) => number; zoom?: (o: number) => number; faceY?: number | ((o: number) => number);
+   box?: [number, number]; // render size (default the full 1080x1920 frame; black-bar layouts use the video box)
+ };
+ const faceAt = (tr: Track, who: 'L' | 'M' | 'R', src: number) => {
+@@ -91,7 +91,7 @@ export const camRect = (c: CamCfg, o: number) => {
+   const who = c.who(src);
+   const z = c.zoom ? c.zoom(o) : 1;
+   let hs = (c.baseH ?? 800) / z;
+-  let face = {x: typeof c.wideX === 'function' ? c.wideX(src) : c.wideX ?? 960, y: 540};
++  let face = {x: typeof c.wideX === 'function' ? c.wideX(src) : c.wideX ?? 960, y: c.wideY ? c.wideY(src) : 540};
+   if (who === 'W') hs = Math.min(SRC_H, 1080 / z);
+   else face = faceAt(c.track, who, src);
+   const [bw, bh] = c.box ?? [W, H];
 diff --git a/src/jorho/cardv.tsx b/src/jorho/cardv.tsx
 new file mode 100644
 index 0000000..2115858
@@ -111,10 +133,27 @@ index 0000000..2115858
 +
 +export const CARD42 = (plans as unknown as CardPlan[]).map(makeCard);
 diff --git a/src/jorho/clips.tsx b/src/jorho/clips.tsx
-index 75d0c96..03d9d28 100644
+index 75d0c96..b90edd0 100644
 --- a/src/jorho/clips.tsx
 +++ b/src/jorho/clips.tsx
-@@ -977,7 +977,7 @@ const Reel = ({o}: {o: number}) => {
+@@ -65,6 +65,7 @@ type Spec = {
+   box?: (o: number) => ReactNode; over?: (o: number) => ReactNode; fx?: Sfx[];
+   intro?: {theme: Theme; to: number; bg: (o: number) => ReactNode; fg?: (o: number) => ReactNode};
+   wideXAt?: (o: number) => number; mattes?: Matte[]; behind?: (o: number) => ReactNode; push?: boolean; capsOff?: [number, number][]; faceY?: (o: number) => number; grade?: string; musicLevel?: (o: number) => number; noIntro?: boolean; mirror?: boolean;
++  cams?: [number, number, number, number][]; // [out ms, face x, zoom, face y] hard cuts to whoever speaks
+ };
+ const Jorho = ({s}: {s: Spec}) => {
+   const frame = useCurrentFrame();
+@@ -72,6 +73,8 @@ const Jorho = ({s}: {s: Spec}) => {
+   // the shot list is in output time; Cam asks by source time, so keep a reverse lookup on the output clock
+   const cam: CamCfg = {src: s.src, tl: s.tl, track: s.track, grade: s.grade ?? GRADE, box: [1080, BOX_H], baseH: 640, faceY: s.faceY ?? 0.42, wideX: s.wideXAt ? () => s.wideXAt!(o) : s.wideX,
+     who: () => shotAt(s.shots, o), mattes: s.mattes,
++    ...(s.cams ? (() => { const c = s.cams!.reduce((a, q) => (o >= q[0] ? q : a), s.cams![0]); const p = 1 + 0.05 * Math.min(1, (o - c[0]) / 3000);
++      return {wideX: () => c[1], wideY: () => c[3], zoom: () => c[2] * p}; })() : {}),
+     // slow push-in that restarts on every hard cut, so the frame never sits still
+     zoom: s.push ? () => { const st = s.shots.reduce((a, [t]) => (o >= t ? t : a), 0); return 1 + 0.07 * ease(o, st, 3500, (v) => v); } : undefined};
+   return <Frame o={o} top={s.top} noIntro={s.noIntro}
+@@ -977,7 +980,7 @@ const Reel = ({o}: {o: number}) => {
    const k = Math.min(1, (o - REEL[i]) / 70);
    return <div style={{position: 'absolute', left: 40, top: 610, width: 250, height: 320, borderRadius: 20, overflow: 'hidden', background: '#111',
      border: `6px solid ${last ? '#F9FC35' : '#fff'}`, boxShadow: last ? '0 0 34px rgba(249,252,53,.7)' : '0 10px 30px rgba(0,0,0,.5)', transform: `translateY(${(1 - k) * -14}px)`}}>
@@ -123,7 +162,7 @@ index 75d0c96..03d9d28 100644
        : <Img src={staticFile(`img/jorho/${REEL_IMG[i % 3]}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%'}} />}
    </div>;
  };
-@@ -1089,3 +1089,69 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
+@@ -1089,3 +1092,70 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
    tints: [[K26.della, '#FF4DCB'], [K26.tension, '#2b6cff']], music: {file: 'Sneaky_Snitch.mp3', from: 0, level: 0.12}};
  export const GOAT31_MS = GOAT26_MS;
  export const JorhoGoat31 = () => <Jorho s={GOAT31} />;
@@ -153,7 +192,7 @@ index 75d0c96..03d9d28 100644
 +  strobeSegs: number[]; wideX?: number; wordY?: number; fix?: Record<string, string>; colors?: Record<string, string>;
 +  cut?: {file: string; at: number; to: number}; music: {file: string; beat: number; level?: number};
 +  // card pulls: reveal moment (source ms) → strobe + boom + cash, title stack until the end
-+  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string};
++  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string; cams?: [number, number, number, number, number][]};
 +// title stack for card pulls: PLAYER (white) / PARALLEL (red) / $PRICE (green), slams in one line at a time
 +const Stack41 = ({o, at, player, parallel, price}: {o: number; at: number; player: string; parallel: string; price: string}) => {
 +  if (o < at) return null;
@@ -173,12 +212,13 @@ index 75d0c96..03d9d28 100644
 +  const st = p.strobeSegs.map((i) => tl.segOut[i] - STROBE_CUT);
 +  const g = p.green.map(tl.out), r = p.red.map(tl.out);
 +  const near = (t: number) => { let o = 0; p.segs.forEach(([a, b], i) => { if (t >= a) o = tl.segOut[i] + Math.min(t, b) - a; }); return o; };
-+  return {tl, src: p.src, track: t5Track as unknown as Track, top: p.top, wordY: p.wordY ?? 1170, wideX: p.wideX ?? 960, push: true,
++  return {tl, src: p.src, track: t5Track as unknown as Track, top: p.top, wordY: p.wordY ?? 1170, wideX: p.wideX ?? 960, push: !p.cams,
 +    words: wordsFrom(p.words, tl, p.fix ?? {}, p.colors ?? {}), shots: [[0, 'W'], ...p.strobeSegs.map((i) => [tl.segOut[i], 'W'] as Shot)],
 +    strobes: st, tints: [...g.map((t) => [t, GREEN] as [number, string]), ...r.map((t) => [t, RED] as [number, string])], swish: g,
 +    // cut times may fall in a gap between segments: snap to the end of the segment before it
 +    cut: p.cut && {file: p.cut.file, from: near(p.cut.at), to: near(p.cut.to), x: 290, h: 640},
 +    music: {file: p.music.file, from: p.music.beat - (st[0] ?? 0), level: p.music.level ?? 0.3},
++    cams: p.cams?.map(([si, off, x, z, y]) => [tl.segOut[si] + off, x, z, y] as [number, number, number, number]),
 +    // Jorho rule: keep the "TREVOR LAWRENCE · NFL QB" label under the box (slides in after the intro)
 +    over: p.label ? (o) => <div style={{position: 'absolute', left: 0, width: 1080, top: 1530, display: 'flex', justifyContent: 'center',
 +      opacity: Math.min(1, Math.max(0, (o - 500) / 300)), transform: `translateY(${Math.max(0, 1 - (o - 500) / 300) * 30}px)`}}>
