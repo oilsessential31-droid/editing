@@ -39,3 +39,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Pulled from the back… in a FREE break 😱 (Card42-jokic, Jokic Glass Masters 1/1)
 - TWO 1/1s in the same box 😱 (Card42-twopapa, double Papa + red /5)
 - "Show us a nice forehead…" then a $44K card 😳 (Card42-ace, Ace Bailey Papa 1/1)
+- Coaches made every kid roll RIGHT… he refused 💀 (J41-left, row 6 throwing left)
+- A college 1/1 vs an NFL 1/1 is a CRAZY difference 💀 (J41-college, row 8 end)
+- Ripping a National Treasures box with an NFL QB went like this 💀 (J41-nt2, row 16 first 90 s)
+- Imagine opening a pack and EVERY card is you 💀 (J41-tlaw2, row 15 T-Law packs)

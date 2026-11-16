@@ -111,7 +111,7 @@ index 0000000..2115858
 +
 +export const CARD42 = (plans as unknown as CardPlan[]).map(makeCard);
 diff --git a/src/jorho/clips.tsx b/src/jorho/clips.tsx
-index 75d0c96..9af89be 100644
+index 75d0c96..03d9d28 100644
 --- a/src/jorho/clips.tsx
 +++ b/src/jorho/clips.tsx
 @@ -977,7 +977,7 @@ const Reel = ({o}: {o: number}) => {
@@ -123,7 +123,7 @@ index 75d0c96..9af89be 100644
        : <Img src={staticFile(`img/jorho/${REEL_IMG[i % 3]}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%'}} />}
    </div>;
  };
-@@ -1089,3 +1089,64 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
+@@ -1089,3 +1089,69 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
    tints: [[K26.della, '#FF4DCB'], [K26.tension, '#2b6cff']], music: {file: 'Sneaky_Snitch.mp3', from: 0, level: 0.12}};
  export const GOAT31_MS = GOAT26_MS;
  export const JorhoGoat31 = () => <Jorho s={GOAT31} />;
@@ -153,7 +153,7 @@ index 75d0c96..9af89be 100644
 +  strobeSegs: number[]; wideX?: number; wordY?: number; fix?: Record<string, string>; colors?: Record<string, string>;
 +  cut?: {file: string; at: number; to: number}; music: {file: string; beat: number; level?: number};
 +  // card pulls: reveal moment (source ms) → strobe + boom + cash, title stack until the end
-+  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]};
++  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string};
 +// title stack for card pulls: PLAYER (white) / PARALLEL (red) / $PRICE (green), slams in one line at a time
 +const Stack41 = ({o, at, player, parallel, price}: {o: number; at: number; player: string; parallel: string; price: string}) => {
 +  if (o < at) return null;
@@ -179,6 +179,11 @@ index 75d0c96..9af89be 100644
 +    // cut times may fall in a gap between segments: snap to the end of the segment before it
 +    cut: p.cut && {file: p.cut.file, from: near(p.cut.at), to: near(p.cut.to), x: 290, h: 640},
 +    music: {file: p.music.file, from: p.music.beat - (st[0] ?? 0), level: p.music.level ?? 0.3},
++    // Jorho rule: keep the "TREVOR LAWRENCE · NFL QB" label under the box (slides in after the intro)
++    over: p.label ? (o) => <div style={{position: 'absolute', left: 0, width: 1080, top: 1530, display: 'flex', justifyContent: 'center',
++      opacity: Math.min(1, Math.max(0, (o - 500) / 300)), transform: `translateY(${Math.max(0, 1 - (o - 500) / 300) * 30}px)`}}>
++      <div style={{background: '#F9FC35', color: '#111', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 46, padding: '10px 28px', borderRadius: 12}}>{p.label}</div>
++    </div> : undefined,
 +    box: p.reveal ? (o) => <Stack41 {...p.reveal!} o={o} at={near(p.reveal!.at)} /> : undefined,
 +    fx: [...(p.fx ?? []).map(([f, t, v]) => sfx(f, near(t), v)),
 +      ...(p.reveal ? [sfx('cinematic-suspense-riser', Math.max(0, near(p.reveal.at) - 2000), 0.35), sfx('bass-boosted-vine-boom', near(p.reveal.at), 0.6),

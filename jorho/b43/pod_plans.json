@@ -1,0 +1,230 @@
+[
+ {
+  "id": "left",
+  "src": "b41/r6.mp4",
+  "segs": [
+   [
+    47900,
+    50700
+   ],
+   [
+    1760,
+    4200
+   ],
+   [
+    8400,
+    10950
+   ],
+   [
+    11300,
+    13500
+   ],
+   [
+    28580,
+    39300
+   ]
+  ],
+  "top": "Coaches made every kid roll RIGHT\u2026 he refused",
+  "green": [
+   49380,
+   36060
+  ],
+  "red": [
+   38920
+  ],
+  "strobeSegs": [
+   1,
+   4
+  ],
+  "fix": {
+   "101": "1/1",
+   "2": "",
+   ",000": "$2,000",
+   "-given": "given",
+   "T": "",
+   "-law": "T-Law",
+   "gym": "championship"
+  },
+  "colors": {
+   "left": "#58EE28",
+   "right": "#F9FC35",
+   "better": "#58EE28",
+   "rollouts": "#21F5E6",
+   "incredible": "#F9FC35",
+   "hated": "#F9FC35"
+  },
+  "music": {
+   "file": "blue-yung-kai.mp3",
+   "beat": 37240
+  },
+  "label": "TREVOR LAWRENCE \u00b7 NFL QB"
+ },
+ {
+  "id": "college",
+  "src": "b41/r8.mp4",
+  "segs": [
+   [
+    77600,
+    80800
+   ],
+   [
+    64100,
+    69000
+   ],
+   [
+    69900,
+    83100
+   ]
+  ],
+  "top": "A college 1/1 vs an NFL 1/1 is a CRAZY difference",
+  "green": [
+   80420,
+   72860
+  ],
+  "red": [
+   76740
+  ],
+  "strobeSegs": [
+   1,
+   2
+  ],
+  "fix": {
+   "101": "1/1",
+   "2": "",
+   ",000": "$2,000",
+   "-given": "given",
+   "T": "",
+   "-law": "T-Law",
+   "gym": "championship"
+  },
+  "colors": {
+   "million": "#58EE28",
+   "1/1": "#F9FC35",
+   "NFL": "#21F5E6",
+   "Clemson": "#21F5E6",
+   "$2,000": "#F9FC35",
+   "potentially": "#58EE28",
+   "ticket": "#21F5E6"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "beat": 42050
+  },
+  "label": "TREVOR LAWRENCE \u00b7 NFL QB"
+ },
+ {
+  "id": "nt2",
+  "src": "b41/p16.mp4",
+  "segs": [
+   [
+    78100,
+    80500
+   ],
+   [
+    28100,
+    32400
+   ],
+   [
+    55400,
+    58500
+   ],
+   [
+    62000,
+    69300
+   ],
+   [
+    78100,
+    82800
+   ]
+  ],
+  "top": "Ripping a National Treasures box with an NFL QB went like this",
+  "green": [
+   29060,
+   62060,
+   68480
+  ],
+  "red": [
+   78180
+  ],
+  "strobeSegs": [
+   1,
+   4
+  ],
+  "fix": {
+   "101": "1/1",
+   "2": "",
+   ",000": "$2,000",
+   "-given": "given",
+   "T": "",
+   "-law": "T-Law",
+   "gym": "championship"
+  },
+  "colors": {
+   "National": "#58EE28",
+   "Treasures": "#58EE28",
+   "electric": "#F9FC35",
+   "Marino": "#21F5E6",
+   "Dan": "#21F5E6",
+   "Ew": "#F9FC35",
+   "sling": "#58EE28"
+  },
+  "music": {
+   "file": "joyful-chess-slowed.mp3",
+   "beat": 84700
+  },
+  "label": "TREVOR LAWRENCE \u00b7 NFL QB"
+ },
+ {
+  "id": "tlaw2",
+  "src": "b41/p15.mp4",
+  "segs": [
+   [
+    21600,
+    24900
+   ],
+   [
+    15500,
+    24950
+   ],
+   [
+    25400,
+    29237
+   ]
+  ],
+  "top": "Imagine opening a pack and EVERY card is you",
+  "green": [
+   16379,
+   20760,
+   23520
+  ],
+  "red": [
+   22940
+  ],
+  "strobeSegs": [
+   1,
+   2
+  ],
+  "fix": {
+   "101": "1/1",
+   "2": "",
+   ",000": "$2,000",
+   "-given": "given",
+   "T": "",
+   "-law": "T-Law",
+   "gym": "championship"
+  },
+  "colors": {
+   "T-Law": "#58EE28",
+   "Trevor": "#F9FC35",
+   "Lawrence": "#F9FC35",
+   "weird": "#F9FC35",
+   "every": "#58EE28",
+   "card": "#21F5E6"
+  },
+  "music": {
+   "file": "du-bist-gut-genug.mp3",
+   "beat": 30000
+  },
+  "label": "TREVOR LAWRENCE \u00b7 NFL QB"
+ }
+]
