@@ -47,3 +47,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - They thought they pulled a Josh Allen rookie… wait for it 💀 (J41-josh3, row 10, speaker zoom)
 - Guess who called him about this 💀 (J41-peyton3, row 4 Peyton, speaker zoom)
 - Wait for the name on this card 💀 (J41-fields3, row 16 Justin Fields redemption, speaker zoom)
+- Wait for the roast when this card came out 💀 (J41-mills4, row 11, Mills + Glennon photos)
+- Some hobby players have NO respect… wait for it 💀 (J41-ant4, row 4, Richardson photo)
+- His coach changed EVERYTHING for him… here is how 💀 (J41-coen4, row 7, Coen photo)
+- Wait till you see what he pulled out for him 💀 (J41-tiger4, row 5 Tiger gift, Tiger photo)
