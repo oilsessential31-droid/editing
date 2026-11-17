@@ -59,3 +59,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - He guessed Davis Mills… then they slid the card 💀 (J41-redeem6, row 16 redemption, Mills photo)
 - Guess which legend told him this 💀 (J41-peyton6, row 4, Peyton photo)
 - He told his biggest fans THIS to their face 💀 (J41-whack6, row 6 Traveling Trevors)
+- Guess how often he KNOWS the play will work before the snap 💀 (J41-presnap7)
+- Is his arm God-given or trained? His answer 💀 (J41-left7)
+- Guess the price gap between these two 1/1s 💀 (J41-college7)
+- Two QB fan clubs might actually have to fight 💀 (J41-realm7)
