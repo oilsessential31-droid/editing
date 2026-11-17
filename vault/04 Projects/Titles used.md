@@ -55,3 +55,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Wait till they read the name on this card 💀 (J41-josh5, row 10, Josh Allen + Hines-Allen photos)
 - Guess which legend he calls for advice 💀 (J41-peyton5, row 19 Peyton mentor, Peyton photo)
 - Would an NFL QB really do THIS celly after a TD? 💀 (J41-celly5, row 14 PSA 10 celly)
+- Who is in his dream golf foursome? 💀 (J41-golf6, row 5, Tiger photo)
+- He guessed Davis Mills… then they slid the card 💀 (J41-redeem6, row 16 redemption, Mills photo)
+- Guess which legend told him this 💀 (J41-peyton6, row 4, Peyton photo)
+- He told his biggest fans THIS to their face 💀 (J41-whack6, row 6 Traveling Trevors)
