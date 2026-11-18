@@ -73,3 +73,6 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - His favorite artist… then they surprised him 💀 (J41-artist8, Tiger photo)
 - He said this would be EASY… 💀 (HardScope R3born ep2 pole squats, 4:43-5:31)
 - N3on tried AERIAL SILKS for the first time 💀 (HardScope R3born ep2 silks, 7:45-10:22)
+- N3on vs Sarah: who can hold it LONGER? 💀 (HardScope R3born ep2 silks tuck contest, 8:55-9:28)
+- This is what Pilates did to N3on 💀 (HardScope R3born ep2 pilates, 2:46-3:30)
+- He did NOT believe this calorie number 💀 (HardScope R3born ep2 calorie check, 11:37-11:57)
