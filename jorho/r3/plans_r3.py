@@ -27,6 +27,6 @@ for i, p in enumerate(P):
         assert any(a <= t < b for a, b in p['segs']), (p['id'], t)
     out.append({'id': p['id'], 'src': 'b41/ep2.mp4', 'segs': p['segs'], 'top': p['top'], 'words': W, 'green': p['green'], 'red': p['red'],
                 'strobeSegs': p['strobe'], 'fix': fix, 'colors': p['colors'], 'music': {'file': Mu[i][0], 'beat': Mu[i][1], 'level': 0.22},
-                'label': lab, 'blurBand': [1335, 1470], 'cams': p['cams'], 'fx': p['fx'], 'cuts': []})
+                'label': lab, **({'blurBand': [1335, 1470], 'blurWhen': [[301100, 305200], [310300, 314000]]} if p['id'] == 'r3pole' else {}), 'cams': p['cams'], 'fx': p['fx'], 'cuts': []})
     print(p['id'], sum(b - a for a, b in p['segs']) / 1000, 's')
 json.dump(out, open(sys.argv[2], 'w'))
