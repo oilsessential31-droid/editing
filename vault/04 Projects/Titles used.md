@@ -71,3 +71,5 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Would an NFL QB come back to rip cards with them? 💀 (J41-lair8)
 - Does he even know what his most expensive card sold for? 💀 (J41-sale8)
 - His favorite artist… then they surprised him 💀 (J41-artist8, Tiger photo)
+- He said this would be EASY… 💀 (HardScope R3born ep2 pole squats, 4:43-5:31)
+- N3on tried AERIAL SILKS for the first time 💀 (HardScope R3born ep2 silks, 7:45-10:22)
