@@ -1,8 +1,8 @@
 diff --git a/src/Root.tsx b/src/Root.tsx
-index b04e24b..e6bb5d3 100644
+index b04e24b..b0a9ee9 100644
 --- a/src/Root.tsx
 +++ b/src/Root.tsx
-@@ -23,7 +23,9 @@ import {SpitShort, SpitStills, SPIT_MS} from './inside/SpitShort';
+@@ -23,7 +23,10 @@ import {SpitShort, SpitStills, SPIT_MS} from './inside/SpitShort';
  import {Max2Test} from './inside/Max2Test';
  import {RoadsterShort, RoadsterStills, ROADSTER_MS} from './inside/RoadsterShort';
  import {GLASS_MEMORY_MS, GlassMemory} from './glass/memory';
@@ -10,13 +10,15 @@ index b04e24b..e6bb5d3 100644
 +import {GOAT31_MS, JorhoGoat31, GOAT30_MS, JorhoGoat30, GOAT28_MS, JorhoGoat28, GOAT26_MS, JorhoGoat26, RED25_MS, JorhoRedeem25, GOAT24_MS, JorhoGoat24, GOAT22_MS, JorhoGoat22, GOAT21A_MS, JorhoGoat21A, GOAT21B_MS, JorhoGoat21B, GOAT19_MS, JorhoGoat19, JorhoGoatInk, JorhoGoatJourney, JorhoGoatPixel, JorhoGoatCollage, JorhoGoatNeon, JorhoGoatPremium, JorhoGoat14, JorhoGoatArcade, JorhoGoatChalk, JorhoGoatChat, JorhoGoatComic, JorhoGoatWhiteboard, JorhoGoat12, JorhoTT11, TT11_MS, GOLF10_MS, JorhoGolf10, JorhoPlaybook10, PB10_MS, JorhoLefty9, JorhoLefty8, LEFTY8_MS, CELLY7_MS, GIFT7_MS, JorhoCelly7, JorhoGift7, JorhoNeck7, NECK7_MS, JOSH3D_MS, JorhoGoat3D, JorhoJosh3D, JorhoRedeem3D, REDEEM3D_MS, GOAT_MS, JorhoGoat, JorhoPen, JorhoPen3D, PEN_MS, JorhoLefty, JorhoPlaybook, LEFTY_J_MS, PLAYBOOK_J_MS, COEN_MS, GOLF_MS, JorhoCoen, JorhoGolf, JorhoPeyton, JorhoRedeem, PEYTON_MS, REDEEM_MS, JorhoGold40, GOLD40_MS, B41} from './jorho/clips';
 +import {CARD42} from './jorho/cardv';
 +import {COMBO44} from './jorho/combo';
++import {BX} from './jorho/boxabl';
  
  export const RemotionRoot = () => (
    <>
-@@ -95,8 +97,11 @@ export const RemotionRoot = () => (
+@@ -95,8 +98,12 @@ export const RemotionRoot = () => (
    <Composition id="Redeem29" component={Redeem29} fps={30} width={1080} height={1920} durationInFrames={Math.round((RED29_MS / 1000) * 30)} />
    <Composition id="NewsGoat" component={NewsGoat} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEWSGOAT_MS / 1000) * 30)} />
    <Composition id="GoatExplainer" component={GoatExplainer} fps={30} width={1080} height={1920} durationInFrames={Math.round((GOATX_MS / 1000) * 30)} />
++  {BX.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {COMBO44.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {CARD42.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {B41.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
@@ -48,6 +50,79 @@ index d2cf1c8..cfe9dd9 100644
    if (who === 'W') hs = Math.min(SRC_H, 1080 / z);
    else face = faceAt(c.track, who, src);
    const [bw, bh] = c.box ?? [W, H];
+diff --git a/src/jorho/boxabl.tsx b/src/jorho/boxabl.tsx
+new file mode 100644
+index 0000000..20066b1
+--- /dev/null
++++ b/src/jorho/boxabl.tsx
+@@ -0,0 +1,67 @@
++// Boxabl Phase 2 campaign (2026-11-19). Source videos have NO audio, so: music bed, cut SFX, big on-screen text per shot.
++// Layout follows the Jorho frame (black, video box y 417-1494, top line), plus a permanent BOXABL badge (brief: BOXABL on screen).
++import {AbsoluteFill, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
++import {FPS, Music, SfxTrack, clamp, f, sfx} from '../e3/kit';
++import {STROBE_CUT, strobe} from './kit';
++import plans from '../plans/bx/plans.json';
++
++type Seg = {src: string; a: number; b: number; x?: number; text?: string; zoom?: number; fit?: 'contain'};
++export type BxPlan = {id: string; top: string; segs: Seg[]; reveal?: number; music: {file: string; from: number; level: number}};
++const MONT = 'Montserrat';
++const BOX_T = 417, BOX_B = 1494, BOX_H = BOX_B - BOX_T;
++
++const make = (p: BxPlan) => {
++  const outs: number[] = [];
++  let t = 0;
++  for (const s of p.segs) { outs.push(t); t += s.b - s.a; }
++  const total = t;
++  const cuts = outs.slice(1);
++  const strobes = cuts.filter((_, i) => i % 3 === 1).map((c) => c - STROBE_CUT);
++  const R = p.reveal ? outs[p.reveal] : -1;
++  const C = () => {
++    const fr = useCurrentFrame();
++    const o = (fr / FPS) * 1000;
++    const i = outs.reduce((k, s, j) => (o >= s ? j : k), 0);
++    const seg = p.segs[i];
++    const k = fr - f(outs[i]);
++    // intro: box opens from a blown-out smear over 18 frames
++    const open = interpolate(fr, [0, 18], [0, 1], {...clamp, easing: (v) => 1 - (1 - v) ** 3});
++    const inset = (1 - open) * 190;
++    const push = (seg.zoom ?? 1.04) + 0.06 * Math.min(1, (o - outs[i]) / Math.max(1, seg.b - seg.a));
++    const punch = k < 4 ? 1.12 - 0.03 * k : 1;
++    const text = seg.text;
++    const tk = Math.min(1, k / 4);
++    return <AbsoluteFill style={{background: 'black'}}>
++      <div style={{position: 'absolute', left: 0, top: BOX_T, width: 1080, height: BOX_H, overflow: 'hidden', clipPath: `inset(${inset}px 0 ${inset}px 0)`,
++        filter: `${fr < 16 ? `blur(${(16 - fr) * 1.4}px) brightness(${1 + (16 - fr) * 0.05})` : ''} ${strobe(o, strobes)}` || undefined}}>
++        {p.segs.map((s, j) => (
++          <Sequence key={j} from={f(outs[j])} durationInFrames={f(outs[j] + s.b - s.a) - f(outs[j])}>
++            <OffthreadVideo src={staticFile(s.src)} trimBefore={f(s.a)} muted
++              style={{width: 1080, height: BOX_H, objectFit: s.fit ?? 'cover', objectPosition: `${s.x ?? 50}% 50%`, transform: s.fit ? undefined : `scale(${push * punch})`, filter: 'saturate(1.15) contrast(1.04)'}} />
++          </Sequence>
++        ))}
++        {R >= 0 && o >= R && o < R + 260 && <AbsoluteFill style={{background: 'white', opacity: interpolate(o - R, [0, 260], [0.9, 0], clamp)}} />}
++      </div>
++      {/* top hook line, rides the box */}
++      <div style={{position: 'absolute', left: 0, width: 1080, bottom: 1920 - BOX_T + 18 - inset, display: 'flex', justifyContent: 'center'}}>
++        <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 60, lineHeight: '70px', color: 'white', textAlign: 'center', maxWidth: 960}}>{p.top}</div>
++      </div>
++      {/* big shot text */}
++      {text && <div style={{position: 'absolute', left: 40, right: 40, top: 1040, textAlign: 'center', transform: `scale(${1.25 - 0.25 * tk})`, opacity: tk,
++        filter: k < 2 ? 'blur(3px)' : undefined}}>
++        <span style={{fontFamily: MONT, fontWeight: 800, fontSize: 76, lineHeight: '86px', color: 'white', WebkitTextStroke: '9px #000', paintOrder: 'stroke fill',
++          textShadow: '0 6px 16px rgba(0,0,0,0.6)'}} dangerouslySetInnerHTML={{__html: text.replace(/\*(.+?)\*/g, '<span style="color:#FFB400">$1</span>')}} />
++      </div>}
++      {/* permanent BOXABL badge */}
++      <div style={{position: 'absolute', left: 0, width: 1080, top: 1540, display: 'flex', justifyContent: 'center', opacity: open}}>
++        <div style={{background: 'white', color: '#111', fontFamily: MONT, fontWeight: 800, fontSize: 56, letterSpacing: 10, padding: '10px 36px 10px 46px', borderRadius: 14,
++          display: 'flex', alignItems: 'center', gap: 14}}>BOXABL<span style={{width: 18, height: 18, background: '#FFB400', display: 'inline-block'}} /></div>
++      </div>
++      <Music file={p.music.file} songFrom={p.music.from} level={(tt) => p.music.level * Math.min(1, (total - tt) / 500)} />
++      <SfxTrack list={[sfx('jorho-ting', 0, 0.5), ...cuts.map((c) => sfx('jorho-swish', c - 80, 0.3)), ...strobes.map((s) => sfx('jorho-flash', s, 0.45)),
++        ...(R >= 0 ? [sfx('cinematic-suspense-riser', Math.max(0, R - 2000), 0.3), sfx('bass-boosted-vine-boom', R, 0.5)] : [])]} />
++    </AbsoluteFill>;
++  };
++  return [`Bx-${p.id}`, C, total] as const;
++};
++export const BX = (plans as unknown as BxPlan[]).map(make);
 diff --git a/src/jorho/cardv.tsx b/src/jorho/cardv.tsx
 new file mode 100644
 index 0000000..2115858
@@ -333,3 +408,11 @@ index 0000000..a718a03
 +  return [`Combo44-${p.id}`, C, total] as const;
 +};
 +export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
+diff --git a/src/plans/bx/plans.json b/src/plans/bx/plans.json
+new file mode 100644
+index 0000000..9956f6a
+--- /dev/null
++++ b/src/plans/bx/plans.json
+@@ -0,0 +1 @@
++[{"id": "crane", "top": "A whole house\u2026 delivered by CRANE \ud83c\udfe0", "reveal": 6, "music": {"file": "du-bist-full.mp3", "from": 40000, "level": 0.55}, "segs": [{"src": "bx/v1.mp4", "a": 210000, "b": 212600, "x": 50, "text": "This is a *BOXABL* home"}, {"src": "bx/v1.mp4", "a": 183000, "b": 185200, "x": 55, "text": "Built inside a *factory*"}, {"src": "bx/v1.mp4", "a": 186500, "b": 189000, "x": 50}, {"src": "bx/v1.mp4", "a": 193500, "b": 196300, "x": 50, "text": "Shipped on a *truck*"}, {"src": "bx/v1.mp4", "a": 204600, "b": 207000, "x": 50, "text": "Then lifted by *crane*"}, {"src": "bx/v1.mp4", "a": 212600, "b": 216400, "x": 50}, {"src": "bx/v1.mp4", "a": 219200, "b": 221600, "x": 50, "text": "Dropped in the *backyard*"}, {"src": "bx/v1.mp4", "a": 226600, "b": 229000, "x": 50, "text": "Built by *BOXABL*"}]}, {"id": "inside", "top": "Wait till you see INSIDE this home \ud83c\udfe0", "reveal": 3, "music": {"file": "blue-yung-kai.mp3", "from": 37000, "level": 0.55}, "segs": [{"src": "bx/v2.mp4", "a": 8400, "b": 10000, "x": 50, "text": "This home came from a *factory*"}, {"src": "bx/v2.mp4", "a": 15000, "b": 16800, "x": 50}, {"src": "bx/v2.mp4", "a": 6700, "b": 8300, "x": 50, "text": "Step inside\u2026"}, {"src": "bx/v2.mp4", "a": 36700, "b": 39900, "x": 50, "text": "Full *kitchen*"}, {"src": "bx/v2.mp4", "a": 45000, "b": 46600, "x": 50, "text": "Real *bedroom*"}, {"src": "bx/v2.mp4", "a": 153800, "b": 156000, "x": 50}, {"src": "bx/v2.mp4", "a": 156200, "b": 158600, "x": 50, "text": "Living *room*"}, {"src": "bx/v2.mp4", "a": 43300, "b": 45000, "x": 50}, {"src": "bx/v2.mp4", "a": 0, "b": 1600, "x": 50, "fit": "contain"}]}, {"id": "factory", "top": "This is a HOUSE factory \ud83c\udfed", "reveal": 4, "music": {"file": "joyful-chess-slowed.mp3", "from": 84700, "level": 0.55}, "segs": [{"src": "bx/v2.mp4", "a": 206200, "b": 208600, "x": 50, "text": "Inside the *factory*"}, {"src": "bx/v2.mp4", "a": 175200, "b": 177400, "x": 50, "text": "The *BOXABL* factory"}, {"src": "bx/v2.mp4", "a": 191900, "b": 194200, "x": 50, "text": "Built on an *assembly line*"}, {"src": "bx/v1.mp4", "a": 184800, "b": 186500, "x": 50}, {"src": "bx/v2.mp4", "a": 196700, "b": 199000, "x": 50, "text": "Stacked and *ready*"}, {"src": "bx/v2.mp4", "a": 215700, "b": 218000, "x": 50}, {"src": "bx/v2.mp4", "a": 23300, "b": 26600, "x": 50, "fit": "contain"}, {"src": "bx/v2.mp4", "a": 33300, "b": 36500, "x": 50, "text": "The home is the *star*"}]}]
+\ No newline at end of file

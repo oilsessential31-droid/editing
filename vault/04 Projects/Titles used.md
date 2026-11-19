@@ -83,3 +83,6 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - The instructor said he is getting SMOKED 💀 (HardScope R3born ep2, 8:34-9:08)
 - N3on goes UPSIDE DOWN for the first time 💀 (HardScope R3born ep2, 9:33-10:00)
 - N3on had to give credit after THIS 💀 (HardScope R3born ep2, 6:45-7:10)
+- A whole house… delivered by CRANE 🏠 (Boxabl Phase 2, crane delivery)
+- Wait till you see INSIDE this home 🏠 (Boxabl Phase 2, Casita interior)
+- This is a HOUSE factory 🏭 (Boxabl Phase 2, factory)
