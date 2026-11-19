@@ -127,23 +127,22 @@ index 0000000..20066b1
 +export const BX = (plans as unknown as BxPlan[]).map(make);
 diff --git a/src/jorho/boxabl2.tsx b/src/jorho/boxabl2.tsx
 new file mode 100644
-index 0000000..6a49646
+index 0000000..a1d9578
 --- /dev/null
 +++ b/src/jorho/boxabl2.tsx
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,86 @@
 +// Boxabl "story" style (2026-11-19), modelled on the user's reference: black frame, hook line on top, full 16:9 video in the
 +// middle (no crop), big reaction line under it, highlighted story captions inside the video, a progress bar, and a closing
 +// "NOW YOU KNOW" lesson card. Sources are silent, so the story is told in on-screen text + music + SFX.
-+import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
++import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 +import {FPS, Music, SfxTrack, clamp, f, sfx} from '../e3/kit';
 +import plans from '../plans/bx2/plans.json';
 +
 +type Seg = {src: string; a: number; b: number; text?: string};
 +export type Bx2Plan = {id: string; top: string; topEmoji: string; react: string; reactEmoji: string; reactAfter: string; reveal: number;
-+  segs: Seg[]; lesson: string[]; music: {file: string; from: number; level: number}};
++  segs: Seg[]; lesson: string[]; vo?: string; lessonMs?: number; music: {file: string; from: number; level: number}};
 +const MONT = 'Montserrat';
 +const VT = 640, VH = 608; // 16:9 box, full width
-+const LESSON_MS = 3600;
 +
 +const emo = (code: string, size: number) => <Img src={staticFile(`emoji-ios/${code}.png`)} style={{width: size, height: size, verticalAlign: `-${size * 0.18}px`, marginLeft: 8}} />;
 +const hl = (t: string) => t.split(/(\*[^*]+\*)/).map((p, i) => p.startsWith('*') ? <span key={i} style={{color: '#2EC5FF'}}>{p.slice(1, -1)}</span> : p);
@@ -153,6 +152,7 @@ index 0000000..6a49646
 +  let t = 0;
 +  for (const s of p.segs) { outs.push(t); t += s.b - s.a; }
 +  const vidEnd = t;
++  const LESSON_MS = p.lessonMs ?? 3600;
 +  const total = vidEnd + LESSON_MS;
 +  const R = outs[p.reveal];
 +  const C = () => {
@@ -208,7 +208,8 @@ index 0000000..6a49646
 +        <div style={{background: 'white', color: '#111', fontFamily: MONT, fontWeight: 800, fontSize: 46, letterSpacing: 9, padding: '8px 30px 8px 40px', borderRadius: 12,
 +          display: 'flex', alignItems: 'center', gap: 12}}>BOXABL<span style={{width: 15, height: 15, background: '#FFB400', display: 'inline-block'}} /></div>
 +      </div>
-+      <Music file={p.music.file} songFrom={p.music.from} level={(tt) => p.music.level * (tt > vidEnd ? 0.7 : 1) * Math.min(1, (total - tt) / 500)} />
++      <Music file={p.music.file} songFrom={p.music.from} level={(tt) => p.music.level * (p.vo ? 0.32 : 1) * Math.min(1, (total - tt) / 500)} />
++      {p.vo && <Audio src={staticFile(p.vo)} volume={1.0} />}
 +      <SfxTrack list={[sfx('jorho-ting', 0, 0.5), ...outs.slice(1).map((c) => sfx('jorho-swish', c - 80, 0.28)),
 +        sfx('cinematic-suspense-riser', Math.max(0, R - 2200), 0.32), sfx('bass-boosted-vine-boom', R, 0.55), sfx('ding', vidEnd, 0.5)]} />
 +    </AbsoluteFill>;
@@ -511,9 +512,9 @@ index 0000000..7680374
 \ No newline at end of file
 diff --git a/src/plans/bx2/plans.json b/src/plans/bx2/plans.json
 new file mode 100644
-index 0000000..9cbe61c
+index 0000000..8063dcb
 --- /dev/null
 +++ b/src/plans/bx2/plans.json
 @@ -0,0 +1 @@
-+[{"id": "truck", "top": "Why is this house FLYING over a backyard?", "topEmoji": "1f633", "react": "WAIT FOR IT\u2026", "reactEmoji": "23f3", "reactAfter": "THAT'S INSANE!", "reveal": 4, "music": {"file": "du-bist-full.mp3", "from": 40000, "level": 0.5}, "segs": [{"src": "bx/v1.mp4", "a": 210000, "b": 212600, "text": "This house is hanging from a *crane*\u2026"}, {"src": "bx/v1.mp4", "a": 212600, "b": 214600, "text": "Nobody built it here."}, {"src": "bx/v1.mp4", "a": 183000, "b": 185000, "text": "It was built *somewhere else*"}, {"src": "bx/v1.mp4", "a": 186500, "b": 189000, "text": "Inside a *BOXABL* factory"}, {"src": "bx/v1.mp4", "a": 193500, "b": 196300, "text": "Then it rode here on a *truck*"}, {"src": "bx/v1.mp4", "a": 204600, "b": 207000, "text": "A crane picks it up\u2026"}, {"src": "bx/v1.mp4", "a": 214000, "b": 216400, "text": "\u2026and sets it *down*"}, {"src": "bx/v1.mp4", "a": 219200, "b": 221600, "text": "Built in a factory. *Delivered* by crane."}], "lesson": ["A *BOXABL* home is built", "in a *factory*,", "then shipped and", "craned into place."]}, {"id": "inside", "top": "There is a HOUSE inside this building\u2026", "topEmoji": "1f440", "react": "LOOK CLOSER\u2026", "reactEmoji": "1f50d", "reactAfter": "WAIT WHAT?!", "reveal": 2, "music": {"file": "blue-yung-kai.mp3", "from": 37000, "level": 0.5}, "segs": [{"src": "bx/v2.mp4", "a": 175200, "b": 177600, "text": "This is the *BOXABL* building"}, {"src": "bx/v2.mp4", "a": 190000, "b": 192500, "text": "Pull up to the front\u2026"}, {"src": "bx/v1.mp4", "a": 15000, "b": 17600, "text": "A full *two-story* house"}, {"src": "bx/v1.mp4", "a": 17600, "b": 20000, "text": "\u2026built *indoors*"}, {"src": "bx/v2.mp4", "a": 191900, "b": 194200, "text": "Homes move down an *assembly line*"}, {"src": "bx/v1.mp4", "a": 184800, "b": 186500, "text": "Machines do the heavy lifting"}, {"src": "bx/v2.mp4", "a": 196700, "b": 199000, "text": "Then they get *wrapped*"}, {"src": "bx/v2.mp4", "a": 206200, "b": 208600, "text": "\u2026ready to *ship out*"}], "lesson": ["*BOXABL* builds homes", "like cars: on an", "*assembly line*,", "inside a factory."]}]
++[{"id": "truck", "top": "Why is this house FLYING over a backyard?", "topEmoji": "1f633", "react": "WAIT FOR IT\u2026", "reactEmoji": "23f3", "reactAfter": "THAT'S INSANE!", "reveal": 4, "music": {"file": "du-bist-full.mp3", "from": 40000, "level": 0.5}, "segs": [{"src": "bx/v1.mp4", "a": 210000, "b": 212303, "text": "This house is hanging from a *crane*\u2026"}, {"src": "bx/v1.mp4", "a": 212600, "b": 214100, "text": "Nobody built it here."}, {"src": "bx/v1.mp4", "a": 183000, "b": 184625, "text": "It was built *somewhere else*"}, {"src": "bx/v1.mp4", "a": 186500, "b": 188379, "text": "Inside a *BOXABL* factory"}, {"src": "bx/v1.mp4", "a": 193500, "b": 195150, "text": "Then it rode here on a *truck*"}, {"src": "bx/v1.mp4", "a": 204600, "b": 206100, "text": "A crane picks it up\u2026"}, {"src": "bx/v1.mp4", "a": 214000, "b": 215500, "text": "\u2026and sets it *down*"}, {"src": "bx/v1.mp4", "a": 219200, "b": 221716, "text": "Built in a factory. *Delivered* by crane."}], "lesson": ["A *BOXABL* home is built", "in a *factory*,", "then shipped and", "craned into place."], "lessonMs": 6149, "vo": "bx/vo_truck.wav"}, {"id": "inside", "top": "There is a HOUSE inside this building\u2026", "topEmoji": "1f440", "react": "LOOK CLOSER\u2026", "reactEmoji": "1f50d", "reactAfter": "WAIT WHAT?!", "reveal": 2, "music": {"file": "blue-yung-kai.mp3", "from": 37000, "level": 0.5}, "segs": [{"src": "bx/v2.mp4", "a": 175200, "b": 177969, "text": "This is the *BOXABL* building"}, {"src": "bx/v2.mp4", "a": 190000, "b": 191500, "text": "Pull up to the front\u2026"}, {"src": "bx/v1.mp4", "a": 15000, "b": 17115, "text": "A full *two-story* house"}, {"src": "bx/v1.mp4", "a": 17600, "b": 19368, "text": "\u2026built *indoors*"}, {"src": "bx/v2.mp4", "a": 191900, "b": 193979, "text": "Homes move down an *assembly line*"}, {"src": "bx/v1.mp4", "a": 184800, "b": 186517, "text": "Machines do the heavy lifting"}, {"src": "bx/v2.mp4", "a": 196700, "b": 198200, "text": "Then they get *wrapped*"}, {"src": "bx/v2.mp4", "a": 206200, "b": 207700, "text": "\u2026ready to *ship out*"}], "lesson": ["*BOXABL* builds homes", "like cars: on an", "*assembly line*,", "inside a factory."], "lessonMs": 6430, "vo": "bx/vo_inside.wav"}]
 \ No newline at end of file
