@@ -98,3 +98,5 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - How a factory builds a HOUSE ⚙️ (Boxabl)
 - Walk around a BOXABL Casita 🏠 (Boxabl)
 - Phase 2 brought the BABY BOX 📦 (Boxabl)
+- Why is this house FLYING over a backyard? 😳 (Boxabl story style)
+- There is a HOUSE inside this building… 👀 (Boxabl story style)
