@@ -1,0 +1,623 @@
+[
+ {
+  "id": "nic-tax",
+  "top": "He really stole the Kitsch Curl Cream \ud83d\ude2d",
+  "reveal": 7,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.55
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 49600,
+    "b": 51600,
+    "x": 50,
+    "y": 60,
+    "text": "Watch his belt \ud83d\udc40"
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 19300,
+    "b": 24000,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 31600,
+    "b": 32600,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 32600,
+    "b": 36500,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 36500,
+    "b": 38400,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 48400,
+    "b": 49600,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 49600,
+    "b": 52000,
+    "x": 50,
+    "y": 60,
+    "text": "Kitsch *Curl Cream*\u2026 in his belt"
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 52200,
+    "b": 54000,
+    "x": 50,
+    "y": 22
+   }
+  ]
+ },
+ {
+  "id": "nic-mom",
+  "top": "Mom got the BIG Kitsch drop this year \ud83c\udf81",
+  "reveal": 4,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "blue-yung-kai.mp3",
+   "from": 37000,
+   "level": 0.55
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 46400,
+    "b": 48200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 25000,
+    "b": 30000,
+    "x": 50,
+    "y": 48
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 39000,
+    "b": 40600,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 41600,
+    "b": 43200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 43300,
+    "b": 46300,
+    "x": 50,
+    "y": 55,
+    "text": "The BIG *Kitsch* drop"
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 48400,
+    "b": 49600,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 59000,
+    "b": 62000,
+    "x": 50,
+    "y": 55
+   }
+  ]
+ },
+ {
+  "id": "nic-lastgift",
+  "top": "Who is Nic's last gift for? \ud83d\udc40",
+  "reveal": 5,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "joyful-chess-slowed.mp3",
+   "from": 84700,
+   "level": 0.55
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 54400,
+    "b": 55400,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 4800,
+    "b": 8300,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 8500,
+    "b": 11200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 32600,
+    "b": 38400,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 41600,
+    "b": 45000,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 53300,
+    "b": 57900,
+    "x": 50,
+    "y": 50
+   }
+  ]
+ },
+ {
+  "id": "nic-sister",
+  "top": "His sister made the nice list \ud83c\udf81",
+  "reveal": 3,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-gut-genug.mp3",
+   "from": 30000,
+   "level": 0.55
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 36500,
+    "b": 38400,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 19300,
+    "b": 20200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 21000,
+    "b": 24000,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 26900,
+    "b": 30000,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 31600,
+    "b": 36500,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 49600,
+    "b": 52000,
+    "x": 50,
+    "y": 60
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 52200,
+    "b": 53300,
+    "x": 50,
+    "y": 22
+   }
+  ]
+ },
+ {
+  "id": "nic-noway",
+  "top": "No way Nic from Love Island is handing out hair gifts as Santa \ud83c\udf85",
+  "reveal": 6,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.55
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 19300,
+    "b": 20200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 21000,
+    "b": 21900,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 22100,
+    "b": 24000,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 0,
+    "b": 1600,
+    "x": 50,
+    "y": 50,
+    "text": "Packed with *Kitsch* \ud83c\udf81"
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 11200,
+    "b": 14500,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 15500,
+    "b": 18000,
+    "x": 50,
+    "y": 50
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 43300,
+    "b": 46300,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 59000,
+    "b": 62500,
+    "x": 50,
+    "y": 55
+   }
+  ]
+ },
+ {
+  "id": "nic-coming",
+  "top": "Saint Nic is coming to town \ud83c\udf85",
+  "reveal": 7,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "blue-yung-kai.mp3",
+   "from": 37000,
+   "level": 0.55
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 0,
+    "b": 1600,
+    "x": 50,
+    "y": 50,
+    "text": "Saint Nic is on the way \ud83c\udf85"
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 8500,
+    "b": 11200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 11200,
+    "b": 14500,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 15500,
+    "b": 18900,
+    "x": 50,
+    "y": 50
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 19300,
+    "b": 20200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 26900,
+    "b": 30000,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 39000,
+    "b": 40600,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 43300,
+    "b": 46300,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 46400,
+    "b": 48200,
+    "x": 50,
+    "y": 22
+   }
+  ]
+ },
+ {
+  "id": "nic-chief",
+  "top": "Meet Kitsch's new Chief Gifting Officer \ud83c\udf85",
+  "reveal": 1,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "joyful-chess-slowed.mp3",
+   "from": 84700,
+   "level": 0.55
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 25000,
+    "b": 29600,
+    "x": 50,
+    "y": 48
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 4800,
+    "b": 8300,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 32600,
+    "b": 38400,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 41600,
+    "b": 46300,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 55400,
+    "b": 56900,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 59000,
+    "b": 63000,
+    "x": 50,
+    "y": 55
+   }
+  ]
+ }
+]
