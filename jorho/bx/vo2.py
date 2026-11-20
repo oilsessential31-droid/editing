@@ -11,6 +11,8 @@ LINES = {
              "on an assembly line, like a car.", "Then it rode here on a truck.", "A crane lifts it up,", "and sets it down, in one piece.",
              "Built in a factory. Delivered whole. That's Boxable."],
 }
+import os
+if os.path.exists(T + '/lines.json'): LINES.update(json.load(open(T + '/lines.json')))
 FIX = {'boxable': 'BOXABL', 'boxable.': 'BOXABL', "boxable's": "BOXABL's", 'box': 'BOXABL'}
 q, pid, pub = sys.argv[1], sys.argv[2], sys.argv[3]
 plans = json.load(open(q)); p = [x for x in plans if x['id'] == pid][0]
