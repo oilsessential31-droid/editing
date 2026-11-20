@@ -619,5 +619,652 @@
     "y": 55
    }
   ]
+ },
+ {
+  "id": "nic2-allout",
+  "top": "Nic went ALL OUT for the women in his life \ud83c\udf81",
+  "reveal": 4,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.0
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 8500,
+    "b": 11200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 1600,
+    "b": 4100,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 4800,
+    "b": 8300,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 19300,
+    "b": 20200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 43300,
+    "b": 46300,
+    "x": 50,
+    "y": 55,
+    "text": "All *Kitsch* \ud83c\udf81"
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 46400,
+    "b": 48200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 32600,
+    "b": 36500,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 36500,
+    "b": 38400,
+    "x": 50,
+    "y": 22
+   }
+  ]
+ },
+ {
+  "id": "nic2-pov",
+  "top": "POV: your brother shows up dressed as Santa \ud83c\udf85",
+  "reveal": 3,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.0
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 21000,
+    "b": 21900,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 19300,
+    "b": 20200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 22100,
+    "b": 24000,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 26900,
+    "b": 30000,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 31600,
+    "b": 32600,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 32600,
+    "b": 36500,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 36500,
+    "b": 38400,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 49600,
+    "b": 52000,
+    "x": 50,
+    "y": 60
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 52200,
+    "b": 53300,
+    "x": 50,
+    "y": 22
+   }
+  ]
+ },
+ {
+  "id": "nic2-sleigh",
+  "top": "Santa's sleigh looks different this year \ud83d\ude99",
+  "reveal": 5,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.0
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 0,
+    "b": 1600,
+    "x": 50,
+    "y": 50,
+    "text": "Santa's sleigh \ud83c\udf85"
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 11200,
+    "b": 14500,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 1600,
+    "b": 4100,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 15500,
+    "b": 18900,
+    "x": 50,
+    "y": 50
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 39000,
+    "b": 40600,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 43300,
+    "b": 46300,
+    "x": 50,
+    "y": 55,
+    "text": "Full of *Kitsch* \ud83c\udf81"
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 48400,
+    "b": 49600,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 59000,
+    "b": 62500,
+    "x": 50,
+    "y": 55
+   }
+  ]
+ },
+ {
+  "id": "nic2-names",
+  "top": "He said he's not naming names\u2026 \ud83d\udc40",
+  "reveal": 5,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.0
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 1600,
+    "b": 4100,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 4800,
+    "b": 8300,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 8500,
+    "b": 11200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 32600,
+    "b": 38400,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 41600,
+    "b": 45000,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 54400,
+    "b": 55400,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 55400,
+    "b": 57900,
+    "x": 50,
+    "y": 55
+   }
+  ]
+ },
+ {
+  "id": "nic2-family",
+  "top": "When Santa brings Kitsch for the whole family \ud83c\udf81",
+  "reveal": 3,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.0
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 43300,
+    "b": 46300,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 19300,
+    "b": 24000,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 32600,
+    "b": 38400,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 39000,
+    "b": 43200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 46400,
+    "b": 48200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 55400,
+    "b": 56900,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 59000,
+    "b": 62000,
+    "x": 50,
+    "y": 55
+   }
+  ]
+ },
+ {
+  "id": "nic2-momreact",
+  "top": "Mom's reaction to Saint Nic \ud83d\ude2d",
+  "reveal": 3,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.0
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 41600,
+    "b": 43200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 39000,
+    "b": 40600,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 25000,
+    "b": 27000,
+    "x": 50,
+    "y": 40
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 0,
+    "b": 1600,
+    "x": 50,
+    "y": 50
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 43300,
+    "b": 46300,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 46400,
+    "b": 48200,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 48400,
+    "b": 49600,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 59000,
+    "b": 62000,
+    "x": 50,
+    "y": 55
+   }
+  ]
+ },
+ {
+  "id": "nic2-sack",
+  "top": "Saint Nic's gift sack was full of Kitsch \ud83c\udf85",
+  "reveal": 2,
+  "badge": "SAINT NIC \u00d7 KITSCH",
+  "audio": true,
+  "fix": {
+   "Kish": "Kitsch",
+   "may": "made",
+   "be": "me",
+   "St.": "Saint",
+   "Nick": "Nic",
+   "Nick.": "Nic"
+  },
+  "colors": {
+   "Kitsch": "#F9FC35",
+   "Saint": "#58EE28",
+   "Nic": "#58EE28",
+   "tax": "#F9FC35",
+   "cute": "#21F5E6",
+   "Mother": "#21F5E6",
+   "all": "#58EE28",
+   "women": "#21F5E6",
+   "everything": "#F9FC35",
+   "officer": "#F9FC35",
+   "gifting": "#F9FC35",
+   "coming": "#21F5E6",
+   "No": "#F9FC35"
+  },
+  "music": {
+   "file": "du-bist-full.mp3",
+   "from": 40000,
+   "level": 0.0
+  },
+  "segs": [
+   {
+    "src": "np/nic.mp4",
+    "a": 32600,
+    "b": 36500,
+    "x": 50,
+    "y": 45
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 11200,
+    "b": 14500,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 15500,
+    "b": 18900,
+    "x": 50,
+    "y": 50
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 31600,
+    "b": 32600,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 36500,
+    "b": 38400,
+    "x": 50,
+    "y": 22
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 44000,
+    "b": 46300,
+    "x": 50,
+    "y": 55
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 49600,
+    "b": 52000,
+    "x": 50,
+    "y": 60
+   },
+   {
+    "src": "np/nic.mp4",
+    "a": 52200,
+    "b": 53300,
+    "x": 50,
+    "y": 22
+   }
+  ]
  }
 ]
