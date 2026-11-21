@@ -128,3 +128,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Watch them DROP a whole house 🏗️ (Boxabl Jorho + VO)
 - How a factory builds a HOUSE ⚙️ (Boxabl Jorho + VO)
 - Walk around a BOXABL Casita 🏠 (Boxabl Jorho + VO)
+- He went NEGATIVE $152,000 💀 (YoungLA Bodybuilders vs Models)
+- He gave MOST AURA to the last person you would expect 💀 (YoungLA)
+- The host couldn't handle this model's walk 😳 (YoungLA)
+- Bodybuilder vs model: who won the AURA battle? 👀 (YoungLA)
