@@ -132,3 +132,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - He gave MOST AURA to the last person you would expect 💀 (YoungLA)
 - The host couldn't handle this model's walk 😳 (YoungLA)
 - Bodybuilder vs model: who won the AURA battle? 👀 (YoungLA)
+- Higgsfield spends over $4M a MONTH on AI 💸 (Higgsfield x 20VC, 33:23)
+- He thought AI would replace these jobs. He was wrong 🤔 (Higgsfield x 20VC, 36:27)
+- He made over $1M… and owns ZERO property 🥹 (Higgsfield x 20VC, 59:16)
+- One full day with his son in 3 months 🥹 (Higgsfield x 20VC, 1:00:14)
