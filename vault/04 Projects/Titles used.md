@@ -136,3 +136,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - He thought AI would replace these jobs. He was wrong 🤔 (Higgsfield x 20VC, 36:27)
 - He made over $1M… and owns ZERO property 🥹 (Higgsfield x 20VC, 59:16)
 - One full day with his son in 3 months 🥹 (Higgsfield x 20VC, 1:00:14)
+- A Burberry model compared Burberry to YoungLA 👀 (YoungLA, Marlon interview)
+- A real BURBERRY model just hit the YoungLA runway 😳 (YoungLA, Marlon walk)
+- Togi told his mom he'd walk the runway… 💀 (YoungLA, Togi)
+- Marlon vs Jay Cutler: who has more AURA? 👀 (YoungLA, Togi + Marlon)
