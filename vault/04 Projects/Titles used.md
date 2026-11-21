@@ -140,3 +140,13 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - A real BURBERRY model just hit the YoungLA runway 😳 (YoungLA, Marlon walk)
 - Togi told his mom he'd walk the runway… 💀 (YoungLA, Togi)
 - Marlon vs Jay Cutler: who has more AURA? 👀 (YoungLA, Togi + Marlon)
+
+## MoonPay (2026-11-21)
+- MoonPay started as a crypto ATM… now it built THIS
+- MoonPay CEO flew to Spain and PayBox booked it
+- MoonPay's 1% rule = 37x better in a year
+- Approve with your passkey… PayBox moves the money
+- MoonPay CEO: PayBox is our most impactful launch EVER
+- Soon businesses could run their OWN PayBox
+- MoonPay's AI CEO hit 9 MILLION impressions in 24 hrs
+- He didn't take his card out once. PayBox paid
