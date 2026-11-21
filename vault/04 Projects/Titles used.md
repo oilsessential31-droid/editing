@@ -150,3 +150,9 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Soon businesses could run their OWN PayBox
 - MoonPay's AI CEO hit 9 MILLION impressions in 24 hrs
 - He didn't take his card out once. PayBox paid
+
+## MoonPay in-person (Fox Business, 2026-11-21)
+- MoonPay CEO: you should control your OWN keys
+- MoonPay CEO: stocks and bonds are going on-chain
+- Should big banks fear MoonPay? The CEO answers
+- MoonPay wants your wallet to beat your BANK
