@@ -156,3 +156,5 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - MoonPay CEO: stocks and bonds are going on-chain
 - Should big banks fear MoonPay? The CEO answers
 - MoonPay wants your wallet to beat your BANK
+- MoonPay CEO: "We see us bridging Wall Street"
+- Who really holds your crypto? MoonPay CEO explains
