@@ -158,3 +158,5 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - MoonPay wants your wallet to beat your BANK
 - MoonPay CEO: "We see us bridging Wall Street"
 - Who really holds your crypto? MoonPay CEO explains
+- MoonPay CEO: taking your card out will DIE
+- Why is everyone going crazy over PayBox?
