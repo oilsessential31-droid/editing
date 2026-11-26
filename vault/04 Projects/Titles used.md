@@ -160,3 +160,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Who really holds your crypto? MoonPay CEO explains
 - MoonPay CEO: taking your card out will DIE
 - Why is everyone going crazy over PayBox?
+
+## eBay Live Holiday Hits (2026-11-26)
+- Alex Ovechkin pulled HIS OWN rookie card on eBay Live
+- Nobody told me Bam Margera was on eBay Live
