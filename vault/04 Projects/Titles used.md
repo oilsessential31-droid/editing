@@ -174,3 +174,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed can't even buy a pack of gum anymore
 - IShowSpeed has been to 100+ countries. What it taught him
 - IShowSpeed asked Emma Grede how to keep the hype going
+- IShowSpeed: "Chat is my family"
+- IShowSpeed's longest break from streaming? One month
+- IShowSpeed's 3 boxes before he says yes to a deal
+- IShowSpeed on failing streams and why he's not scared
