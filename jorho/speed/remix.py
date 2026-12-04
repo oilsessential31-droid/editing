@@ -1,0 +1,15 @@
+# new bg music: serious/family -> beanie/take my hand/mrs magic/yung kai; money/business -> love story/frank saint/runaway
+# no riser/boom fx (green swish + flash transitions stay). music kept low under voice.
+import json, sys
+c9 = sys.argv[1]
+P = json.load(open(c9 + '/plans.json')) + json.load(open(c9 + '/plans2.json'))
+MU = {'sp-lonely': ('sp-beanie.mp3', 21000), 'sp-school': ('sp-takemyhand.mp3', 8000), 'sp-mom': ('sp-mrsmagic.mp3', 9000),
+      'sp-fame': ('sp-yungkai.mp3', 8000), 'sp-world': ('sp-beanie.mp3', 50000), 'sp-money': ('sp-lovestory.mp3', 10000),
+      'sp-slow': ('sp-franksaint.mp3', 8000), 'sp-hype': ('sp-runaway.mp3', 42000)}
+for p in P:
+    f, beat = MU[p['id']]
+    p['music'] = {'file': f, 'beat': beat, 'level': 0.07 if 'yungkai' in f else 0.10}
+    p['fx'] = []
+    p['music']['level'] = {'sp-slow': 0.045, 'sp-mom': 0.05, 'sp-lonely': 0.06, 'sp-world': 0.06, 'sp-hype': 0.07}.get(p['id'], p['music']['level'])
+json.dump(P, open(sys.argv[2], 'w'))
+print([(p['id'], p['music']['file']) for p in P])
