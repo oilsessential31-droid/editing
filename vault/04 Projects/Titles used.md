@@ -170,3 +170,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed made six figures at 15. Where it went
 - IShowSpeed tried to go back to school at 16…
 - IShowSpeed: the hardest part of 200M followers
+- IShowSpeed's mom found out he was streaming at 15
+- IShowSpeed can't even buy a pack of gum anymore
+- IShowSpeed has been to 100+ countries. What it taught him
+- IShowSpeed asked Emma Grede how to keep the hype going
