@@ -164,3 +164,9 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 ## eBay Live Holiday Hits (2026-11-26)
 - Alex Ovechkin pulled HIS OWN rookie card on eBay Live
 - Nobody told me Bam Margera was on eBay Live
+
+## Aspire with Emma Grede — IShowSpeed (2026-12-04)
+- IShowSpeed on the loneliness nobody sees
+- IShowSpeed made six figures at 15. Where it went
+- IShowSpeed tried to go back to school at 16…
+- IShowSpeed: the hardest part of 200M followers
