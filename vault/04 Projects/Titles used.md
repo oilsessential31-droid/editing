@@ -196,3 +196,5 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Why IShowSpeed didn't just sign with a brand
 - What fame really costs IShowSpeed
 - IShowSpeed has only bought two cars in his whole career
+- What IShowSpeed says about his mom
+- How IShowSpeed went from streaming at 13 to pulling crowds
