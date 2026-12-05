@@ -178,3 +178,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed's longest break from streaming? One month
 - IShowSpeed's 3 boxes before he says yes to a deal
 - IShowSpeed on failing streams and why he's not scared
+- IShowSpeed's mom has never been on stream
+- Who taught IShowSpeed to watch his money
+- IShowSpeed hit 1 million subscribers in one week
+- IShowSpeed has been barking since he was 11
