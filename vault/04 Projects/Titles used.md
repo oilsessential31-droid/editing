@@ -198,3 +198,11 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed has only bought two cars in his whole career
 - What IShowSpeed says about his mom
 - How IShowSpeed went from streaming at 13 to pulling crowds
+- IShowSpeed's formula: "I'm an explorer"
+- IShowSpeed on why people don't watch traditional TV
+- IShowSpeed: focus on your core fans and it spreads
+- How many hours IShowSpeed used to stream
+- IShowSpeed's next goal: 100 million on YouTube
+- IShowSpeed: "I love the seed of growth in me"
+- What IShowSpeed wants from the next 10 years
+- The book that changed how IShowSpeed thinks
