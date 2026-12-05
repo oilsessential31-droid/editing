@@ -186,3 +186,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed: "I got this far not thinking about the money"
 - IShowSpeed wants a family by 26
 - Why IShowSpeed always leaves room for the unexpected
+- IShowSpeed's rules for making it as a streamer
+- IShowSpeed: "Discipline beats motivation"
+- IShowSpeed listens to classical music while working out
+- IShowSpeed is worried about streaming less
