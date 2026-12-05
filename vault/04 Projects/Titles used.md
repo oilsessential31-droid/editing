@@ -194,3 +194,5 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed: "It kind of forced me to grow up"
 - IShowSpeed can plan a 2-hour stream in his head
 - Why IShowSpeed didn't just sign with a brand
+- What fame really costs IShowSpeed
+- IShowSpeed has only bought two cars in his whole career
