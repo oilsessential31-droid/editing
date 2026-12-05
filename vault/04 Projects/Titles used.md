@@ -206,3 +206,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed: "I love the seed of growth in me"
 - What IShowSpeed wants from the next 10 years
 - The book that changed how IShowSpeed thinks
+- IShowSpeed: "I hate losing"
+- How IShowSpeed thinks about money
+- IShowSpeed wanted a shoe that could do it all
+- IShowSpeed doesn't want people buying his name

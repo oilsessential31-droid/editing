@@ -90,7 +90,7 @@ index 0000000..5e9b809
 +};
 +export const BX = (plans as unknown as BxPlan[]).map(make);
 diff --git a/src/jorho/clips.tsx b/src/jorho/clips.tsx
-index 75d0c96..c943a73 100644
+index 75d0c96..1295e05 100644
 --- a/src/jorho/clips.tsx
 +++ b/src/jorho/clips.tsx
 @@ -48,6 +48,7 @@ import {Img, staticFile} from 'remotion';
@@ -101,17 +101,18 @@ index 75d0c96..c943a73 100644
  import {BOX_H, Cutout, Frame, GREEN, OneWord, RED, STROBE_CUT, Tints, strobe, wordsFrom, type Word} from './kit';
  import {Chips, Cursor, HandCircle, LIME, RED_INK} from './mg';
  import {Brackets, CleanBg, Clipping, Counter, GridBg, Headline, MarkerX, Meter, PaperBg, PlayGrid, RingTags, Stamp, Struck, Timeline, TwoTone, Typed, cardTransform, type Theme} from './mg2';
-@@ -65,6 +66,9 @@ type Spec = {
+@@ -65,6 +66,10 @@ type Spec = {
    box?: (o: number) => ReactNode; over?: (o: number) => ReactNode; fx?: Sfx[];
    intro?: {theme: Theme; to: number; bg: (o: number) => ReactNode; fg?: (o: number) => ReactNode};
    wideXAt?: (o: number) => number; mattes?: Matte[]; behind?: (o: number) => ReactNode; push?: boolean; capsOff?: [number, number][]; faceY?: (o: number) => number; grade?: string; musicLevel?: (o: number) => number; noIntro?: boolean; mirror?: boolean;
 +  cams?: [number, number, number, number][]; // [out ms, face x, zoom, face y] hard cuts to whoever speaks
 +  emo?: string | null;
++  noSfx?: boolean; // music + speech only, no clicks/whooshes
 +  hi?: Set<string>; // a7 phrase captions: these words glow green
  };
  const Jorho = ({s}: {s: Spec}) => {
    const frame = useCurrentFrame();
-@@ -73,10 +77,12 @@ const Jorho = ({s}: {s: Spec}) => {
+@@ -73,20 +78,22 @@ const Jorho = ({s}: {s: Spec}) => {
    const cam: CamCfg = {src: s.src, tl: s.tl, track: s.track, grade: s.grade ?? GRADE, box: [1080, BOX_H], baseH: 640, faceY: s.faceY ?? 0.42, wideX: s.wideXAt ? () => s.wideXAt!(o) : s.wideX,
      who: () => shotAt(s.shots, o), mattes: s.mattes,
      // slow push-in that restarts on every hard cut, so the frame never sits still
@@ -127,7 +128,19 @@ index 75d0c96..c943a73 100644
        {s.over?.(o)}
        <SpeechTrack src={s.src} tl={s.tl} />
        <Music file={s.music.file} songFrom={s.music.from} level={(t) => (s.musicLevel ? s.musicLevel(t) : s.music.level) * Math.min(1, (s.tl.total - t) / 400)} />
-@@ -977,7 +983,7 @@ const Reel = ({o}: {o: number}) => {
+-      <SfxTrack list={[
++      {!s.noSfx && <SfxTrack list={[
+         sfx('jorho-ting', 0, 0.55),
+         ...s.strobes.map((t) => sfx('jorho-flash', t, 0.7)),
+         ...s.swish.map((t) => sfx('jorho-swish', t, 0.45)),
+         ...(s.beeps ?? []).map((t) => sfx('jorho-beep', t, 0.35)),
+         ...(s.fx ?? []),
+-      ]} />
++      ]} />}
+     </>}>
+     <AbsoluteFill style={{filter: strobe(o, s.strobes) || undefined}}>
+       {s.intro && o < s.intro.to && s.intro.bg(o)}
+@@ -977,7 +984,7 @@ const Reel = ({o}: {o: number}) => {
    const k = Math.min(1, (o - REEL[i]) / 70);
    return <div style={{position: 'absolute', left: 40, top: 610, width: 250, height: 320, borderRadius: 20, overflow: 'hidden', background: '#111',
      border: `6px solid ${last ? '#F9FC35' : '#fff'}`, boxShadow: last ? '0 0 34px rgba(249,252,53,.7)' : '0 10px 30px rgba(0,0,0,.5)', transform: `translateY(${(1 - k) * -14}px)`}}>
@@ -136,7 +149,7 @@ index 75d0c96..c943a73 100644
        : <Img src={staticFile(`img/jorho/${REEL_IMG[i % 3]}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%'}} />}
    </div>;
  };
-@@ -1089,3 +1095,80 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
+@@ -1089,3 +1096,81 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
    tints: [[K26.della, '#FF4DCB'], [K26.tension, '#2b6cff']], music: {file: 'Sneaky_Snitch.mp3', from: 0, level: 0.12}};
  export const GOAT31_MS = GOAT26_MS;
  export const JorhoGoat31 = () => <Jorho s={GOAT31} />;
@@ -196,6 +209,7 @@ index 75d0c96..c943a73 100644
 +    music: {file: p.music.file, from: p.music.beat - (st[0] ?? 0), level: p.music.level ?? 0.3},
 +    emo: p.emo,
 +    hi: p.caps === 'a7' ? new Set(Object.keys(p.colors ?? {}).map((k) => (p.fix ?? {})[k.replace(/[.,!?]+$/g, '')] ?? k.replace(/[.,!?]+$/g, ''))) : undefined,
++    noSfx: true,
 +    cams: p.cams?.map(([si, off, x, z, y]) => [tl.segOut[si] + off, x, z, y] as [number, number, number, number]),
 +    // Jorho rule: keep the "TREVOR LAWRENCE · NFL QB" label under the box (slides in after the intro)
 +    // blurBand hides the source's own burned-in subtitles (screen y range inside the box)
