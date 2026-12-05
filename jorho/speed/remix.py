@@ -2,16 +2,17 @@
 # no riser/boom fx (green swish + flash transitions stay). music kept low under voice.
 import json, sys
 c9 = sys.argv[1]
-P = json.load(open(c9 + '/plans.json')) + json.load(open(c9 + '/plans2.json')) + json.load(open(c9 + '/plans3.json')) + json.load(open(c9 + '/plans4.json'))
+P = json.load(open(c9 + '/plans.json')) + json.load(open(c9 + '/plans2.json')) + json.load(open(c9 + '/plans3.json')) + json.load(open(c9 + '/plans4.json')) + json.load(open(c9 + '/plans5.json'))
 MU = {'sp-lonely': ('sp-beanie.mp3', 21000), 'sp-school': ('sp-takemyhand.mp3', 8000), 'sp-mom': ('sp-mrsmagic.mp3', 9000),
       'sp-fame': ('sp-yungkai.mp3', 8000), 'sp-world': ('sp-beanie.mp3', 50000), 'sp-money': ('sp-lovestory.mp3', 10000),
       'sp-slow': ('sp-franksaint.mp3', 8000), 'sp-hype': ('sp-runaway.mp3', 42000),
       'sp-chat': ('sp-mrsmagic.mp3', 70000), 'sp-fear': ('sp-takemyhand.mp3', 60000), 'sp-grind': ('sp-franksaint.mp3', 50000), 'sp-boxes': ('sp-lovestory.mp3', 45000),
-      'sp-private': ('sp-beanie.mp3', 90000), 'sp-budget': ('sp-runaway.mp3', 70000), 'sp-million': ('sp-lovestory.mp3', 50000), 'sp-bark': ('sp-yungkai.mp3', 100000)}
+      'sp-private': ('sp-beanie.mp3', 90000), 'sp-budget': ('sp-runaway.mp3', 70000), 'sp-million': ('sp-lovestory.mp3', 50000), 'sp-bark': ('sp-yungkai.mp3', 100000),
+      'sp-crowds': ('sp-franksaint.mp3', 30000), 'sp-notmoney': ('sp-lovestory.mp3', 20000), 'sp-future': ('sp-takemyhand.mp3', 90000), 'sp-unexpected': ('sp-runaway.mp3', 40000)}
 for p in P:
     f, beat = MU[p['id']]
     p['music'] = {'file': f, 'beat': beat, 'level': 0.07 if 'yungkai' in f else 0.10}
     p['fx'] = []
-    p['music']['level'] = {'sp-slow': 0.045, 'sp-mom': 0.05, 'sp-lonely': 0.06, 'sp-world': 0.06, 'sp-hype': 0.07, 'sp-chat': 0.13, 'sp-fear': 0.13, 'sp-grind': 0.13, 'sp-boxes': 0.13, 'sp-private': 0.13, 'sp-budget': 0.13, 'sp-million': 0.13, 'sp-bark': 0.09}.get(p['id'], p['music']['level'])
+    p['music']['level'] = {'sp-slow': 0.045, 'sp-mom': 0.05, 'sp-lonely': 0.06, 'sp-world': 0.06, 'sp-hype': 0.07, 'sp-chat': 0.13, 'sp-fear': 0.13, 'sp-grind': 0.13, 'sp-boxes': 0.13, 'sp-private': 0.13, 'sp-budget': 0.13, 'sp-million': 0.13, 'sp-bark': 0.09, 'sp-crowds': 0.13, 'sp-notmoney': 0.13, 'sp-future': 0.13, 'sp-unexpected': 0.13}.get(p['id'], p['music']['level'])
 json.dump(P, open(sys.argv[2], 'w'))
 print([(p['id'], p['music']['file']) for p in P])

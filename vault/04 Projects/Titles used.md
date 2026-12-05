@@ -182,3 +182,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Who taught IShowSpeed to watch his money
 - IShowSpeed hit 1 million subscribers in one week
 - IShowSpeed has been barking since he was 11
+- The moment IShowSpeed knew he had something
+- IShowSpeed: "I got this far not thinking about the money"
+- IShowSpeed wants a family by 26
+- Why IShowSpeed always leaves room for the unexpected
