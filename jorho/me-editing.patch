@@ -219,7 +219,7 @@ index 75d0c96..c943a73 100644
 +});
 diff --git a/src/jorho/phrase.tsx b/src/jorho/phrase.tsx
 new file mode 100644
-index 0000000..1dce1fd
+index 0000000..0445187
 --- /dev/null
 +++ b/src/jorho/phrase.tsx
 @@ -0,0 +1,55 @@
@@ -267,12 +267,12 @@ index 0000000..1dce1fd
 +      if (H) {
 +        // light band sweeps left→right every ~1.2 s
 +        const sweep = ((frame * 4) % 160) - 30;
-+        return <span key={j} style={{fontFamily: POP, fontStyle: 'italic', fontWeight: 800, fontSize: 92, margin: '0 10px', display: 'inline-block',
++        return <span key={j} style={{fontFamily: POP, fontStyle: 'italic', fontWeight: 800, fontSize: 66, margin: "0 7px", display: 'inline-block',
 +          backgroundImage: `linear-gradient(105deg, transparent ${sweep - 12}%, rgba(255,255,255,0.95) ${sweep}%, transparent ${sweep + 12}%), linear-gradient(180deg, #B8FF6A 0%, #4CF02A 45%, #18C21A 100%)`,
 +          WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
 +          filter: `drop-shadow(0 0 ${18 + 8 * Math.sin(frame / 5)}px rgba(70,255,60,0.9)) drop-shadow(0 4px 6px rgba(0,0,0,0.6))`, opacity: said ? 1 : 0.0}}>{t}</span>;
 +      }
-+      return <span key={j} style={{fontFamily: MONT, fontWeight: 800, fontSize: 88, margin: '0 10px', display: 'inline-block',
++      return <span key={j} style={{fontFamily: MONT, fontWeight: 800, fontSize: 64, margin: "0 7px", display: 'inline-block',
 +        backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 50%, #CFD3DA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
 +        filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.75)) drop-shadow(0 0 2px rgba(0,0,0,0.5))', opacity: said ? 1 : 0.0}}>{t}</span>;
 +    })}

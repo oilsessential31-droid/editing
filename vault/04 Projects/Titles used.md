@@ -190,3 +190,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed: "Discipline beats motivation"
 - IShowSpeed listens to classical music while working out
 - IShowSpeed is worried about streaming less
+- Why IShowSpeed keeps someone who's not a yes man
+- IShowSpeed: "It kind of forced me to grow up"
+- IShowSpeed can plan a 2-hour stream in his head
+- Why IShowSpeed didn't just sign with a brand
