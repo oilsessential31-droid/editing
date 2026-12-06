@@ -32,11 +32,11 @@ def cut_near(t, win=700):
     F = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).astype(np.float32)
     d = np.abs(np.diff(F, axis=0)).mean(axis=(1, 2)); i = int(d.argmax())
     return a + (i + 1) * 40 if d[i] > 18 else t
-P = [dict(id='dc-ggg', top='David Benavidez on sparring Golovkin at 15', emo='1f94a',
+P = [dict(id='dc-ggg', top='no way sparring GGG at 15 felt like that', emo='1f62d',
   segs=[[1394620, 1398500], [1318300, 1335900], [1356700, 1365200], [1394620, 1419100]],
   keys=['death', 'kill', 'power', 'scared'], strobe=[1, 2, 3],
   hi=['death', 'kill', 'Golovkin', 'Gennady', '15', 'power', '16', 'ounce', 'gloves', 'insane', 'scared', 'dad', 'die', 'knocked', 'perfect', 'sparring', 'level'],
-  fx=[('meme-dundun', 'death', 0, 0.45), ('boxing-bell', None, 1, 0.35), ('vine-boom', 1334650, 1, 0.45), ('meme-impact', 1364600, 2, 0.4),
+  fx=[('meme-dundun', 'death', 0, 0.45), ('meme-orch', None, 1, 0.4), ('vine-boom', 1334650, 1, 0.45), ('meme-impact', 1364600, 2, 0.4),
       ('anime-wow', 'insane', 2, 0.45), ('heartbeat-loud', 'tighten', 3, 0.25), ('record-scratch', 'secret', 3, 0.4), ('meme-bonk', 'ass', 3, 0.45),
       ('spongebob-boowomp', 1418900, 3, 0.35)],
   music=('dc-eclipser.mp3', 30000, 0.15))]
@@ -63,6 +63,6 @@ for p in P:
     f, beat, lvl = p['music']
     out.append({'id': p['id'], 'src': 'dc/db.mp4', 'segs': sg, 'top': p['top'], 'emo': p['emo'], 'words': W, 'green': green, 'red': [],
                 'strobeSegs': p['strobe'], 'fix': {}, 'colors': {h: Y for h in p['hi']}, 'music': {'file': f, 'beat': beat, 'level': lvl},
-                'wm': 'dc/wmfull.png', 'wmFull': True, 'cams': cams, 'fx': fx, 'cuts': [], 'caps': 'a7', 'wordY': 1400, 'loud': True})
+                'wm': 'dc/wmfull.png', 'wmFull': True, 'light': True, 'cams': cams, 'fx': fx, 'cuts': [], 'caps': 'a7', 'wordY': 1400, 'loud': True})
     print(p['id'], round(sum(b - a for a, b in sg) / 1000, 1), 's AD@', bad[:5], 'fx', fx)
 json.dump(out, open(out_path, 'w'))
