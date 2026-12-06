@@ -210,3 +210,7 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - How IShowSpeed thinks about money
 - IShowSpeed wanted a shoe that could do it all
 - IShowSpeed doesn't want people buying his name
+- How IShowSpeed stays this close to his fans
+- IShowSpeed: business is different from content
+- IShowSpeed on asking fans to spend money
+- IShowSpeed: "You have to literally just be free"
