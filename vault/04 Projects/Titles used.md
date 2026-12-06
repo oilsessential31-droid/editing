@@ -214,3 +214,4 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed: business is different from content
 - IShowSpeed on asking fans to spend money
 - IShowSpeed: "You have to literally just be free"
+- David Benavidez on sparring Golovkin at 15

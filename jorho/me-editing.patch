@@ -90,7 +90,7 @@ index 0000000..5e9b809
 +};
 +export const BX = (plans as unknown as BxPlan[]).map(make);
 diff --git a/src/jorho/clips.tsx b/src/jorho/clips.tsx
-index 75d0c96..1295e05 100644
+index 75d0c96..f45613d 100644
 --- a/src/jorho/clips.tsx
 +++ b/src/jorho/clips.tsx
 @@ -48,6 +48,7 @@ import {Img, staticFile} from 'remotion';
@@ -179,7 +179,7 @@ index 75d0c96..1295e05 100644
 +  strobeSegs: number[]; wideX?: number; wordY?: number; fix?: Record<string, string>; colors?: Record<string, string>;
 +  cut?: {file: string; at: number; to: number}; music: {file: string; beat: number; level?: number};
 +  // card pulls: reveal moment (source ms) → strobe + boom + cash, title stack until the end
-+  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string; cams?: [number, number, number, number, number][]; cuts?: {file: string; at: number; to: number; x?: number}[]; blurBand?: [number, number]; blurWhen?: [number, number][]; emo?: string; wm?: string; caps?: 'a7'};
++  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string; cams?: [number, number, number, number, number][]; cuts?: {file: string; at: number; to: number; x?: number}[]; blurBand?: [number, number]; blurWhen?: [number, number][]; emo?: string; wm?: string; caps?: 'a7'; loud?: boolean; wmFull?: boolean};
 +// title stack for card pulls: PLAYER (white) / PARALLEL (red) / $PRICE (green), slams in one line at a time
 +const Stack41 = ({o, at, player, parallel, price}: {o: number; at: number; player: string; parallel: string; price: string}) => {
 +  if (o < at) return null;
@@ -209,11 +209,11 @@ index 75d0c96..1295e05 100644
 +    music: {file: p.music.file, from: p.music.beat - (st[0] ?? 0), level: p.music.level ?? 0.3},
 +    emo: p.emo,
 +    hi: p.caps === 'a7' ? new Set(Object.keys(p.colors ?? {}).map((k) => (p.fix ?? {})[k.replace(/[.,!?]+$/g, '')] ?? k.replace(/[.,!?]+$/g, ''))) : undefined,
-+    noSfx: true,
++    noSfx: !p.loud,
 +    cams: p.cams?.map(([si, off, x, z, y]) => [tl.segOut[si] + off, x, z, y] as [number, number, number, number]),
 +    // Jorho rule: keep the "TREVOR LAWRENCE · NFL QB" label under the box (slides in after the intro)
 +    // blurBand hides the source's own burned-in subtitles (screen y range inside the box)
-+    over: (p.label || p.blurBand || p.wm) ? (o) => <>{p.wm && <Img src={staticFile(p.wm)} style={{position: 'absolute', left: 90, width: 900, top: 1520}} />}{p.blurBand && (!p.blurWhen || p.blurWhen.some(([a, b]) => o >= near(a) && o < near(b))) && <div style={{position: 'absolute', left: 0, width: 1080, top: p.blurBand[0], height: p.blurBand[1] - p.blurBand[0],
++    over: (p.label || p.blurBand || p.wm) ? (o) => <>{p.wm && <Img src={staticFile(p.wm)} style={p.wmFull ? {position: 'absolute', left: 0, top: 0, width: 1080, height: 1920} : {position: 'absolute', left: 90, width: 900, top: 1520}} />}{p.blurBand && (!p.blurWhen || p.blurWhen.some(([a, b]) => o >= near(a) && o < near(b))) && <div style={{position: 'absolute', left: 0, width: 1080, top: p.blurBand[0], height: p.blurBand[1] - p.blurBand[0],
 +      backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)'}} />}{p.label && <div style={{position: 'absolute', left: 0, width: 1080, top: 1530, display: 'flex', justifyContent: 'center',
 +      opacity: Math.min(1, Math.max(0, (o - 500) / 300)), transform: `translateY(${Math.max(0, 1 - (o - 500) / 300) * 30}px)`}}>
 +      <div style={{background: '#F9FC35', color: '#111', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 46, padding: '10px 28px', borderRadius: 12}}>{p.label}</div>
