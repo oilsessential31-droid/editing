@@ -44,8 +44,7 @@ P.append(dict(id='dc-heavy', top='Bro really said *"I guess I gotta go up"*', em
   segs=[[866580, 875700], [842240, 866400], [875700, 886700]],
   keys=['tyson', 'tyson', 'usyk'], strobe=[1, 2],
   hi=['heavyweight', 'Fury', 'Tyson', 'Usyk', 'Joshua', 'Anthony', 'three', 'rounds', 'respect', 'funny', 'huh', 'up', 'future', 'decision', 'work'],
-  fx=[('rev-whoosh', None, 1, 0.4), ('meme-shutter', 845900, 1, 0.4), ('meme-impact', 852300, 1, 0.45), ('huh-cat', 872450, 0, 0.4),
-      ('vine-boom', 875150, 0, 0.45), ('mg-boom', 886900, 2, 0.4)] + [('jorho-swish', t, 0, 0.45) for t in (869950, 870850, 843250, 850300, 860250, 879400)],
+  fx=[('meme-impact', 852300, 1, 0.45), ('vine-boom', 875150, 0, 0.45), ('mg-boom', 886900, 2, 0.4)] + [('jorho-swish', t, 0, 0.45) for t in (870850, 850300, 860250)],
   cuts=[('dc_fury.png', 869950, 870850), ('dc_usyk.png', 870850, 872600), ('dc_fury.png', 843250, 848200), ('dc_aj.png', 850300, 852400),
         ('dc_fury.png', 860250, 866200), ('dc_usyk.png', 879400, 881700)],
   music=('dc-midnight.mp3', 30000, 0.14)))
