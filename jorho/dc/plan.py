@@ -32,7 +32,7 @@ def cut_near(t, win=700):
     F = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).astype(np.float32)
     d = np.abs(np.diff(F, axis=0)).mean(axis=(1, 2)); i = int(d.argmax())
     return a + (i + 1) * 40 if d[i] > 18 else t
-P = [dict(id='dc-ggg', top='no way sparring GGG at 15 felt like that', emo='1f62d',
+P = [dict(id='dc-ggg', top='No way sparring *GGG at 15* felt like that', emo='1f62d',
   segs=[[1394620, 1398500], [1318300, 1335900], [1356700, 1365200], [1394620, 1419100]],
   keys=['death', 'kill', 'power', 'scared'], strobe=[1, 2, 3],
   hi=['death', 'kill', 'Golovkin', 'Gennady', '15', 'power', '16', 'ounce', 'gloves', 'insane', 'scared', 'dad', 'die', 'knocked', 'perfect', 'sparring', 'level'],

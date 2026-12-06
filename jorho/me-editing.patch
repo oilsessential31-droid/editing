@@ -233,7 +233,7 @@ index 75d0c96..2044cd2 100644
 +  return [`J41-${p.id}`, () => <Jorho s={s} />, s.tl.total] as const;
 +});
 diff --git a/src/jorho/kit.tsx b/src/jorho/kit.tsx
-index 2f8a13f..f4cab1b 100644
+index 2f8a13f..34f6acc 100644
 --- a/src/jorho/kit.tsx
 +++ b/src/jorho/kit.tsx
 @@ -29,18 +29,18 @@ export const introFilter = (o: number) => {
@@ -255,7 +255,7 @@ index 2f8a13f..f4cab1b 100644
 -      <div style={{fontFamily: MONT, fontWeight: 700, fontSize: 58, lineHeight: '65px', color: 'white', textAlign: 'center', maxWidth: 900}}>
 -        {top}<Img src={staticFile('emoji-ios/1f480.png')} style={{width: 50, height: 50, verticalAlign: '-6px', marginLeft: 4}} />
 +      <div style={{fontFamily: MONT, fontWeight: 700, fontSize: 58, lineHeight: '65px', color: light ? '#111' : 'white', textAlign: 'center', maxWidth: 900}}>
-+        {top}{emo !== null && <Img src={staticFile(`emoji-ios/${emo ?? '1f480'}.png`)} style={{width: 50, height: 50, verticalAlign: '-6px', marginLeft: 4}} />}
++        {top.split(/(\*[^*]+\*)/).map((t, i) => t.startsWith('*') && t.endsWith('*') && t.length > 2 ? <span key={i} style={{color: '#E3191B'}}>{t.slice(1, -1)}</span> : t)}{emo !== null && <Img src={staticFile(`emoji-ios/${emo ?? '1f480'}.png`)} style={{width: 50, height: 50, verticalAlign: '-6px', marginLeft: 4}} />}
        </div>
      </div>
      {over}

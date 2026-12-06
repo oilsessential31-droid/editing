@@ -214,4 +214,4 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed: business is different from content
 - IShowSpeed on asking fans to spend money
 - IShowSpeed: "You have to literally just be free"
-- no way sparring GGG at 15 felt like that
+- No way sparring GGG at 15 felt like that
