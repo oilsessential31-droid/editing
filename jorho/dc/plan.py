@@ -32,7 +32,7 @@ def cut_near(t, win=700):
     F = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).astype(np.float32)
     d = np.abs(np.diff(F, axis=0)).mean(axis=(1, 2)); i = int(d.argmax())
     return a + (i + 1) * 40 if d[i] > 18 else t
-P = [dict(id='dc-ggg', top="The fact it wasn't even the *punches* he was afraid of", emo='1f62d',
+P = [dict(id='dc-ggg', top="The fact that it wasn't even the *punches* that he was afraid of", emo='1f62d',
   segs=[[1361720, 1364600], [1318300, 1335900], [1356700, 1365200], [1394620, 1419100]],
   keys=['power', 'kill', 'power', 'scared'], strobe=[1, 2, 3],
   hi=['death', 'kill', 'Golovkin', 'Gennady', '15', 'power', '16', 'ounce', 'gloves', 'insane', 'scared', 'dad', 'die', 'knocked', 'perfect', 'sparring', 'level'],
@@ -63,6 +63,6 @@ for p in P:
     f, beat, lvl = p['music']
     out.append({'id': p['id'], 'src': 'dc/db.mp4', 'segs': sg, 'top': p['top'], 'emo': p['emo'], 'words': W, 'green': green, 'red': [],
                 'strobeSegs': p['strobe'], 'fix': {}, 'colors': {h: Y for h in p['hi']}, 'music': {'file': f, 'beat': beat, 'level': lvl},
-                'wm': 'dc/wmfull.png', 'wmFull': True, 'light': True, 'cams': cams, 'fx': fx, 'cuts': [], 'caps': 'a7', 'wordY': 1400, 'loud': True})
+                'wm': 'dc/wmfull.png', 'wmFull': True, 'light': True, 'topSize': 50, 'cams': cams, 'fx': fx, 'cuts': [], 'caps': 'a7', 'wordY': 1400, 'loud': True})
     print(p['id'], round(sum(b - a for a, b in sg) / 1000, 1), 's AD@', bad[:5], 'fx', fx)
 json.dump(out, open(out_path, 'w'))

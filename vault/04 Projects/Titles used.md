@@ -214,4 +214,4 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed: business is different from content
 - IShowSpeed on asking fans to spend money
 - IShowSpeed: "You have to literally just be free"
-- The fact it wasn't even the punches he was afraid of
+- The fact that it wasn't even the punches that he was afraid of

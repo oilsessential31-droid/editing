@@ -90,7 +90,7 @@ index 0000000..5e9b809
 +};
 +export const BX = (plans as unknown as BxPlan[]).map(make);
 diff --git a/src/jorho/clips.tsx b/src/jorho/clips.tsx
-index 75d0c96..2044cd2 100644
+index 75d0c96..b40cbd7 100644
 --- a/src/jorho/clips.tsx
 +++ b/src/jorho/clips.tsx
 @@ -48,6 +48,7 @@ import {Img, staticFile} from 'remotion';
@@ -101,19 +101,20 @@ index 75d0c96..2044cd2 100644
  import {BOX_H, Cutout, Frame, GREEN, OneWord, RED, STROBE_CUT, Tints, strobe, wordsFrom, type Word} from './kit';
  import {Chips, Cursor, HandCircle, LIME, RED_INK} from './mg';
  import {Brackets, CleanBg, Clipping, Counter, GridBg, Headline, MarkerX, Meter, PaperBg, PlayGrid, RingTags, Stamp, Struck, Timeline, TwoTone, Typed, cardTransform, type Theme} from './mg2';
-@@ -65,6 +66,11 @@ type Spec = {
+@@ -65,6 +66,12 @@ type Spec = {
    box?: (o: number) => ReactNode; over?: (o: number) => ReactNode; fx?: Sfx[];
    intro?: {theme: Theme; to: number; bg: (o: number) => ReactNode; fg?: (o: number) => ReactNode};
    wideXAt?: (o: number) => number; mattes?: Matte[]; behind?: (o: number) => ReactNode; push?: boolean; capsOff?: [number, number][]; faceY?: (o: number) => number; grade?: string; musicLevel?: (o: number) => number; noIntro?: boolean; mirror?: boolean;
 +  cams?: [number, number, number, number][]; // [out ms, face x, zoom, face y] hard cuts to whoever speaks
 +  emo?: string | null;
++  topSize?: number;
 +  light?: boolean; // white bars above/below the video
 +  noSfx?: boolean; // music + speech only, no clicks/whooshes
 +  hi?: Set<string>; // a7 phrase captions: these words glow green
  };
  const Jorho = ({s}: {s: Spec}) => {
    const frame = useCurrentFrame();
-@@ -73,20 +79,22 @@ const Jorho = ({s}: {s: Spec}) => {
+@@ -73,20 +80,22 @@ const Jorho = ({s}: {s: Spec}) => {
    const cam: CamCfg = {src: s.src, tl: s.tl, track: s.track, grade: s.grade ?? GRADE, box: [1080, BOX_H], baseH: 640, faceY: s.faceY ?? 0.42, wideX: s.wideXAt ? () => s.wideXAt!(o) : s.wideX,
      who: () => shotAt(s.shots, o), mattes: s.mattes,
      // slow push-in that restarts on every hard cut, so the frame never sits still
@@ -122,7 +123,7 @@ index 75d0c96..2044cd2 100644
 +    zoom: s.push ? () => { const st = s.shots.reduce((a, [t]) => (o >= t ? t : a), 0); return 1 + 0.07 * ease(o, st, 3500, (v) => v); } : undefined,
 +    ...(s.cams ? (() => { const c = s.cams!.reduce((a, q) => (o >= q[0] ? q : a), s.cams![0]); const p = 1 + 0.05 * Math.min(1, (o - c[0]) / 3000);
 +      return {wideX: () => c[1], wideY: () => c[3], zoom: () => c[2] * p}; })() : {})};
-+  return <Frame o={o} top={s.top} noIntro={s.noIntro} emo={s.emo} light={s.light}
++  return <Frame o={o} top={s.top} noIntro={s.noIntro} emo={s.emo} light={s.light} topSize={s.topSize}
      over={<>
 -      {!(s.capsOff ?? []).some(([a, b]) => o >= a && o < b) && <OneWord o={o} words={s.words} y={s.wordY} />}
 +      {!(s.capsOff ?? []).some(([a, b]) => o >= a && o < b) && (s.hi ? <Phrase o={o} words={s.words} y={s.wordY} hi={s.hi} /> : <OneWord o={o} words={s.words} y={s.wordY} />)}
@@ -141,7 +142,7 @@ index 75d0c96..2044cd2 100644
      </>}>
      <AbsoluteFill style={{filter: strobe(o, s.strobes) || undefined}}>
        {s.intro && o < s.intro.to && s.intro.bg(o)}
-@@ -977,7 +985,7 @@ const Reel = ({o}: {o: number}) => {
+@@ -977,7 +986,7 @@ const Reel = ({o}: {o: number}) => {
    const k = Math.min(1, (o - REEL[i]) / 70);
    return <div style={{position: 'absolute', left: 40, top: 610, width: 250, height: 320, borderRadius: 20, overflow: 'hidden', background: '#111',
      border: `6px solid ${last ? '#F9FC35' : '#fff'}`, boxShadow: last ? '0 0 34px rgba(249,252,53,.7)' : '0 10px 30px rgba(0,0,0,.5)', transform: `translateY(${(1 - k) * -14}px)`}}>
@@ -150,7 +151,7 @@ index 75d0c96..2044cd2 100644
        : <Img src={staticFile(`img/jorho/${REEL_IMG[i % 3]}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%'}} />}
    </div>;
  };
-@@ -1089,3 +1097,81 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
+@@ -1089,3 +1098,81 @@ const GOAT31: Spec = {...GOAT26, top: 'He picked this guy over MJ and LeBron 
    tints: [[K26.della, '#FF4DCB'], [K26.tension, '#2b6cff']], music: {file: 'Sneaky_Snitch.mp3', from: 0, level: 0.12}};
  export const GOAT31_MS = GOAT26_MS;
  export const JorhoGoat31 = () => <Jorho s={GOAT31} />;
@@ -180,7 +181,7 @@ index 75d0c96..2044cd2 100644
 +  strobeSegs: number[]; wideX?: number; wordY?: number; fix?: Record<string, string>; colors?: Record<string, string>;
 +  cut?: {file: string; at: number; to: number}; music: {file: string; beat: number; level?: number};
 +  // card pulls: reveal moment (source ms) → strobe + boom + cash, title stack until the end
-+  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string; cams?: [number, number, number, number, number][]; cuts?: {file: string; at: number; to: number; x?: number}[]; blurBand?: [number, number]; blurWhen?: [number, number][]; emo?: string; wm?: string; caps?: 'a7'; loud?: boolean; wmFull?: boolean; light?: boolean};
++  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string; cams?: [number, number, number, number, number][]; cuts?: {file: string; at: number; to: number; x?: number}[]; blurBand?: [number, number]; blurWhen?: [number, number][]; emo?: string; wm?: string; caps?: 'a7'; loud?: boolean; wmFull?: boolean; light?: boolean; topSize?: number};
 +// title stack for card pulls: PLAYER (white) / PARALLEL (red) / $PRICE (green), slams in one line at a time
 +const Stack41 = ({o, at, player, parallel, price}: {o: number; at: number; player: string; parallel: string; price: string}) => {
 +  if (o < at) return null;
@@ -210,7 +211,7 @@ index 75d0c96..2044cd2 100644
 +    music: {file: p.music.file, from: p.music.beat - (st[0] ?? 0), level: p.music.level ?? 0.3},
 +    emo: p.emo,
 +    hi: p.caps === 'a7' ? new Set(Object.keys(p.colors ?? {}).map((k) => (p.fix ?? {})[k.replace(/[.,!?]+$/g, '')] ?? k.replace(/[.,!?]+$/g, ''))) : undefined,
-+    noSfx: !p.loud, light: p.light,
++    noSfx: !p.loud, light: p.light, topSize: p.topSize,
 +    cams: p.cams?.map(([si, off, x, z, y]) => [tl.segOut[si] + off, x, z, y] as [number, number, number, number]),
 +    // Jorho rule: keep the "TREVOR LAWRENCE · NFL QB" label under the box (slides in after the intro)
 +    // blurBand hides the source's own burned-in subtitles (screen y range inside the box)
@@ -233,7 +234,7 @@ index 75d0c96..2044cd2 100644
 +  return [`J41-${p.id}`, () => <Jorho s={s} />, s.tl.total] as const;
 +});
 diff --git a/src/jorho/kit.tsx b/src/jorho/kit.tsx
-index 2f8a13f..34f6acc 100644
+index 2f8a13f..3f34e76 100644
 --- a/src/jorho/kit.tsx
 +++ b/src/jorho/kit.tsx
 @@ -29,18 +29,18 @@ export const introFilter = (o: number) => {
@@ -241,7 +242,7 @@ index 2f8a13f..34f6acc 100644
    return `blur(${blur}px) brightness(${bright}) contrast(${2 - bright * 0.9 > 0.6 ? 2 - bright * 0.9 : 0.6})`;
  };
 -export const Frame = ({o, top, children, over, noIntro}: {o: number; top: string; children: ReactNode; over?: ReactNode; noIntro?: boolean}) => {
-+export const Frame = ({o, top, children, over, noIntro, emo, light}: {o: number; top: string; children: ReactNode; over?: ReactNode; noIntro?: boolean; emo?: string | null; light?: boolean}) => {
++export const Frame = ({o, top, children, over, noIntro, emo, light, topSize}: {o: number; top: string; children: ReactNode; over?: ReactNode; noIntro?: boolean; emo?: string | null; light?: boolean; topSize?: number}) => {
    const f = noIntro ? 999 : fr(o);
    const t = interpolate(f, INTRO_F, INTRO_TOP, clamp);
    const b = interpolate(f, INTRO_F, INTRO_BOT, clamp);
@@ -254,7 +255,7 @@ index 2f8a13f..34f6acc 100644
      <div style={{position: 'absolute', left: 0, width: W, bottom: 1920 - t + 3, display: 'flex', justifyContent: 'center'}}>
 -      <div style={{fontFamily: MONT, fontWeight: 700, fontSize: 58, lineHeight: '65px', color: 'white', textAlign: 'center', maxWidth: 900}}>
 -        {top}<Img src={staticFile('emoji-ios/1f480.png')} style={{width: 50, height: 50, verticalAlign: '-6px', marginLeft: 4}} />
-+      <div style={{fontFamily: MONT, fontWeight: 700, fontSize: 58, lineHeight: '65px', color: light ? '#111' : 'white', textAlign: 'center', maxWidth: 900}}>
++      <div style={{fontFamily: MONT, fontWeight: 700, fontSize: topSize ?? 58, lineHeight: `${Math.round((topSize ?? 58) * 1.12)}px`, color: light ? '#111' : 'white', textAlign: 'center', maxWidth: 900}}>
 +        {top.split(/(\*[^*]+\*)/).map((t, i) => t.startsWith('*') && t.endsWith('*') && t.length > 2 ? <span key={i} style={{color: '#E3191B'}}>{t.slice(1, -1)}</span> : t)}{emo !== null && <Img src={staticFile(`emoji-ios/${emo ?? '1f480'}.png`)} style={{width: 50, height: 50, verticalAlign: '-6px', marginLeft: 4}} />}
        </div>
      </div>
