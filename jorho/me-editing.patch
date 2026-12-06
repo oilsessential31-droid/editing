@@ -90,7 +90,7 @@ index 0000000..5e9b809
 +};
 +export const BX = (plans as unknown as BxPlan[]).map(make);
 diff --git a/src/jorho/clips.tsx b/src/jorho/clips.tsx
-index 75d0c96..b40cbd7 100644
+index 75d0c96..6d0cd03 100644
 --- a/src/jorho/clips.tsx
 +++ b/src/jorho/clips.tsx
 @@ -48,6 +48,7 @@ import {Img, staticFile} from 'remotion';
@@ -181,7 +181,7 @@ index 75d0c96..b40cbd7 100644
 +  strobeSegs: number[]; wideX?: number; wordY?: number; fix?: Record<string, string>; colors?: Record<string, string>;
 +  cut?: {file: string; at: number; to: number}; music: {file: string; beat: number; level?: number};
 +  // card pulls: reveal moment (source ms) → strobe + boom + cash, title stack until the end
-+  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string; cams?: [number, number, number, number, number][]; cuts?: {file: string; at: number; to: number; x?: number}[]; blurBand?: [number, number]; blurWhen?: [number, number][]; emo?: string; wm?: string; caps?: 'a7'; loud?: boolean; wmFull?: boolean; light?: boolean; topSize?: number};
++  reveal?: {at: number; player: string; parallel: string; price: string}; fx?: [string, number, number][]; label?: string; cams?: [number, number, number, number, number][]; cuts?: {file: string; at: number; to: number; x?: number; h?: number; b?: number}[]; blurBand?: [number, number]; blurWhen?: [number, number][]; emo?: string; wm?: string; caps?: 'a7'; loud?: boolean; wmFull?: boolean; light?: boolean; topSize?: number};
 +// title stack for card pulls: PLAYER (white) / PARALLEL (red) / $PRICE (green), slams in one line at a time
 +const Stack41 = ({o, at, player, parallel, price}: {o: number; at: number; player: string; parallel: string; price: string}) => {
 +  if (o < at) return null;
@@ -223,7 +223,7 @@ index 75d0c96..b40cbd7 100644
 +    // player photo pops in on every name mention (cuts), plus the card-pull title stack when there is a reveal
 +    box: (p.reveal || p.cuts) ? (o) => <>
 +      {p.reveal && <Stack41 {...p.reveal} o={o} at={near(p.reveal.at)} />}
-+      {(p.cuts ?? []).map((c, i) => <Cutout key={i} o={o} file={c.file} from={near(c.at)} to={near(c.to)} x={c.x ?? 290} h={620} />)}
++      {(p.cuts ?? []).map((c, i) => <Cutout key={i} o={o} file={c.file} from={near(c.at)} to={near(c.to)} x={c.x ?? 290} h={c.h ?? 620} b={c.b} />)}
 +    </> : undefined,
 +    fx: [...(p.fx ?? []).map(([f, t, v]) => sfx(f, near(t), v)),
 +      ...(p.reveal ? [sfx('cinematic-suspense-riser', Math.max(0, near(p.reveal.at) - 2000), 0.35), sfx('bass-boosted-vine-boom', near(p.reveal.at), 0.6),
@@ -234,7 +234,7 @@ index 75d0c96..b40cbd7 100644
 +  return [`J41-${p.id}`, () => <Jorho s={s} />, s.tl.total] as const;
 +});
 diff --git a/src/jorho/kit.tsx b/src/jorho/kit.tsx
-index 2f8a13f..3f34e76 100644
+index 2f8a13f..50bdb7e 100644
 --- a/src/jorho/kit.tsx
 +++ b/src/jorho/kit.tsx
 @@ -29,18 +29,18 @@ export const introFilter = (o: number) => {
@@ -268,6 +268,24 @@ index 2f8a13f..3f34e76 100644
    // captions always on screen (user 2026-11-01): a word stays until the next one starts
    if (o > (words[i + 1]?.at ?? Infinity)) return null;
    const k = fr(o) - fr(w.at);
+@@ -101,7 +102,7 @@ export const Tints = ({o, list}: {o: number; list: [number, string][]}) => {
+ // ---- cut-out photo ---------------------------------------------------------------------------------------------
+ // lands at 1.5x, blurred and yellow-washed, settles in 10 frames to a yellow-orange outline; exits on a strobe
+ const EXIT = [1, 0, 1, 0, 0, 1, 0, 0];
+-export const Cutout = ({o, file, from, to, x, h}: {o: number; file: string; from: number; to: number; x: number; h: number}) => {
++export const Cutout = ({o, file, from, to, x, h, b}: {o: number; file: string; from: number; to: number; x: number; h: number; b?: number}) => {
+   const k = fr(o) - fr(from);
+   const e = fr(o) - fr(to);
+   if (k < 0 || e >= EXIT.length || (e >= 0 && !EXIT[e])) return null;
+@@ -109,7 +110,7 @@ export const Cutout = ({o, file, from, to, x, h}: {o: number; file: string; from
+   const slide = e >= 0 ? e * 18 : 0;
+   const rim = '#FFB400';
+   const outline = `drop-shadow(4px 0 0 ${rim}) drop-shadow(-4px 0 0 ${rim}) drop-shadow(0 4px 0 ${rim}) drop-shadow(0 -4px 0 ${rim})`;
+-  return <div style={{position: 'absolute', left: x + slide, bottom: 0, height: h, transform: `scale(${1.5 - 0.5 * p})`, transformOrigin: '50% 100%',
++  return <div style={{position: 'absolute', left: x + slide, bottom: b ?? 0, height: h, transform: `scale(${1.5 - 0.5 * p})`, transformOrigin: '50% 100%',
+     filter: `${outline} blur(${(1 - p) * 10}px)`}}>
+     <Img src={staticFile(`img/jorho/${file}`)} style={{height: '100%'}} />
+     {p < 1 && <Img src={staticFile(`img/jorho/${file}`)} style={{position: 'absolute', left: 0, top: 0, height: '100%',
 diff --git a/src/jorho/phrase.tsx b/src/jorho/phrase.tsx
 new file mode 100644
 index 0000000..0445187

@@ -215,3 +215,4 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - IShowSpeed on asking fans to spend money
 - IShowSpeed: "You have to literally just be free"
 - The fact that it wasn't even the punches that he was afraid of
+- Bro really said "I guess I gotta go up"
