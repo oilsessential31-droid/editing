@@ -217,3 +217,4 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - The fact that it wasn't even the punches that he was afraid of
 - Bro really said "I guess I gotta go up"
 - The Sharks weren't expecting this (ZipString)
+- He actually built a real-life web shooter (ZipString)
