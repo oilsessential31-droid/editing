@@ -25,8 +25,8 @@ P = [{'id': 'zs-deag', 'src': 'zs/st.mp4',
             [481080, 482110, 960, 540, 1], [482110, 484000, 1000, 540, 1], [501000, 506000, 960, 540, 1]],
   'leaks': [],
   'end': {'text': '*W PRODUCT?*', 'emo': '1f525'},
-  'music': {'file': 'zs-raya.mp3', 'beat': 0, 'level': 0.11, 'dropAt': 0, 'dropLevel': 0.24},
+  'music': {'file': 'zs-raya.mp3', 'beat': 0, 'level': 0.42, 'dropAt': 0, 'dropLevel': 0.68},
   'fx': []}]
-p = P[0]; T = sum(sg[1] - sg[0] + (sg[2] if len(sg) > 2 else 0) for sg in p['segs']) - p['segs'][-1][2]
+p = P[0]; T = sum(sg[1] - sg[0] + (sg[2] if len(sg) > 2 else 0) for sg in p['segs'][:4])  # drop on the product demo
 p['music']['dropAt'] = T; p['music']['beat'] = 117300 - T
 json.dump(P, open(sys.argv[2], 'w'))
