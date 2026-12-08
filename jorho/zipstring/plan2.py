@@ -28,10 +28,10 @@ def snap(W, segs):
         o.append([a, b])
     return o
 P = [dict(id='zs-bid', tx='st', fix={}, src='zs/st.mp4', top='The Sharks started a *bidding war* over this', emo='1f633',
-  segs=[[363600, 375000], [280700, 287000], [354400, 375000], [476400, 483700], [494000, 496400], [500000, 505200]],
-  keys=['hundred', 'equity', 'hundred', 'robert', 'build', 'sharks'], strobe=[1, 2, 3, 5],
-  hi=['10%', '9%', 'nine', 'percent', 'royalty', 'equity', 'buck', '20%', '15%', 'deal', 'big', 'business', 'sharks', 'two', '$100,000', 'extra'],
-  fx=[('cha-ching', 374600, 0.35)], wordY=1250, music=('zs-joyful.mp3', 80000, 0.12)),
+  segs=[[280700, 285300], [354400, 359800], [360600, 363300], [363600, 366000], [372100, 374800], [91800, 112600], [476400, 483700], [500000, 505200]],
+  keys=[None, None, None, None, 'nine', 'swirl', None, 'sharks'], strobe=[5, 6, 7],
+  hi=['10%', '9%', 'nine', 'percent', 'royalty', 'equity', 'buck', '20%', '15%', 'deal', 'sharks', 'two', '$100,000', 'extra', '35', 'miles', 'safe', 'touch', 'swirl', 'corkscrew', 'step', 'pop', 'portal'],
+  fx=[], wordY=1250, music=('zs-joyful.mp3', 80000, 0.12)),
  dict(id='zs-ugc', tx='ugc_a', fix={(9960, 10000): 'Arachna', (10220, 10300): '', (19680, 19700): 'tangles', (24240, 24800): '', (42420, 42500): 'glows.', (49460, 49500): 'lengths.'},
   src='zs/ugca.mp4', top='Wait until you see what *this thing* does', emo='1f92f',
   segs=[[2000, 10300], [14500, 36000], [37300, 54300]], keys=['what', 'miles', 'favorite'], strobe=[1, 2],
@@ -41,7 +41,7 @@ out = []
 for p in [q for q in P if len(sys.argv) < 4 or q['id'] == sys.argv[3]]:
     W = load(p['tx'], p['fix'])
     sg = snap(W, p['segs'])
-    green = [fw(W, k, a, b) for k, (a, b) in zip(p['keys'], sg)]
+    green = [fw(W, k, a, b) for k, (a, b) in zip(p['keys'], sg) if k]
     f, beat, lvl = p['music']
     out.append({'id': p['id'], 'src': p['src'], 'segs': sg, 'top': p['top'], 'emo': p['emo'], 'words': W, 'green': green, 'red': [],
                 'strobeSegs': p['strobe'], 'fix': {}, 'colors': {h: Y for h in p['hi']}, 'music': {'file': f, 'beat': beat, 'level': lvl},
