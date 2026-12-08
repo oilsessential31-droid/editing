@@ -561,10 +561,10 @@ index 0000000..a718a03
 +export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
 diff --git a/src/jorho/deag.tsx b/src/jorho/deag.tsx
 new file mode 100644
-index 0000000..36556de
+index 0000000..53d14a9
 --- /dev/null
 +++ b/src/jorho/deag.tsx
-@@ -0,0 +1,174 @@
+@@ -0,0 +1,172 @@
 +// full-bleed vertical edit in the deagzzz caption style: Lemon Milk word-by-word captions with rotating glow styles,
 +// name tags, a highlight ring, warm grade with light leaks, and a gold *asterisk* ending slam
 +import React from 'react';
@@ -708,8 +708,6 @@ index 0000000..36556de
 +        const rs = Math.min(1, rk / 130) * (1 + 0.12 * Math.max(0, 1 - rk / 280)) * (1 + 0.02 * Math.sin(rk / 120));
 +        const R = hold.r * k, ts = Math.min(1, rk / 120) * (1 + 0.15 * Math.max(0, 1 - rk / 260));
 +        return <>
-+          <div style={{position: 'absolute', left: X(hold.x) - R, top: Y(hold.y) - R, width: R * 2, height: R * 2, borderRadius: '50%',
-+            border: '10px solid #59ff3a', boxShadow: '0 0 20px #2bff00, inset 0 0 16px #2bff00', transform: `scale(${rs})`}} />
 +          <div style={{position: 'absolute', left: X(hold.x) - 250, top: Math.max(12, Y(hold.y) - R - 105) + Math.sin(rk / 300) * 4, width: 500, textAlign: 'center', transform: `scale(${ts})`}}>
 +            <span style={{fontFamily: LM, fontWeight: 700, fontSize: 58, letterSpacing: '0.08em', color: '#7dff45',
 +              textShadow: '0 0 12px #22c800, 0 0 3px #0c4d00, 3px 4px 6px rgba(0,0,0,0.85)'}}>{hold.tag}</span>
@@ -731,7 +729,7 @@ index 0000000..36556de
 +      <Audio src={staticFile(p.src)} trimBefore={f(a)} />
 +    </Sequence>)}
 +    <Music file={p.music.file} songFrom={p.music.beat}
-+      level={(t) => (t >= p.music.dropAt ? p.music.dropLevel : p.music.level) * Math.min(1, (tl.total - t) / 300)} />
++      level={(t) => (t >= p.music.dropAt ? p.music.dropLevel : t >= p.music.dropAt - 380 ? 0 : p.music.level * Math.min(1, (p.music.dropAt - 380 - t) / 60)) * Math.min(1, (tl.total - t) / 300)} />
 +    <SfxTrack list={[...(p.fx ?? []).map(([n, t, v]) => sfx(n, tl.out(t), v)), ...holdFx, ...tl.segOut.slice(1).map((t) => sfx('jorho-swish', t, 0.5))]} />
 +  </AbsoluteFill>;
 +};
