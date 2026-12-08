@@ -561,16 +561,17 @@ index 0000000..a718a03
 +export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
 diff --git a/src/jorho/deag.tsx b/src/jorho/deag.tsx
 new file mode 100644
-index 0000000..0ffe9b7
+index 0000000..29e300f
 --- /dev/null
 +++ b/src/jorho/deag.tsx
-@@ -0,0 +1,147 @@
+@@ -0,0 +1,172 @@
 +// full-bleed vertical edit in the deagzzz caption style: Lemon Milk word-by-word captions with rotating glow styles,
 +// name tags, a highlight ring, warm grade with light leaks, and a gold *asterisk* ending slam
 +import React from 'react';
 +import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 +import {loadFont} from '@remotion/fonts';
 +import {FPS, Music, SfxTrack, sfx, timeline} from '../e3/kit';
++import {MONT} from '../e3/bars';
 +import plans from '../plans/deag/plans.json';
 +
 +const LM = 'LemonMilk';
@@ -580,9 +581,10 @@ index 0000000..0ffe9b7
 +type Crop = [number, number, number, number, number]; // src t0, t1, cx, cy, s (source 1920x1080 px)
 +type Tag = {at: number; to: number; text: string; x: number; y: number};
 +type Ring = {at: number; to: number; x: number; y: number; r: number};
-+type DG = {id: string; src: string; segs: [number, number][]; words: {text: string; startMs: number}[]; crops: Crop[];
-+  tags?: Tag[]; rings?: Ring[]; leaks?: number[]; end?: {at: number; to: number; text: string; emo?: string};
-+  music: {file: string; beat: number; level: number}; fx?: [string, number, number][]};
++type Hold = {at: number; tag: string; x: number; y: number; r: number; zs: number};
++type DG = {id: string; src: string; title: string; fz: string; holds?: Hold[]; segs: [number, number, number?][]; words: {text: string; startMs: number}[]; crops: Crop[];
++  tags?: Tag[]; rings?: Ring[]; leaks?: number[]; end?: {text: string; emo?: string};
++  music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number}; fx?: [string, number, number][]};
 +const f = (ms: number) => Math.round((ms / 1000) * FPS);
 +const cl = (x: number) => Math.max(0, Math.min(1, x));
 +
@@ -636,7 +638,7 @@ index 0000000..0ffe9b7
 +  const op = (w: {at: number}) => cl((o - w.at) / 110);
 +  const two = kind === 'two' && ph.w.length >= 3;
 +  const lines = two ? [ph.w.slice(0, Math.ceil(ph.w.length / 2)), ph.w.slice(Math.ceil(ph.w.length / 2))] : [ph.w];
-+  return <div style={{position: 'absolute', top: 1060, width: 1080, textAlign: 'center', transform: `translateY(${fl}px) rotate(${fl * 0.08}deg) scale(${sc})`}}>
++  return <div style={{position: 'absolute', top: 1080, width: 1080, textAlign: 'center', transform: `translateY(${fl}px) rotate(${fl * 0.08}deg) scale(${sc})`}}>
 +    {lines.map((ln, li) => <div key={li}>{ln.map((w, wi) => {
 +      const look = two ? (li === 0 ? LOOK.coral : LOOK.lime)
 +        : kind === 'white' || (kind === 'two') ? (wi === ln.length - 1 && ln.length > 1 ? LOOK.accent : LOOK.white) : LOOK[kind];
@@ -645,71 +647,94 @@ index 0000000..0ffe9b7
 +  </div>;
 +};
 +
++const BT = 300, BH = 1440; // black caption-bait bar on top, video box below
++const ease = (x: number) => 1 - Math.pow(1 - cl(x), 3);
++const Title = ({t}: {t: string}) => <div style={{position: 'absolute', top: 0, height: BT, width: 1080, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
++  <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 56, lineHeight: 1.14, color: 'white', textAlign: 'center', padding: '0 60px'}}>
++    {t.split(/(\*[^*]+\*|\[[0-9a-f-]+\])/).map((x, i) => x.startsWith('*') && x.endsWith('*') && x.length > 2
++      ? <span key={i} style={{color: '#E3191B'}}>{x.slice(1, -1)}</span>
++      : x.startsWith('[') ? <Img key={i} src={staticFile(`emoji-ios/${x.slice(1, -1)}.png`)} style={{width: 60, height: 60, verticalAlign: '-10px'}} /> : x)}
++  </div>
++</div>;
++
 +const Deag = ({p}: {p: DG}) => {
 +  const frame = useCurrentFrame();
 +  const o = (frame / FPS) * 1000;
-+  const tl = timeline(p.segs);
++  const tl = timeline(p.segs as never);
++  const si = Math.max(0, tl.segOut.reduce((a, t, i) => (o >= t ? i : a), 0));
++  const [sa, sb] = p.segs[si];
++  const padK = o - tl.segOut[si] - (sb - sa);
++  const inPad = padK >= 0;
++  const last = si === p.segs.length - 1;
 +  const src = tl.srcAt(o);
 +  const ci = p.crops.findIndex((q) => src >= q[0] && src < q[1]);
 +  const c = p.crops[Math.max(0, ci)];
-+  const shotIn = Math.max(c[0], p.segs.find(([a, b]) => src >= a && src < b)?.[0] ?? c[0]);
-+  const zoom = c[4] * (1 + 0.05 * cl((src - shotIn) / 4000));
-+  const k = (1920 / 1080) * zoom;
-+  const X = (x: number) => 540 + (x - c[2]) * k, Y = (y: number) => 960 + (y - c[3]) * k;
++  const hold = inPad ? (p.holds ?? []).find((h) => h.at === sb) : undefined;
++  const shotIn = Math.max(c[0], sa);
++  let s = c[4] * (1 + 0.05 * cl((src - shotIn) / 4000));
++  let cx = c[2], cy = c[3];
++  if (hold) { const e = ease(padK / 260); cx += (hold.x - cx) * e; cy += (hold.y - cy) * e; s *= 1 + (hold.zs - 1) * e; }
++  if (inPad && last) s *= 1 + 0.08 * ease(padK / 250);
++  const k = (BH / 1080) * s;
++  cx = Math.max(540 / k, Math.min(1920 - 540 / k, cx)); cy = Math.max(BH / 2 / k, Math.min(1080 - BH / 2 / k, cy));
++  const X = (x: number) => 540 + (x - cx) * k, Y = (y: number) => BH / 2 + (y - cy) * k;
 +  const ws = p.words.filter((w) => w.text && p.segs.some(([a, b]) => w.startMs >= a && w.startMs < b))
 +    .map((w) => ({text: w.text.replace(/[.,!?]+$/g, '').toUpperCase(), at: tl.out(w.startMs)}));
 +  const ph = phrases(ws);
-+  const pi = ph.findIndex((q, j) => o >= q.at && o < Math.max(q.end, q.at + 400) && !(ph[j + 1] && o >= ph[j + 1].at));
-+  const end = p.end && src >= p.end.at && src < p.end.to && tl.playing(o) ? p.end : undefined;
-+  const ek = end ? o - tl.out(end.at) : 0;
++  const pi = inPad ? -1 : ph.findIndex((q, j) => o >= q.at && o < Math.max(q.end, q.at + 400) && !(ph[j + 1] && o >= ph[j + 1].at));
++  const end = inPad && last ? p.end : undefined;
++  const ek = end ? padK : 0;
 +  const leak = Math.max(0, ...(p.leaks ?? []).map((t) => { const d = (o - tl.out(t)) / 320; return Math.exp(-d * d); }));
-+  const shake = end ? Math.sin(frame * 1.7) * 2.5 * Math.max(0.3, 1 - ek / 600) : 0;
++  const shake = end ? (Math.sin(frame * 2.3) * 9 + Math.sin(frame * 3.7) * 5) * Math.max(0.35, 1 - ek / 700) : 0;
++  const vstyle = {position: 'absolute' as const, width: 1920 * k, height: 1080 * k, left: 540 - cx * k, top: BH / 2 - cy * k,
++    filter: 'contrast(1.13) saturate(1.18) sepia(0.14) brightness(0.97)'};
++  const holdFx = p.segs.flatMap(([a, b, pad], i) => (pad && (p.holds ?? []).some((h) => h.at === b)) ? [sfx('ding', tl.segOut[i] + b - a + 110, 0.5)] : []);
 +  return <AbsoluteFill style={{background: 'black', overflow: 'hidden'}}>
-+    <div style={{position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake * 0.6}px)`}}>
-+      {p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
-+        <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)}
-+          style={{position: 'absolute', width: 1920 * k, height: 1080 * k, left: 540 - c[2] * k, top: 960 - c[3] * k,
-+            filter: 'contrast(1.13) saturate(1.18) sepia(0.14) brightness(0.97)'}} />
-+      </Sequence>)}
++    <div style={{position: 'absolute', top: BT, width: 1080, height: BH, overflow: 'hidden'}}>
++      <div style={{position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake * 0.7}px) rotate(${shake * 0.06}deg) scale(${end ? 1.03 : 1})`}}>
++        {p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
++          <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)} style={vstyle} />
++        </Sequence>)}
++        {inPad && <Img src={staticFile(`${p.fz}/${sb}.jpg`)} style={vstyle} />}
++      </div>
++      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)'}} />
++      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,120,40,0.06), rgba(120,40,160,0.05))', mixBlendMode: 'screen'}} />
++      {leak > 0.01 && <AbsoluteFill style={{opacity: leak, mixBlendMode: 'screen',
++        background: 'radial-gradient(ellipse at 80% 35%, rgba(255,170,70,0.95) 0%, rgba(255,110,30,0.6) 35%, rgba(255,60,0,0) 75%)'}} />}
++      {hold && padK > 110 && (() => {
++        const rk = padK - 110;
++        const rs = Math.min(1, rk / 130) * (1 + 0.12 * Math.max(0, 1 - rk / 280)) * (1 + 0.02 * Math.sin(rk / 120));
++        const R = hold.r * k, ts = Math.min(1, rk / 120) * (1 + 0.15 * Math.max(0, 1 - rk / 260));
++        return <>
++          <div style={{position: 'absolute', left: X(hold.x) - R, top: Y(hold.y) - R, width: R * 2, height: R * 2, borderRadius: '50%',
++            border: '10px solid #59ff3a', boxShadow: '0 0 20px #2bff00, inset 0 0 16px #2bff00', transform: `scale(${rs})`}} />
++          <div style={{position: 'absolute', left: X(hold.x) - 250, top: Y(hold.y) - R - 105 + Math.sin(rk / 300) * 4, width: 500, textAlign: 'center', transform: `scale(${ts})`}}>
++            <span style={{fontFamily: LM, fontWeight: 700, fontSize: 58, letterSpacing: '0.08em', color: '#7dff45',
++              textShadow: '0 0 12px #22c800, 0 0 3px #0c4d00, 3px 4px 6px rgba(0,0,0,0.85)'}}>{hold.tag}</span>
++            <div style={{width: 0, height: 0, margin: '2px auto 0', borderLeft: '15px solid transparent', borderRight: '15px solid transparent',
++              borderTop: '18px solid #7dff45', filter: 'drop-shadow(0 0 6px #22c800)'}} />
++          </div>
++        </>;
++      })()}
 +    </div>
-+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)'}} />
-+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,120,40,0.06), rgba(120,40,160,0.05))', mixBlendMode: 'screen'}} />
-+    {leak > 0.01 && <AbsoluteFill style={{opacity: leak, mixBlendMode: 'screen',
-+      background: 'radial-gradient(ellipse at 80% 35%, rgba(255,170,70,0.95) 0%, rgba(255,110,30,0.6) 35%, rgba(255,60,0,0) 75%)'}} />}
-+    {(p.rings ?? []).filter((r) => src >= r.at && src < r.to && tl.playing(o)).map((r, i) => {
-+      const rk = o - tl.out(r.at);
-+      const s = Math.min(1, rk / 140) * (1 + 0.12 * Math.max(0, 1 - rk / 280)) * (1 + 0.02 * Math.sin(rk / 120));
-+      const R = r.r * k;
-+      return <div key={i} style={{position: 'absolute', left: X(r.x) - R, top: Y(r.y) - R, width: R * 2, height: R * 2, borderRadius: '50%',
-+        border: '9px solid #59ff3a', boxShadow: '0 0 18px #2bff00, inset 0 0 14px #2bff00', transform: `scale(${s})`}} />;
-+    })}
-+    {(p.tags ?? []).filter((t) => src >= t.at && src < t.to && tl.playing(o)).map((t, i) => {
-+      const tk = o - tl.out(t.at);
-+      const s = Math.min(1, tk / 120) * (1 + 0.15 * Math.max(0, 1 - tk / 260));
-+      const fl = Math.sin(tk / 300) * 4;
-+      return <div key={i} style={{position: 'absolute', left: X(t.x) - 200, top: Y(t.y) - 70 + fl, width: 400, textAlign: 'center', transform: `scale(${s})`}}>
-+        <span style={{fontFamily: LM, fontWeight: 700, fontSize: 46, letterSpacing: '0.08em', color: '#7dff45',
-+          textShadow: '0 0 10px #22c800, 0 0 3px #0c4d00, 3px 4px 6px rgba(0,0,0,0.8)'}}>{t.text}</span>
-+        <div style={{width: 0, height: 0, margin: '2px auto 0', borderLeft: '13px solid transparent', borderRight: '13px solid transparent',
-+          borderTop: '16px solid #7dff45', filter: 'drop-shadow(0 0 6px #22c800)'}} />
-+      </div>;
-+    })}
-+    {end ? <div style={{position: 'absolute', top: 820, width: 1080, textAlign: 'center',
-+      transform: `translateY(${Math.sin(ek / 380) * 6}px) rotate(${Math.sin(ek / 520) * 0.35}deg) scale(${(1.35 - 0.35 * cl(ek / 160)) * (1 + 0.05 * cl(ek / 3000))}) scaleY(${1 + 0.35 * (1 - cl(ek / 220))})`,
++    {end ? <div style={{position: 'absolute', top: BT + 560, width: 1080, textAlign: 'center',
++      transform: `translate(${shake * 0.5}px, ${Math.sin(ek / 380) * 6}px) rotate(${Math.sin(ek / 520) * 0.4}deg) scale(${(1.35 - 0.35 * cl(ek / 160)) * (1 + 0.05 * cl(ek / 3000))}) scaleY(${1 + 0.35 * (1 - cl(ek / 220))})`,
 +      filter: `blur(${4 * (1 - cl(ek / 220))}px)`, opacity: cl(ek / 70)}}>
-+      {end.emo && <Img src={staticFile(`emoji-ios/${end.emo}.png`)} style={{width: 120, height: 120, display: 'block', margin: '0 auto 4px',
++      {end.emo && <Img src={staticFile(`emoji-ios/${end.emo}.png`)} style={{width: 130, height: 130, display: 'block', margin: '0 auto 4px',
 +        transform: `scale(${cl((ek - 90) / 140) * (1 + 0.15 * Math.max(0, 1 - (ek - 90) / 300))})`}} />}
-+      <Word t={end.text} look={LOOK.gold} size={64} />
++      <Word t={end.text} look={LOOK.gold} size={66} />
 +    </div> : pi >= 0 && <Caption ph={ph[pi]} i={pi} o={o} />}
++    <Title t={p.title} />
 +    {p.segs.map(([a, b], i) => <Sequence key={'a' + i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
 +      <Audio src={staticFile(p.src)} trimBefore={f(a)} />
 +    </Sequence>)}
-+    <Music file={p.music.file} songFrom={p.music.beat} level={(t) => p.music.level * Math.min(1, (tl.total - t) / 400)} />
-+    <SfxTrack list={(p.fx ?? []).map(([n, t, v]) => sfx(n, tl.out(t), v))} />
++    <Music file={p.music.file} songFrom={p.music.beat}
++      level={(t) => (t >= p.music.dropAt ? p.music.dropLevel : p.music.level) * Math.min(1, (tl.total - t) / 300)} />
++    <SfxTrack list={[...(p.fx ?? []).map(([n, t, v]) => sfx(n, tl.out(t), v)), ...holdFx]} />
 +  </AbsoluteFill>;
 +};
 +export const DEAG = (plans as unknown as DG[]).map((p) => {
-+  const tl = timeline(p.segs);
++  const tl = timeline(p.segs as never);
 +  return [`D1-${p.id}`, () => <Deag p={p} />, tl.total] as const;
 +});
 diff --git a/src/jorho/kit.tsx b/src/jorho/kit.tsx
