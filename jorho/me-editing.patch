@@ -561,10 +561,10 @@ index 0000000..a718a03
 +export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
 diff --git a/src/jorho/deag.tsx b/src/jorho/deag.tsx
 new file mode 100644
-index 0000000..7f6f94d
+index 0000000..36556de
 --- /dev/null
 +++ b/src/jorho/deag.tsx
-@@ -0,0 +1,172 @@
+@@ -0,0 +1,174 @@
 +// full-bleed vertical edit in the deagzzz caption style: Lemon Milk word-by-word captions with rotating glow styles,
 +// name tags, a highlight ring, warm grade with light leaks, and a gold *asterisk* ending slam
 +import React from 'react';
@@ -572,6 +572,7 @@ index 0000000..7f6f94d
 +import {loadFont} from '@remotion/fonts';
 +import {FPS, Music, SfxTrack, sfx, timeline} from '../e3/kit';
 +import {MONT} from '../e3/bars';
++import {GREEN, Tints} from './kit';
 +import plans from '../plans/deag/plans.json';
 +
 +const LM = 'LemonMilk';
@@ -699,6 +700,7 @@ index 0000000..7f6f94d
 +      </div>
 +      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)'}} />
 +      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,120,40,0.06), rgba(120,40,160,0.05))', mixBlendMode: 'screen'}} />
++      <Tints o={o} list={tl.segOut.slice(1).map((t) => [t, GREEN] as [number, string])} />
 +      {leak > 0.01 && <AbsoluteFill style={{opacity: leak, mixBlendMode: 'screen',
 +        background: 'radial-gradient(ellipse at 80% 35%, rgba(255,170,70,0.95) 0%, rgba(255,110,30,0.6) 35%, rgba(255,60,0,0) 75%)'}} />}
 +      {hold && padK > 110 && (() => {
@@ -730,7 +732,7 @@ index 0000000..7f6f94d
 +    </Sequence>)}
 +    <Music file={p.music.file} songFrom={p.music.beat}
 +      level={(t) => (t >= p.music.dropAt ? p.music.dropLevel : p.music.level) * Math.min(1, (tl.total - t) / 300)} />
-+    <SfxTrack list={[...(p.fx ?? []).map(([n, t, v]) => sfx(n, tl.out(t), v)), ...holdFx]} />
++    <SfxTrack list={[...(p.fx ?? []).map(([n, t, v]) => sfx(n, tl.out(t), v)), ...holdFx, ...tl.segOut.slice(1).map((t) => sfx('jorho-swish', t, 0.5))]} />
 +  </AbsoluteFill>;
 +};
 +export const DEAG = (plans as unknown as DG[]).map((p) => {
