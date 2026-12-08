@@ -224,3 +224,5 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Even the Sharks agreed this toy belongs in every house (ZipString)
 - zs-split: "Pov: you find the string toy everyone keeps asking about" (split-screen UGC style)
 - zs-deag: "The sharks are fighting all out for this product" (Shark Tank bidding war, deagzzz style)
+- zs-views: "20 million views and the sharks still weren't impressed" (deagzzz style, 30s)
+- zs-double: "They passed on 9% and the sharks made them pay" (deagzzz style, 30s)
