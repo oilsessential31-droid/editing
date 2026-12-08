@@ -1,14 +1,15 @@
 diff --git a/src/Root.tsx b/src/Root.tsx
-index b04e24b..7a3b03f 100644
+index b04e24b..b0b79a6 100644
 --- a/src/Root.tsx
 +++ b/src/Root.tsx
-@@ -23,7 +23,12 @@ import {SpitShort, SpitStills, SPIT_MS} from './inside/SpitShort';
+@@ -23,7 +23,13 @@ import {SpitShort, SpitStills, SPIT_MS} from './inside/SpitShort';
  import {Max2Test} from './inside/Max2Test';
  import {RoadsterShort, RoadsterStills, ROADSTER_MS} from './inside/RoadsterShort';
  import {GLASS_MEMORY_MS, GlassMemory} from './glass/memory';
 -import {GOAT31_MS, JorhoGoat31, GOAT30_MS, JorhoGoat30, GOAT28_MS, JorhoGoat28, GOAT26_MS, JorhoGoat26, RED25_MS, JorhoRedeem25, GOAT24_MS, JorhoGoat24, GOAT22_MS, JorhoGoat22, GOAT21A_MS, JorhoGoat21A, GOAT21B_MS, JorhoGoat21B, GOAT19_MS, JorhoGoat19, JorhoGoatInk, JorhoGoatJourney, JorhoGoatPixel, JorhoGoatCollage, JorhoGoatNeon, JorhoGoatPremium, JorhoGoat14, JorhoGoatArcade, JorhoGoatChalk, JorhoGoatChat, JorhoGoatComic, JorhoGoatWhiteboard, JorhoGoat12, JorhoTT11, TT11_MS, GOLF10_MS, JorhoGolf10, JorhoPlaybook10, PB10_MS, JorhoLefty9, JorhoLefty8, LEFTY8_MS, CELLY7_MS, GIFT7_MS, JorhoCelly7, JorhoGift7, JorhoNeck7, NECK7_MS, JOSH3D_MS, JorhoGoat3D, JorhoJosh3D, JorhoRedeem3D, REDEEM3D_MS, GOAT_MS, JorhoGoat, JorhoPen, JorhoPen3D, PEN_MS, JorhoLefty, JorhoPlaybook, LEFTY_J_MS, PLAYBOOK_J_MS, COEN_MS, GOLF_MS, JorhoCoen, JorhoGolf, JorhoPeyton, JorhoRedeem, PEYTON_MS, REDEEM_MS} from './jorho/clips';
 +import {GOAT31_MS, JorhoGoat31, GOAT30_MS, JorhoGoat30, GOAT28_MS, JorhoGoat28, GOAT26_MS, JorhoGoat26, RED25_MS, JorhoRedeem25, GOAT24_MS, JorhoGoat24, GOAT22_MS, JorhoGoat22, GOAT21A_MS, JorhoGoat21A, GOAT21B_MS, JorhoGoat21B, GOAT19_MS, JorhoGoat19, JorhoGoatInk, JorhoGoatJourney, JorhoGoatPixel, JorhoGoatCollage, JorhoGoatNeon, JorhoGoatPremium, JorhoGoat14, JorhoGoatArcade, JorhoGoatChalk, JorhoGoatChat, JorhoGoatComic, JorhoGoatWhiteboard, JorhoGoat12, JorhoTT11, TT11_MS, GOLF10_MS, JorhoGolf10, JorhoPlaybook10, PB10_MS, JorhoLefty9, JorhoLefty8, LEFTY8_MS, CELLY7_MS, GIFT7_MS, JorhoCelly7, JorhoGift7, JorhoNeck7, NECK7_MS, JOSH3D_MS, JorhoGoat3D, JorhoJosh3D, JorhoRedeem3D, REDEEM3D_MS, GOAT_MS, JorhoGoat, JorhoPen, JorhoPen3D, PEN_MS, JorhoLefty, JorhoPlaybook, LEFTY_J_MS, PLAYBOOK_J_MS, COEN_MS, GOLF_MS, JorhoCoen, JorhoGolf, JorhoPeyton, JorhoRedeem, PEYTON_MS, REDEEM_MS, JorhoGold40, GOLD40_MS, B41} from './jorho/clips';
 +import {SPLIT} from './jorho/split';
++import {DEAG} from './jorho/deag';
 +import {CARD42} from './jorho/cardv';
 +import {COMBO44} from './jorho/combo';
 +import {BX} from './jorho/boxabl';
@@ -16,7 +17,7 @@ index b04e24b..7a3b03f 100644
  
  export const RemotionRoot = () => (
    <>
-@@ -95,8 +100,14 @@ export const RemotionRoot = () => (
+@@ -95,8 +101,15 @@ export const RemotionRoot = () => (
    <Composition id="Redeem29" component={Redeem29} fps={30} width={1080} height={1920} durationInFrames={Math.round((RED29_MS / 1000) * 30)} />
    <Composition id="NewsGoat" component={NewsGoat} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEWSGOAT_MS / 1000) * 30)} />
    <Composition id="GoatExplainer" component={GoatExplainer} fps={30} width={1080} height={1920} durationInFrames={Math.round((GOATX_MS / 1000) * 30)} />
@@ -25,6 +26,7 @@ index b04e24b..7a3b03f 100644
 +  {COMBO44.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {CARD42.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {SPLIT.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
++  {DEAG.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {B41.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
    {E3_CLIPS.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 -  {([['JorhoPeyton', JorhoPeyton, PEYTON_MS], ['JorhoGolf', JorhoGolf, GOLF_MS], ['JorhoRedeem', JorhoRedeem, REDEEM_MS], ['JorhoCoen', JorhoCoen, COEN_MS], ['JorhoGoat', JorhoGoat, GOAT_MS], ['JorhoLefty', JorhoLefty, LEFTY_J_MS], ['JorhoPlaybook', JorhoPlaybook, PLAYBOOK_J_MS], ['JorhoPen', JorhoPen, PEN_MS], ['JorhoPen3D', JorhoPen3D, PEN_MS], ['JorhoGoat3D', JorhoGoat3D, GOAT_MS], ['JorhoRedeem3D', JorhoRedeem3D, REDEEM3D_MS], ['JorhoJosh3D', JorhoJosh3D, JOSH3D_MS], ['JorhoGift7', JorhoGift7, GIFT7_MS], ['JorhoCelly7', JorhoCelly7, CELLY7_MS], ['JorhoNeck7', JorhoNeck7, NECK7_MS], ['JorhoLefty8', JorhoLefty8, LEFTY8_MS], ['JorhoLefty9', JorhoLefty9, LEFTY8_MS], ['JorhoPlaybook10', JorhoPlaybook10, PB10_MS], ['JorhoGolf10', JorhoGolf10, GOLF10_MS], ['JorhoTT11', JorhoTT11, TT11_MS], ['JorhoGoat12', JorhoGoat12, GOAT_MS], ['JorhoGoatWhiteboard', JorhoGoatWhiteboard, GOAT_MS], ['JorhoGoatChalk', JorhoGoatChalk, GOAT_MS], ['JorhoGoatComic', JorhoGoatComic, GOAT_MS], ['JorhoGoatArcade', JorhoGoatArcade, GOAT_MS], ['JorhoGoatChat', JorhoGoatChat, GOAT_MS], ['JorhoGoat14', JorhoGoat14, GOAT_MS], ['JorhoGoatPremium', JorhoGoatPremium, GOAT_MS], ['JorhoGoatCollage', JorhoGoatCollage, GOAT_MS], ['JorhoGoatNeon', JorhoGoatNeon, GOAT_MS], ['JorhoGoatPixel', JorhoGoatPixel, GOAT_MS], ['JorhoGoatJourney', JorhoGoatJourney, GOAT_MS], ['JorhoGoatInk', JorhoGoatInk, GOAT_MS], ['JorhoGoat19', JorhoGoat19, GOAT19_MS], ['JorhoGoat21A', JorhoGoat21A, GOAT21A_MS], ['JorhoGoat21B', JorhoGoat21B, GOAT21B_MS], ['JorhoGoat22', JorhoGoat22, GOAT22_MS], ['JorhoGoat24', JorhoGoat24, GOAT24_MS], ['JorhoRedeem25', JorhoRedeem25, RED25_MS], ['JorhoGoat26', JorhoGoat26, GOAT26_MS], ['JorhoGoat28', JorhoGoat28, GOAT28_MS], ['JorhoGoat30', JorhoGoat30, GOAT30_MS], ['JorhoGoat31', JorhoGoat31, GOAT31_MS]] as const).map(([id, C, ms]) => (
@@ -557,6 +559,159 @@ index 0000000..a718a03
 +  return [`Combo44-${p.id}`, C, total] as const;
 +};
 +export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
+diff --git a/src/jorho/deag.tsx b/src/jorho/deag.tsx
+new file mode 100644
+index 0000000..0ffe9b7
+--- /dev/null
++++ b/src/jorho/deag.tsx
+@@ -0,0 +1,147 @@
++// full-bleed vertical edit in the deagzzz caption style: Lemon Milk word-by-word captions with rotating glow styles,
++// name tags, a highlight ring, warm grade with light leaks, and a gold *asterisk* ending slam
++import React from 'react';
++import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
++import {loadFont} from '@remotion/fonts';
++import {FPS, Music, SfxTrack, sfx, timeline} from '../e3/kit';
++import plans from '../plans/deag/plans.json';
++
++const LM = 'LemonMilk';
++loadFont({family: LM, url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700', style: 'normal'});
++loadFont({family: LM, url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700', style: 'italic'});
++
++type Crop = [number, number, number, number, number]; // src t0, t1, cx, cy, s (source 1920x1080 px)
++type Tag = {at: number; to: number; text: string; x: number; y: number};
++type Ring = {at: number; to: number; x: number; y: number; r: number};
++type DG = {id: string; src: string; segs: [number, number][]; words: {text: string; startMs: number}[]; crops: Crop[];
++  tags?: Tag[]; rings?: Ring[]; leaks?: number[]; end?: {at: number; to: number; text: string; emo?: string};
++  music: {file: string; beat: number; level: number}; fx?: [string, number, number][]};
++const f = (ms: number) => Math.round((ms / 1000) * FPS);
++const cl = (x: number) => Math.max(0, Math.min(1, x));
++
++// text looks, scaled from the 1440-wide spec to 1080 (x0.75)
++type Look = {italic: boolean; grad: string; fill?: string; glow: string; stroke?: string};
++const G = (...s: string[]) => `linear-gradient(180deg, ${s.join(', ')})`;
++const sh = (dx: number, dy: number, b: number, c: string) => `drop-shadow(${dx}px ${dy}px ${b}px ${c})`;
++const LOOK: Record<string, Look> = {
++  yellow: {fill: '#fefc8a', italic: false, grad: G('#fdfeff', '#fefefa 25%', '#fefcc6 50%', '#fdfc3a 75%', '#fefd18'),
++    glow: [sh(0, 0, 8, '#a8c000'), sh(0, 0, 14, '#625b00'), sh(9, 9.6, 6, '#472900'), sh(24, 10, 14, 'rgba(25,30,0,0.55)')].join(' ')},
++  pink: {fill: '#fd0ae8', italic: true, grad: G('#f514e3', '#fd0ce8 25%', '#fd09e9 75%', '#fd06e6'),
++    glow: [sh(0, 0, 5, '#a60083'), sh(0, 0, 10, '#ff00e6'), sh(6, 6, 12, '#040000'), sh(9, 10.5, 2.5, '#310421')].join(' ')},
++  cyan: {fill: '#12f0fd', italic: true, grad: G('#43ffff', '#12fcfd 25%', '#09f2fd 50%', '#08e1fd 75%', '#0ad5fc'),
++    glow: [sh(0, 0, 3, '#00a997'), sh(0, 0, 10, '#006f6b'), sh(0, 0, 11, 'rgba(0,163,255,0.6)'), sh(9, 11, 9, '#00000f')].join(' ')},
++  white: {fill: '#ffffff', italic: false, grad: G('#fffefd', '#ffffff'),
++    glow: [sh(0, 0, 1, '#ffffff'), sh(0, 0, 10, 'rgba(255,255,255,0.55)'), sh(0.7, 6, 14, '#090b00'), sh(10, 10, 1.6, '#2a2622')].join(' ')},
++  accent: {fill: '#fefb00', italic: false, grad: G('#fdfc00', '#fefb00 50%', '#fefd01'),
++    glow: [sh(0, 0, 1, '#fdf208'), sh(0, 0, 10, 'rgba(253,242,8,0.65)'), sh(0.7, 6, 14, '#090b00'), sh(10, 10, 1.6, '#2a2622')].join(' ')},
++  coral: {fill: '#fd4b51', italic: false, grad: G('#f64a51', '#fd4b51 50%', '#cd4c53'), stroke: '4.7px #ffffff',
++    glow: [sh(0, 0, 12, 'rgba(255,104,104,0.6)'), sh(7, 3, 15, '#001805'), sh(9.5, 9.4, 2.4, '#232c20')].join(' ')},
++  lime: {fill: '#7cec12', italic: false, grad: G('#dcfd12', '#72db10 25%', '#6cf809 50%', '#6af804 75%', '#55d20b'),
++    glow: [sh(0, 0, 12, 'rgba(36,232,4,0.7)'), sh(7, 3, 15, '#001805'), sh(9.5, 9.4, 2.4, '#232c20')].join(' ')},
++  gold: {fill: '#fffd72', italic: false, grad: G('#fffd9a', '#fffd72 50%', '#fffc52'),
++    glow: [sh(0, 0, 3.4, '#ff8814'), sh(0, 0, 18, '#ff2d04'), sh(0, 0, 23, '#ac0000'), sh(21, 12, 15, '#4a0000'), sh(9, 8, 3.6, '#3f0807')].join(' ')},
++};
++const Word = ({t, look, size, op = 1}: {t: string; look: Look; size: number; op?: number}) =>
++  <span style={{display: 'inline-block', fontFamily: LM, fontWeight: 700, fontStyle: look.italic ? 'italic' : 'normal', fontSize: size,
++    letterSpacing: '0.1em', lineHeight: 1.18, opacity: op, filter: look.glow, padding: '0 0.08em'}}>
++    <span style={{color: look.fill, WebkitTextStroke: look.stroke, paintOrder: 'stroke fill'}}>{t}</span>
++  </span>;
++
++const phrases = (ws: {text: string; at: number}[]) => {
++  const out: {w: {text: string; at: number}[]; at: number; end: number}[] = [];
++  let cur: {text: string; at: number}[] = [];
++  ws.forEach((w, k) => {
++    const gap = k > 0 ? w.at - ws[k - 1].at : 0;
++    const len = cur.map((x) => x.text).join(' ').length + 1 + w.text.length;
++    if (cur.length && (cur.length >= 3 || len > 15 || gap > 650)) { out.push({w: cur, at: cur[0].at, end: w.at}); cur = []; }
++    cur.push(w);
++  });
++  if (cur.length) out.push({w: cur, at: cur[0].at, end: cur[cur.length - 1].at + 700});
++  return out;
++};
++const ROT = ['yellow', 'pink', 'cyan', 'white', 'two'];
++
++const Caption = ({ph, i, o}: {ph: {w: {text: string; at: number}[]; at: number}; i: number; o: number}) => {
++  const kind = ROT[i % ROT.length];
++  const k = o - ph.at;
++  const sc = 0.99 + 0.03 * cl(k / 1500);
++  const fl = Math.sin(o / 260 + i) * 1.1;
++  const op = (w: {at: number}) => cl((o - w.at) / 110);
++  const two = kind === 'two' && ph.w.length >= 3;
++  const lines = two ? [ph.w.slice(0, Math.ceil(ph.w.length / 2)), ph.w.slice(Math.ceil(ph.w.length / 2))] : [ph.w];
++  return <div style={{position: 'absolute', top: 1060, width: 1080, textAlign: 'center', transform: `translateY(${fl}px) rotate(${fl * 0.08}deg) scale(${sc})`}}>
++    {lines.map((ln, li) => <div key={li}>{ln.map((w, wi) => {
++      const look = two ? (li === 0 ? LOOK.coral : LOOK.lime)
++        : kind === 'white' || (kind === 'two') ? (wi === ln.length - 1 && ln.length > 1 ? LOOK.accent : LOOK.white) : LOOK[kind];
++      return <Word key={wi} t={w.text} look={look} size={60} op={op(w)} />;
++    })}</div>)}
++  </div>;
++};
++
++const Deag = ({p}: {p: DG}) => {
++  const frame = useCurrentFrame();
++  const o = (frame / FPS) * 1000;
++  const tl = timeline(p.segs);
++  const src = tl.srcAt(o);
++  const ci = p.crops.findIndex((q) => src >= q[0] && src < q[1]);
++  const c = p.crops[Math.max(0, ci)];
++  const shotIn = Math.max(c[0], p.segs.find(([a, b]) => src >= a && src < b)?.[0] ?? c[0]);
++  const zoom = c[4] * (1 + 0.05 * cl((src - shotIn) / 4000));
++  const k = (1920 / 1080) * zoom;
++  const X = (x: number) => 540 + (x - c[2]) * k, Y = (y: number) => 960 + (y - c[3]) * k;
++  const ws = p.words.filter((w) => w.text && p.segs.some(([a, b]) => w.startMs >= a && w.startMs < b))
++    .map((w) => ({text: w.text.replace(/[.,!?]+$/g, '').toUpperCase(), at: tl.out(w.startMs)}));
++  const ph = phrases(ws);
++  const pi = ph.findIndex((q, j) => o >= q.at && o < Math.max(q.end, q.at + 400) && !(ph[j + 1] && o >= ph[j + 1].at));
++  const end = p.end && src >= p.end.at && src < p.end.to && tl.playing(o) ? p.end : undefined;
++  const ek = end ? o - tl.out(end.at) : 0;
++  const leak = Math.max(0, ...(p.leaks ?? []).map((t) => { const d = (o - tl.out(t)) / 320; return Math.exp(-d * d); }));
++  const shake = end ? Math.sin(frame * 1.7) * 2.5 * Math.max(0.3, 1 - ek / 600) : 0;
++  return <AbsoluteFill style={{background: 'black', overflow: 'hidden'}}>
++    <div style={{position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake * 0.6}px)`}}>
++      {p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
++        <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)}
++          style={{position: 'absolute', width: 1920 * k, height: 1080 * k, left: 540 - c[2] * k, top: 960 - c[3] * k,
++            filter: 'contrast(1.13) saturate(1.18) sepia(0.14) brightness(0.97)'}} />
++      </Sequence>)}
++    </div>
++    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)'}} />
++    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,120,40,0.06), rgba(120,40,160,0.05))', mixBlendMode: 'screen'}} />
++    {leak > 0.01 && <AbsoluteFill style={{opacity: leak, mixBlendMode: 'screen',
++      background: 'radial-gradient(ellipse at 80% 35%, rgba(255,170,70,0.95) 0%, rgba(255,110,30,0.6) 35%, rgba(255,60,0,0) 75%)'}} />}
++    {(p.rings ?? []).filter((r) => src >= r.at && src < r.to && tl.playing(o)).map((r, i) => {
++      const rk = o - tl.out(r.at);
++      const s = Math.min(1, rk / 140) * (1 + 0.12 * Math.max(0, 1 - rk / 280)) * (1 + 0.02 * Math.sin(rk / 120));
++      const R = r.r * k;
++      return <div key={i} style={{position: 'absolute', left: X(r.x) - R, top: Y(r.y) - R, width: R * 2, height: R * 2, borderRadius: '50%',
++        border: '9px solid #59ff3a', boxShadow: '0 0 18px #2bff00, inset 0 0 14px #2bff00', transform: `scale(${s})`}} />;
++    })}
++    {(p.tags ?? []).filter((t) => src >= t.at && src < t.to && tl.playing(o)).map((t, i) => {
++      const tk = o - tl.out(t.at);
++      const s = Math.min(1, tk / 120) * (1 + 0.15 * Math.max(0, 1 - tk / 260));
++      const fl = Math.sin(tk / 300) * 4;
++      return <div key={i} style={{position: 'absolute', left: X(t.x) - 200, top: Y(t.y) - 70 + fl, width: 400, textAlign: 'center', transform: `scale(${s})`}}>
++        <span style={{fontFamily: LM, fontWeight: 700, fontSize: 46, letterSpacing: '0.08em', color: '#7dff45',
++          textShadow: '0 0 10px #22c800, 0 0 3px #0c4d00, 3px 4px 6px rgba(0,0,0,0.8)'}}>{t.text}</span>
++        <div style={{width: 0, height: 0, margin: '2px auto 0', borderLeft: '13px solid transparent', borderRight: '13px solid transparent',
++          borderTop: '16px solid #7dff45', filter: 'drop-shadow(0 0 6px #22c800)'}} />
++      </div>;
++    })}
++    {end ? <div style={{position: 'absolute', top: 820, width: 1080, textAlign: 'center',
++      transform: `translateY(${Math.sin(ek / 380) * 6}px) rotate(${Math.sin(ek / 520) * 0.35}deg) scale(${(1.35 - 0.35 * cl(ek / 160)) * (1 + 0.05 * cl(ek / 3000))}) scaleY(${1 + 0.35 * (1 - cl(ek / 220))})`,
++      filter: `blur(${4 * (1 - cl(ek / 220))}px)`, opacity: cl(ek / 70)}}>
++      {end.emo && <Img src={staticFile(`emoji-ios/${end.emo}.png`)} style={{width: 120, height: 120, display: 'block', margin: '0 auto 4px',
++        transform: `scale(${cl((ek - 90) / 140) * (1 + 0.15 * Math.max(0, 1 - (ek - 90) / 300))})`}} />}
++      <Word t={end.text} look={LOOK.gold} size={64} />
++    </div> : pi >= 0 && <Caption ph={ph[pi]} i={pi} o={o} />}
++    {p.segs.map(([a, b], i) => <Sequence key={'a' + i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
++      <Audio src={staticFile(p.src)} trimBefore={f(a)} />
++    </Sequence>)}
++    <Music file={p.music.file} songFrom={p.music.beat} level={(t) => p.music.level * Math.min(1, (tl.total - t) / 400)} />
++    <SfxTrack list={(p.fx ?? []).map(([n, t, v]) => sfx(n, tl.out(t), v))} />
++  </AbsoluteFill>;
++};
++export const DEAG = (plans as unknown as DG[]).map((p) => {
++  const tl = timeline(p.segs);
++  return [`D1-${p.id}`, () => <Deag p={p} />, tl.total] as const;
++});
 diff --git a/src/jorho/kit.tsx b/src/jorho/kit.tsx
 index 2f8a13f..50bdb7e 100644
 --- a/src/jorho/kit.tsx
