@@ -223,4 +223,4 @@ Older titles: Me-editing `vault/04 Projects/Titles used.md`.
 - Two Sharks teamed up just to get this toy (ZipString)
 - Even the Sharks agreed this toy belongs in every house (ZipString)
 - zs-split: "Pov: you find the string toy everyone keeps asking about" (split-screen UGC style)
-- zs-deag: "They were fighting over this toy" (Shark Tank bidding war, deagzzz caption style)
+- zs-deag: "No way the sharks are fighting over this" (Shark Tank bidding war, deagzzz style)
