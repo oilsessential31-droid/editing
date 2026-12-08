@@ -1,3 +1,59 @@
+diff --git a/src/Root.tsx b/src/Root.tsx
+index b04e24b..7a3b03f 100644
+--- a/src/Root.tsx
++++ b/src/Root.tsx
+@@ -23,7 +23,12 @@ import {SpitShort, SpitStills, SPIT_MS} from './inside/SpitShort';
+ import {Max2Test} from './inside/Max2Test';
+ import {RoadsterShort, RoadsterStills, ROADSTER_MS} from './inside/RoadsterShort';
+ import {GLASS_MEMORY_MS, GlassMemory} from './glass/memory';
+-import {GOAT31_MS, JorhoGoat31, GOAT30_MS, JorhoGoat30, GOAT28_MS, JorhoGoat28, GOAT26_MS, JorhoGoat26, RED25_MS, JorhoRedeem25, GOAT24_MS, JorhoGoat24, GOAT22_MS, JorhoGoat22, GOAT21A_MS, JorhoGoat21A, GOAT21B_MS, JorhoGoat21B, GOAT19_MS, JorhoGoat19, JorhoGoatInk, JorhoGoatJourney, JorhoGoatPixel, JorhoGoatCollage, JorhoGoatNeon, JorhoGoatPremium, JorhoGoat14, JorhoGoatArcade, JorhoGoatChalk, JorhoGoatChat, JorhoGoatComic, JorhoGoatWhiteboard, JorhoGoat12, JorhoTT11, TT11_MS, GOLF10_MS, JorhoGolf10, JorhoPlaybook10, PB10_MS, JorhoLefty9, JorhoLefty8, LEFTY8_MS, CELLY7_MS, GIFT7_MS, JorhoCelly7, JorhoGift7, JorhoNeck7, NECK7_MS, JOSH3D_MS, JorhoGoat3D, JorhoJosh3D, JorhoRedeem3D, REDEEM3D_MS, GOAT_MS, JorhoGoat, JorhoPen, JorhoPen3D, PEN_MS, JorhoLefty, JorhoPlaybook, LEFTY_J_MS, PLAYBOOK_J_MS, COEN_MS, GOLF_MS, JorhoCoen, JorhoGolf, JorhoPeyton, JorhoRedeem, PEYTON_MS, REDEEM_MS} from './jorho/clips';
++import {GOAT31_MS, JorhoGoat31, GOAT30_MS, JorhoGoat30, GOAT28_MS, JorhoGoat28, GOAT26_MS, JorhoGoat26, RED25_MS, JorhoRedeem25, GOAT24_MS, JorhoGoat24, GOAT22_MS, JorhoGoat22, GOAT21A_MS, JorhoGoat21A, GOAT21B_MS, JorhoGoat21B, GOAT19_MS, JorhoGoat19, JorhoGoatInk, JorhoGoatJourney, JorhoGoatPixel, JorhoGoatCollage, JorhoGoatNeon, JorhoGoatPremium, JorhoGoat14, JorhoGoatArcade, JorhoGoatChalk, JorhoGoatChat, JorhoGoatComic, JorhoGoatWhiteboard, JorhoGoat12, JorhoTT11, TT11_MS, GOLF10_MS, JorhoGolf10, JorhoPlaybook10, PB10_MS, JorhoLefty9, JorhoLefty8, LEFTY8_MS, CELLY7_MS, GIFT7_MS, JorhoCelly7, JorhoGift7, JorhoNeck7, NECK7_MS, JOSH3D_MS, JorhoGoat3D, JorhoJosh3D, JorhoRedeem3D, REDEEM3D_MS, GOAT_MS, JorhoGoat, JorhoPen, JorhoPen3D, PEN_MS, JorhoLefty, JorhoPlaybook, LEFTY_J_MS, PLAYBOOK_J_MS, COEN_MS, GOLF_MS, JorhoCoen, JorhoGolf, JorhoPeyton, JorhoRedeem, PEYTON_MS, REDEEM_MS, JorhoGold40, GOLD40_MS, B41} from './jorho/clips';
++import {SPLIT} from './jorho/split';
++import {CARD42} from './jorho/cardv';
++import {COMBO44} from './jorho/combo';
++import {BX} from './jorho/boxabl';
++import {BX2} from './jorho/boxabl2';
+ 
+ export const RemotionRoot = () => (
+   <>
+@@ -95,8 +100,14 @@ export const RemotionRoot = () => (
+   <Composition id="Redeem29" component={Redeem29} fps={30} width={1080} height={1920} durationInFrames={Math.round((RED29_MS / 1000) * 30)} />
+   <Composition id="NewsGoat" component={NewsGoat} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEWSGOAT_MS / 1000) * 30)} />
+   <Composition id="GoatExplainer" component={GoatExplainer} fps={30} width={1080} height={1920} durationInFrames={Math.round((GOATX_MS / 1000) * 30)} />
++  {BX2.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
++  {BX.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
++  {COMBO44.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
++  {CARD42.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
++  {SPLIT.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
++  {B41.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
+   {E3_CLIPS.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
+-  {([['JorhoPeyton', JorhoPeyton, PEYTON_MS], ['JorhoGolf', JorhoGolf, GOLF_MS], ['JorhoRedeem', JorhoRedeem, REDEEM_MS], ['JorhoCoen', JorhoCoen, COEN_MS], ['JorhoGoat', JorhoGoat, GOAT_MS], ['JorhoLefty', JorhoLefty, LEFTY_J_MS], ['JorhoPlaybook', JorhoPlaybook, PLAYBOOK_J_MS], ['JorhoPen', JorhoPen, PEN_MS], ['JorhoPen3D', JorhoPen3D, PEN_MS], ['JorhoGoat3D', JorhoGoat3D, GOAT_MS], ['JorhoRedeem3D', JorhoRedeem3D, REDEEM3D_MS], ['JorhoJosh3D', JorhoJosh3D, JOSH3D_MS], ['JorhoGift7', JorhoGift7, GIFT7_MS], ['JorhoCelly7', JorhoCelly7, CELLY7_MS], ['JorhoNeck7', JorhoNeck7, NECK7_MS], ['JorhoLefty8', JorhoLefty8, LEFTY8_MS], ['JorhoLefty9', JorhoLefty9, LEFTY8_MS], ['JorhoPlaybook10', JorhoPlaybook10, PB10_MS], ['JorhoGolf10', JorhoGolf10, GOLF10_MS], ['JorhoTT11', JorhoTT11, TT11_MS], ['JorhoGoat12', JorhoGoat12, GOAT_MS], ['JorhoGoatWhiteboard', JorhoGoatWhiteboard, GOAT_MS], ['JorhoGoatChalk', JorhoGoatChalk, GOAT_MS], ['JorhoGoatComic', JorhoGoatComic, GOAT_MS], ['JorhoGoatArcade', JorhoGoatArcade, GOAT_MS], ['JorhoGoatChat', JorhoGoatChat, GOAT_MS], ['JorhoGoat14', JorhoGoat14, GOAT_MS], ['JorhoGoatPremium', JorhoGoatPremium, GOAT_MS], ['JorhoGoatCollage', JorhoGoatCollage, GOAT_MS], ['JorhoGoatNeon', JorhoGoatNeon, GOAT_MS], ['JorhoGoatPixel', JorhoGoatPixel, GOAT_MS], ['JorhoGoatJourney', JorhoGoatJourney, GOAT_MS], ['JorhoGoatInk', JorhoGoatInk, GOAT_MS], ['JorhoGoat19', JorhoGoat19, GOAT19_MS], ['JorhoGoat21A', JorhoGoat21A, GOAT21A_MS], ['JorhoGoat21B', JorhoGoat21B, GOAT21B_MS], ['JorhoGoat22', JorhoGoat22, GOAT22_MS], ['JorhoGoat24', JorhoGoat24, GOAT24_MS], ['JorhoRedeem25', JorhoRedeem25, RED25_MS], ['JorhoGoat26', JorhoGoat26, GOAT26_MS], ['JorhoGoat28', JorhoGoat28, GOAT28_MS], ['JorhoGoat30', JorhoGoat30, GOAT30_MS], ['JorhoGoat31', JorhoGoat31, GOAT31_MS]] as const).map(([id, C, ms]) => (
++  {([['JorhoPeyton', JorhoPeyton, PEYTON_MS], ['JorhoGolf', JorhoGolf, GOLF_MS], ['JorhoRedeem', JorhoRedeem, REDEEM_MS], ['JorhoCoen', JorhoCoen, COEN_MS], ['JorhoGoat', JorhoGoat, GOAT_MS], ['JorhoLefty', JorhoLefty, LEFTY_J_MS], ['JorhoPlaybook', JorhoPlaybook, PLAYBOOK_J_MS], ['JorhoPen', JorhoPen, PEN_MS], ['JorhoPen3D', JorhoPen3D, PEN_MS], ['JorhoGoat3D', JorhoGoat3D, GOAT_MS], ['JorhoRedeem3D', JorhoRedeem3D, REDEEM3D_MS], ['JorhoJosh3D', JorhoJosh3D, JOSH3D_MS], ['JorhoGift7', JorhoGift7, GIFT7_MS], ['JorhoCelly7', JorhoCelly7, CELLY7_MS], ['JorhoNeck7', JorhoNeck7, NECK7_MS], ['JorhoLefty8', JorhoLefty8, LEFTY8_MS], ['JorhoLefty9', JorhoLefty9, LEFTY8_MS], ['JorhoPlaybook10', JorhoPlaybook10, PB10_MS], ['JorhoGolf10', JorhoGolf10, GOLF10_MS], ['JorhoTT11', JorhoTT11, TT11_MS], ['JorhoGoat12', JorhoGoat12, GOAT_MS], ['JorhoGoatWhiteboard', JorhoGoatWhiteboard, GOAT_MS], ['JorhoGoatChalk', JorhoGoatChalk, GOAT_MS], ['JorhoGoatComic', JorhoGoatComic, GOAT_MS], ['JorhoGoatArcade', JorhoGoatArcade, GOAT_MS], ['JorhoGoatChat', JorhoGoatChat, GOAT_MS], ['JorhoGoat14', JorhoGoat14, GOAT_MS], ['JorhoGoatPremium', JorhoGoatPremium, GOAT_MS], ['JorhoGoatCollage', JorhoGoatCollage, GOAT_MS], ['JorhoGoatNeon', JorhoGoatNeon, GOAT_MS], ['JorhoGoatPixel', JorhoGoatPixel, GOAT_MS], ['JorhoGoatJourney', JorhoGoatJourney, GOAT_MS], ['JorhoGoatInk', JorhoGoatInk, GOAT_MS], ['JorhoGoat19', JorhoGoat19, GOAT19_MS], ['JorhoGoat21A', JorhoGoat21A, GOAT21A_MS], ['JorhoGoat21B', JorhoGoat21B, GOAT21B_MS], ['JorhoGoat22', JorhoGoat22, GOAT22_MS], ['JorhoGoat24', JorhoGoat24, GOAT24_MS], ['JorhoRedeem25', JorhoRedeem25, RED25_MS], ['JorhoGoat26', JorhoGoat26, GOAT26_MS], ['JorhoGoat28', JorhoGoat28, GOAT28_MS], ['JorhoGoat30', JorhoGoat30, GOAT30_MS], ['JorhoGoat31', JorhoGoat31, GOAT31_MS], ['JorhoGold40', JorhoGold40, GOLD40_MS]] as const).map(([id, C, ms]) => (
+     <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />))}
+   </>
+ );
+diff --git a/src/e3/kit.tsx b/src/e3/kit.tsx
+index d2cf1c8..cfe9dd9 100644
+--- a/src/e3/kit.tsx
++++ b/src/e3/kit.tsx
+@@ -75,7 +75,7 @@ export type Track = {stepMs: number; fromMs: number} & Partial<Record<'L' | 'M'
+ export type Matte = {src: [number, number]; dir: string; n: number; rect: [number, number, number, number]};
+ export type CamCfg = {
+   src: string; tl: TL; track: Track; who: (src: number) => Seat; mattes?: Matte[]; grade: string;
+-  baseH?: number; wideX?: number | ((src: number) => number); zoom?: (o: number) => number; faceY?: number | ((o: number) => number);
++  baseH?: number; wideX?: number | ((src: number) => number); wideY?: (src: number) => number; zoom?: (o: number) => number; faceY?: number | ((o: number) => number);
+   box?: [number, number]; // render size (default the full 1080x1920 frame; black-bar layouts use the video box)
+ };
+ const faceAt = (tr: Track, who: 'L' | 'M' | 'R', src: number) => {
+@@ -91,7 +91,7 @@ export const camRect = (c: CamCfg, o: number) => {
+   const who = c.who(src);
+   const z = c.zoom ? c.zoom(o) : 1;
+   let hs = (c.baseH ?? 800) / z;
+-  let face = {x: typeof c.wideX === 'function' ? c.wideX(src) : c.wideX ?? 960, y: 540};
++  let face = {x: typeof c.wideX === 'function' ? c.wideX(src) : c.wideX ?? 960, y: c.wideY ? c.wideY(src) : 540};
+   if (who === 'W') hs = Math.min(SRC_H, 1080 / z);
+   else face = faceAt(c.track, who, src);
+   const [bw, bh] = c.box ?? [W, H];
 diff --git a/src/jorho/boxabl.tsx b/src/jorho/boxabl.tsx
 new file mode 100644
 index 0000000..5e9b809
@@ -89,6 +145,182 @@ index 0000000..5e9b809
 +  return [`Bx-${p.id}`, C, total] as const;
 +};
 +export const BX = (plans as unknown as BxPlan[]).map(make);
+diff --git a/src/jorho/boxabl2.tsx b/src/jorho/boxabl2.tsx
+new file mode 100644
+index 0000000..a1d9578
+--- /dev/null
++++ b/src/jorho/boxabl2.tsx
+@@ -0,0 +1,86 @@
++// Boxabl "story" style (2026-11-19), modelled on the user's reference: black frame, hook line on top, full 16:9 video in the
++// middle (no crop), big reaction line under it, highlighted story captions inside the video, a progress bar, and a closing
++// "NOW YOU KNOW" lesson card. Sources are silent, so the story is told in on-screen text + music + SFX.
++import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
++import {FPS, Music, SfxTrack, clamp, f, sfx} from '../e3/kit';
++import plans from '../plans/bx2/plans.json';
++
++type Seg = {src: string; a: number; b: number; text?: string};
++export type Bx2Plan = {id: string; top: string; topEmoji: string; react: string; reactEmoji: string; reactAfter: string; reveal: number;
++  segs: Seg[]; lesson: string[]; vo?: string; lessonMs?: number; music: {file: string; from: number; level: number}};
++const MONT = 'Montserrat';
++const VT = 640, VH = 608; // 16:9 box, full width
++
++const emo = (code: string, size: number) => <Img src={staticFile(`emoji-ios/${code}.png`)} style={{width: size, height: size, verticalAlign: `-${size * 0.18}px`, marginLeft: 8}} />;
++const hl = (t: string) => t.split(/(\*[^*]+\*)/).map((p, i) => p.startsWith('*') ? <span key={i} style={{color: '#2EC5FF'}}>{p.slice(1, -1)}</span> : p);
++
++const make = (p: Bx2Plan) => {
++  const outs: number[] = [];
++  let t = 0;
++  for (const s of p.segs) { outs.push(t); t += s.b - s.a; }
++  const vidEnd = t;
++  const LESSON_MS = p.lessonMs ?? 3600;
++  const total = vidEnd + LESSON_MS;
++  const R = outs[p.reveal];
++  const C = () => {
++    const fr = useCurrentFrame();
++    const o = (fr / FPS) * 1000;
++    const i = outs.reduce((k, s, j) => (o >= s ? j : k), 0);
++    const seg = p.segs[Math.min(i, p.segs.length - 1)];
++    const k = fr - f(outs[i] ?? 0);
++    const inLesson = o >= vidEnd;
++    const push = 1 + 0.05 * Math.min(1, (o - (outs[i] ?? 0)) / Math.max(1, seg.b - seg.a));
++    const punch = k < 3 ? 1.08 - 0.025 * k : 1;
++    const flash = o >= R && o < R + 220 ? interpolate(o - R, [0, 220], [0.85, 0], clamp) : 0;
++    const shake = o >= R && o < R + 400 ? Math.sin((o - R) / 18) * interpolate(o - R, [0, 400], [14, 0], clamp) : 0;
++    const lk = Math.max(0, fr - f(vidEnd));
++    const after = o >= R;
++    return <AbsoluteFill style={{background: 'black'}}>
++      {/* hook line */}
++      <div style={{position: 'absolute', left: 60, right: 60, top: VT - 190, height: 170, display: 'flex', alignItems: 'flex-end', justifyContent: 'center'}}>
++        <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 58, lineHeight: '68px', color: 'white', textAlign: 'center'}}>{p.top}{emo(p.topEmoji, 54)}</div>
++      </div>
++      {/* video */}
++      <div style={{position: 'absolute', left: 0, top: VT, width: 1080, height: VH, overflow: 'hidden', transform: `translateX(${shake}px)`}}>
++        {p.segs.map((s, j) => (
++          <Sequence key={j} from={f(outs[j])} durationInFrames={f(outs[j] + s.b - s.a) - f(outs[j])}>
++            <OffthreadVideo src={staticFile(s.src)} trimBefore={f(s.a)} muted style={{width: 1080, height: VH, objectFit: 'cover', transform: `scale(${push * punch})`, filter: 'saturate(1.15)'}} />
++          </Sequence>
++        ))}
++        {inLesson && <Sequence from={f(vidEnd)} durationInFrames={f(LESSON_MS) + 2}>
++          <OffthreadVideo src={staticFile(p.segs[p.segs.length - 1].src)} trimBefore={f(p.segs[p.segs.length - 1].a)} muted
++            style={{width: 1080, height: VH, objectFit: 'cover', filter: 'blur(14px) brightness(0.45)'}} />
++        </Sequence>}
++        <AbsoluteFill style={{background: 'white', opacity: flash}} />
++        {/* story caption */}
++        {!inLesson && seg.text && <div style={{position: 'absolute', left: 30, right: 30, bottom: 34, textAlign: 'center', transform: `scale(${k < 3 ? 1.18 - 0.06 * k : 1})`}}>
++          <span style={{fontFamily: MONT, fontWeight: 800, fontSize: 50, lineHeight: '60px', color: 'white', WebkitTextStroke: '7px #000', paintOrder: 'stroke fill'}}>{hl(seg.text)}</span>
++        </div>}
++        {/* lesson card */}
++        {inLesson && <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', padding: 50, opacity: Math.min(1, lk / 5), transform: `scale(${1.1 - 0.1 * Math.min(1, lk / 6)})`}}>
++          <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 44, color: '#FFB400', letterSpacing: 3, marginBottom: 18}}>💡 NOW YOU KNOW</div>
++          {p.lesson.map((l, j) => <div key={j} style={{fontFamily: MONT, fontWeight: 800, fontSize: 50, lineHeight: '62px', color: 'white', textAlign: 'center',
++            opacity: lk > 8 + j * 14 ? 1 : 0}}>{hl(l)}</div>)}
++        </AbsoluteFill>}
++        {/* progress bar */}
++        <div style={{position: 'absolute', left: 0, top: 0, height: 8, width: `${Math.min(100, (o / total) * 100)}%`, background: '#2EC5FF'}} />
++      </div>
++      {/* reaction line */}
++      <div style={{position: 'absolute', left: 40, right: 40, top: VT + VH + 46, textAlign: 'center'}}>
++        <span style={{fontFamily: MONT, fontWeight: 800, fontSize: 66, color: after ? '#FFB400' : 'white', transform: `scale(${after && o < R + 300 ? 1.15 : 1})`, display: 'inline-block'}}>
++          {after ? p.reactAfter : p.react}{emo(p.reactEmoji, 62)}</span>
++      </div>
++      {/* BOXABL badge */}
++      <div style={{position: 'absolute', left: 0, width: 1080, top: VT + VH + 160, display: 'flex', justifyContent: 'center'}}>
++        <div style={{background: 'white', color: '#111', fontFamily: MONT, fontWeight: 800, fontSize: 46, letterSpacing: 9, padding: '8px 30px 8px 40px', borderRadius: 12,
++          display: 'flex', alignItems: 'center', gap: 12}}>BOXABL<span style={{width: 15, height: 15, background: '#FFB400', display: 'inline-block'}} /></div>
++      </div>
++      <Music file={p.music.file} songFrom={p.music.from} level={(tt) => p.music.level * (p.vo ? 0.32 : 1) * Math.min(1, (total - tt) / 500)} />
++      {p.vo && <Audio src={staticFile(p.vo)} volume={1.0} />}
++      <SfxTrack list={[sfx('jorho-ting', 0, 0.5), ...outs.slice(1).map((c) => sfx('jorho-swish', c - 80, 0.28)),
++        sfx('cinematic-suspense-riser', Math.max(0, R - 2200), 0.32), sfx('bass-boosted-vine-boom', R, 0.55), sfx('ding', vidEnd, 0.5)]} />
++    </AbsoluteFill>;
++  };
++  return [`Bx2-${p.id}`, C, total] as const;
++};
++export const BX2 = (plans as unknown as Bx2Plan[]).map(make);
+diff --git a/src/jorho/cardv.tsx b/src/jorho/cardv.tsx
+new file mode 100644
+index 0000000..2115858
+--- /dev/null
++++ b/src/jorho/cardv.tsx
+@@ -0,0 +1,78 @@
++// Tall card-pull edits (2026-11-14) for stream footage that is already 9:16 (hosts cam on top, card cam below).
++// Follows vault Card pull playbook: hook on the loudest reaction, our banner over the burned one, fast cuts with
++// strobes, reveal = white flash + shake + zoom slam + boom, title stack PLAYER / PARALLEL / $PRICE, keep-or-sell end.
++import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
++import {FPS, Music, SfxTrack, SpeechTrack, clamp, f, sfx, timeline} from '../e3/kit';
++import {OneWord, STROBE_CUT, strobe, wordsFrom} from './kit';
++import plans from '../plans/b42/plans.json';
++
++type Part = {t: string; c?: string}; // banner text pieces, c = colour
++export type CardPlan = {id: string; src: string; segs: [number, number][]; words: {text: string; startMs: number}[]; fix?: Record<string, string>;
++  banner: Part[]; emoji: string; bannerY: number; bannerH?: number; capY: number; reveal: number; player: string; parallel: string; price: string;
++  music: {file: string; from: number; level: number}};
++
++const MONT = 'Montserrat';
++const Banner = ({parts, emoji, y, h}: {parts: Part[]; emoji: string; y: number; h?: number}) => (
++  <div style={{position: 'absolute', left: 40, right: 40, top: y, minHeight: h, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', background: 'white', borderRadius: 18, padding: '18px 26px', textAlign: 'center',
++    boxShadow: '0 8px 22px rgba(0,0,0,0.45)'}}>
++    <span style={{fontFamily: MONT, fontWeight: 800, fontSize: 62, lineHeight: '72px', color: '#111'}}>
++      {parts.map((p, i) => <span key={i} style={{color: p.c ?? '#111'}}>{p.t}</span>)}
++      <Img src={staticFile(`emoji-ios/${emoji}.png`)} style={{width: 58, height: 58, verticalAlign: '-8px', marginLeft: 8}} />
++    </span>
++  </div>
++);
++
++const Stack = ({o, at, player, parallel, price}: {o: number; at: number; player: string; parallel: string; price: string}) => {
++  if (o < at) return null;
++  const line = (t: string, color: string, i: number, size: number) => {
++    const k = ((o - at - i * 220) / 1000) * FPS;
++    if (k < 0) return null;
++    const sc = k < 4 ? 2.2 - 1.2 * (k / 4) : 1;
++    return <div style={{transform: `scale(${sc})`, opacity: Math.min(1, k / 2), fontFamily: MONT, fontWeight: 800, fontSize: size, color, lineHeight: 1.05,
++      WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', textShadow: '0 6px 14px rgba(0,0,0,0.8)'}}>{t}</div>;
++  };
++  return <div style={{position: 'absolute', left: 0, width: 1080, bottom: 90, textAlign: 'center'}}>
++    {line(player, '#FFFFFF', 0, Math.min(92, Math.round(1350 / player.length)))}{line(parallel, '#FF2A2A', 1, 74)}{line(price, '#58EE28', 2, 120)}
++  </div>;
++};
++
++const makeCard = (p: CardPlan) => {
++  const tl = timeline(p.segs);
++  const near = (t: number) => { let o = 0; p.segs.forEach(([a, b], i) => { if (t >= a) o = tl.segOut[i] + Math.min(t, b) - a; }); return o; };
++  const R = near(p.reveal);
++  const strobes = tl.segOut.slice(1).map((t) => t - STROBE_CUT);
++  const words = wordsFrom(p.words, tl, p.fix ?? {});
++  const C = () => {
++    const o = (useCurrentFrame() / FPS) * 1000;
++    const k = f(o - R);
++    // reveal: zoom slam 1.45 → 1.08 over 8 frames, 16-frame decaying shake, 2 white frames then a green flash
++    const slam = k >= 0 ? interpolate(k, [0, 8], [1.45, 1.08], clamp) : 1 + 0.05 * ((o % 4000) / 4000);
++    const sh = k >= 0 && k < 16 ? (16 - k) * 2.2 : 0;
++    const shake = sh ? `translate(${Math.sin(k * 2.7) * sh}px, ${Math.cos(k * 3.1) * sh}px)` : '';
++    const flash = k >= 0 && k < 2 ? 1 : 0;
++    const green = k >= 2 && k < 8 ? interpolate(k, [2, 8], [0.55, 0], clamp) : 0;
++    const end = o > tl.total - 1900;
++    return <AbsoluteFill style={{background: 'black'}}>
++      <AbsoluteFill style={{transform: `${shake} scale(${slam})`, filter: `saturate(1.2) ${strobe(o, strobes)}`}}>
++        {p.segs.map(([a, b], i) => (
++          <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(tl.segOut[i] + b - a) - f(tl.segOut[i])}>
++            <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
++          </Sequence>
++        ))}
++      </AbsoluteFill>
++      <AbsoluteFill style={{background: 'white', opacity: flash}} />
++      <AbsoluteFill style={{background: 'rgb(88,238,40)', opacity: green}} />
++      <Banner parts={end ? [{t: 'KEEP IT OR '}, {t: 'SELL IT', c: '#FF2A2A'}, {t: '?'}] : p.banner} emoji={end ? '1f914' : p.emoji} y={p.bannerY} h={p.bannerH} />
++      <OneWord o={o} words={words} y={p.capY} />
++      <Stack o={o} at={R} player={p.player} parallel={p.parallel} price={p.price} />
++      <SpeechTrack src={p.src} tl={tl} gain={0.95} />
++      <Music file={p.music.file} songFrom={p.music.from} level={(t) => p.music.level * Math.min(1, (tl.total - t) / 400)} />
++      <SfxTrack list={[sfx('jorho-ting', 0, 0.5), ...strobes.map((t) => sfx('jorho-flash', t, 0.55)),
++        sfx('cinematic-suspense-riser', Math.max(0, R - 2000), 0.35), sfx('bass-boosted-vine-boom', R, 0.6), sfx('808-boom', R, 0.4),
++        sfx('cha-ching', R + 450, 0.5), sfx('air-horn', R + 900, 0.25, 1200), sfx('ding', tl.total - 1900, 0.45)]} />
++    </AbsoluteFill>;
++  };
++  return [`Card42-${p.id}`, C, tl.total] as const;
++};
++
++export const CARD42 = (plans as unknown as CardPlan[]).map(makeCard);
 diff --git a/src/jorho/clips.tsx b/src/jorho/clips.tsx
 index 75d0c96..6d0cd03 100644
 --- a/src/jorho/clips.tsx
@@ -233,6 +465,98 @@ index 75d0c96..6d0cd03 100644
 +  const s = spec41(p);
 +  return [`J41-${p.id}`, () => <Jorho s={s} />, s.tl.total] as const;
 +});
+diff --git a/src/jorho/combo.tsx b/src/jorho/combo.tsx
+new file mode 100644
+index 0000000..a718a03
+--- /dev/null
++++ b/src/jorho/combo.tsx
+@@ -0,0 +1,86 @@
++// Podcast + card pull combos (2026-11-15), modelled on the user's reference Short (lFtR6Uo_UFI, storyboard only):
++// part 1 = podcast talk in a box on black with a fixed top line, part 2 = the stream pull of the same player
++// full-frame, reveal = freeze of the card blown up on green with the player name in white caps above it.
++import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
++import {FPS, Music, SfxTrack, clamp, f, sfx} from '../e3/kit';
++import {OneWord, STROBE_CUT, strobe, type Word} from './kit';
++import {Audio} from 'remotion';
++import plans from '../plans/b44/plans.json';
++
++type Clip = {src: string; a: number; b: number; kind: 'pod' | 'pull'; x?: number};
++type W = {text: string; startMs: number};
++export type ComboPlan = {id: string; top: string; emoji: string; clips: Clip[]; words: Record<string, W[]>; fix?: Record<string, string>;
++  colors?: Record<string, string>; reveal?: {clip: number; at: number; still: string; name: string; sub: string; hold?: number; top?: number};
++  music: {file: string; from: number; level: number}};
++
++const MONT = 'Montserrat';
++const BOX_T = 417, BOX_B = 1494;
++const PAL = ['#FFFFFF', '#F9FC35', '#58EE28', '#FFFFFF'];
++
++const make = (p: ComboPlan) => {
++  const outs: number[] = [];
++  let t = 0;
++  for (const c of p.clips) { outs.push(t); t += c.b - c.a; }
++  const total = t;
++  const o2 = (i: number, src: number) => outs[i] + src - p.clips[i].a;
++  const R = p.reveal ? o2(p.reveal.clip, p.reveal.at) : 1e9;
++  const HOLD = p.reveal?.hold ?? 2400;
++  const cuts = outs.slice(1);
++  const strobes = cuts.map((c) => c - STROBE_CUT);
++  // captions: words of each clip mapped to output time
++  const words: Word[] = [];
++  p.clips.forEach((c, i) => (p.words[c.src] ?? []).forEach((w) => {
++    if (w.startMs < c.a || w.startMs >= c.b) return;
++    const bare = w.text.trim().replace(/^[-]+|[.,!?]+$/g, '');
++    const text = p.fix?.[bare] ?? bare;
++    if (!text) return;
++    words.push({text, at: o2(i, w.startMs), color: p.colors?.[text] ?? PAL[words.length % PAL.length]});
++  }));
++  const C = () => {
++    const o = (useCurrentFrame() / FPS) * 1000;
++    const i = outs.reduce((k, s, j) => (o >= s ? j : k), 0);
++    const kind = p.clips[i].kind;
++    const k = f(o - R);
++    const inReveal = o >= R && o < R + HOLD;
++    const pop = inReveal ? interpolate(k, [0, 6], [1.6, 1], clamp) : 1;
++    const sh = inReveal && k < 12 ? (12 - k) * 2.5 : 0;
++    const push = 1 + 0.06 * ((o - outs[i]) / Math.max(1, p.clips[i].b - p.clips[i].a));
++    const rTop = p.reveal?.top ?? (kind === 'pod' ? BOX_T : 560);
++    return <AbsoluteFill style={{background: 'black'}}>
++      <AbsoluteFill style={{filter: strobe(o, strobes) || undefined}}>
++        {p.clips.map((c, j) => (
++          <Sequence key={j} from={f(outs[j])} durationInFrames={f(outs[j] + c.b - c.a) - f(outs[j])}>
++            {c.kind === 'pod'
++              ? <div style={{position: 'absolute', left: 0, top: BOX_T, width: 1080, height: BOX_B - BOX_T, overflow: 'hidden'}}>
++                  <OffthreadVideo src={staticFile(c.src)} trimBefore={f(c.a)} muted
++                    style={{width: 1080, height: BOX_B - BOX_T, objectFit: 'cover', objectPosition: `${c.x ?? 50}% 50%`, transform: `scale(${push})`, filter: 'saturate(1.2)'}} />
++                </div>
++              : <OffthreadVideo src={staticFile(c.src)} trimBefore={f(c.a)} muted
++                  style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${push})`, filter: 'saturate(1.2)'}} />}
++            <Audio src={staticFile(c.src)} trimBefore={f(c.a)} volume={(fr) => Math.min(1, (fr + 1) / 2, (f(c.b - c.a) - fr) / 2)} />
++          </Sequence>
++        ))}
++      </AbsoluteFill>
++      {kind === 'pod' && !inReveal && <div style={{position: 'absolute', left: 0, width: 1080, bottom: 1920 - BOX_T + 18, display: 'flex', justifyContent: 'center'}}>
++        <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 60, lineHeight: '70px', color: 'white', textAlign: 'center', maxWidth: 960}}>
++          {p.top}<Img src={staticFile(`emoji-ios/${p.emoji}.png`)} style={{width: 54, height: 54, verticalAlign: '-8px', marginLeft: 6}} />
++        </div>
++      </div>}
++      {inReveal && p.reveal && <div style={{position: 'absolute', left: 0, top: rTop, width: 1080, bottom: kind === 'pod' ? 1920 - BOX_B : 0, overflow: 'hidden',
++        background: 'radial-gradient(circle at 50% 55%, #6BFF3A 0%, #1FB51F 55%, #0B6E12 100%)', transform: sh ? `translate(${Math.sin(k * 2.9) * sh}px, ${Math.cos(k * 3.3) * sh}px)` : undefined}}>
++        <div style={{position: 'absolute', top: 28, width: 1080, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontSize: 84, color: 'white',
++          WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textShadow: '0 6px 14px rgba(0,0,0,0.6)'}}>{p.reveal?.name}</div>
++        <Img src={staticFile(p.reveal?.still ?? '')} style={{position: 'absolute', left: '50%', top: '54%', maxWidth: 900, maxHeight: kind === 'pod' ? 720 : 1000, minWidth: kind === 'pod' ? 860 : 560,
++          transform: `translate(-50%, -50%) scale(${pop}) rotate(-2deg)`, border: '6px solid white', borderRadius: 14, boxShadow: '0 18px 40px rgba(0,0,0,0.55)'}} />
++        <div style={{position: 'absolute', bottom: 34, width: 1080, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontSize: 58, color: '#FFF34A',
++          WebkitTextStroke: '7px #000', paintOrder: 'stroke fill'}}>{p.reveal?.sub}</div>
++      </div>}
++      {!inReveal && <OneWord o={o} words={words} y={kind === 'pod' ? 1180 : 1150} />}
++      <Music file={p.music.file} songFrom={p.music.from} level={(tt) => p.music.level * Math.min(1, (total - tt) / 400)} />
++      <SfxTrack list={[sfx('jorho-ting', 0, 0.5), ...strobes.map((s) => sfx('jorho-flash', s, 0.55)), ...(p.reveal ? [sfx('cinematic-suspense-riser', Math.max(0, R - 2000), 0.3),
++        sfx('bass-boosted-vine-boom', R, 0.6), sfx('cha-ching', R + 400, 0.45), sfx('jorho-swish', R + HOLD, 0.4)] : [])]} />
++    </AbsoluteFill>;
++  };
++  return [`Combo44-${p.id}`, C, total] as const;
++};
++export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
 diff --git a/src/jorho/kit.tsx b/src/jorho/kit.tsx
 index 2f8a13f..50bdb7e 100644
 --- a/src/jorho/kit.tsx
@@ -286,64 +610,84 @@ index 2f8a13f..50bdb7e 100644
      filter: `${outline} blur(${(1 - p) * 10}px)`}}>
      <Img src={staticFile(`img/jorho/${file}`)} style={{height: '100%'}} />
      {p < 1 && <Img src={staticFile(`img/jorho/${file}`)} style={{position: 'absolute', left: 0, top: 0, height: '100%',
-diff --git a/src/jorho/phrase.tsx b/src/jorho/phrase.tsx
+diff --git a/src/jorho/split.tsx b/src/jorho/split.tsx
 new file mode 100644
-index 0000000..0445187
+index 0000000..2138ed6
 --- /dev/null
-+++ b/src/jorho/phrase.tsx
-@@ -0,0 +1,55 @@
-+// "a7 mix" captions: short uppercase phrases, Montserrat white with a soft sheen; highlighted words in Poppins
-+// italic, glowing green with a light sweep across them (glisten). Phrase stays until the next one starts.
-+import {loadFont} from '@remotion/fonts';
-+import {staticFile, useCurrentFrame} from 'remotion';
++++ b/src/jorho/split.tsx
+@@ -0,0 +1,75 @@
++// split-screen reaction style: face crop on top, action crop below, glowing phrase captions on the seam,
++// red *context* notes with a typewriter reveal, grayscale beats and full-screen face punch-ins
++import React from 'react';
++import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
++import {FPS, Music, SfxTrack, sfx, timeline} from '../e3/kit';
 +import {MONT} from '../e3/bars';
-+import type {Word} from './kit';
++import plans from '../plans/split/plans.json';
 +
-+const POP = 'Poppins';
-+loadFont({family: POP, url: staticFile('fonts/poppins-800-italic.woff2'), weight: '800', style: 'italic'});
-+const FPS = 30;
-+const fr = (ms: number) => Math.round((ms / 1000) * FPS);
++type Crop = [number, number, number, number, number, number, number, number]; // src t0, t1, top cx, cy, s, bottom cx, cy, s
++type Note = {at: number; to: number; text: string; emo?: string};
++type SP = {id: string; src: string; segs: [number, number][]; words: {text: string; startMs: number}[]; crops: Crop[];
++  notes?: Note[]; gray?: [number, number][]; full?: [number, number][]; music: {file: string; beat: number; level: number}; fx?: [string, number, number][]};
++const COLORS = ['#FFE14D', '#3CE8FF', '#FF5BD8', '#7CFF4F'];
++const f = (ms: number) => Math.round((ms / 1000) * FPS);
 +
-+type Ph = {at: number; words: Word[]};
-+const MAX_CHARS = 16, MAX_WORDS = 4;
-+export const phrases = (words: Word[]): Ph[] => {
-+  const ws = [...words].filter((w) => w.text).sort((a, b) => a.at - b.at);
-+  const out: Ph[] = [];
-+  ws.forEach((w, i) => {
-+    const cur = out[out.length - 1];
-+    const len = cur ? cur.words.reduce((n, x) => n + x.text.length + 1, 0) + w.text.length : 0;
-+    const gap = i > 0 ? w.at - ws[i - 1].at : 0;
-+    if (!cur || cur.words.length >= MAX_WORDS || len > MAX_CHARS || gap > 700) out.push({at: w.at, words: [w]});
-+    else cur.words.push(w);
++const Panel = ({src, from, cx, cy, s, w, h, gray}: {src: string; from: number; cx: number; cy: number; s: number; w: number; h: number; gray: boolean}) =>
++  <div style={{position: 'relative', width: w, height: h, overflow: 'hidden', filter: gray ? 'grayscale(1) contrast(1.15)' : undefined}}>
++    <OffthreadVideo src={staticFile(src)} muted trimBefore={f(from)}
++      style={{position: 'absolute', width: 1080 * s, height: 1920 * s, left: w / 2 - cx * s, top: h / 2 - cy * s}} />
++  </div>;
++
++const phrases = (ws: {text: string; at: number}[]) => {
++  const out: {text: string; at: number; end: number; i: number}[] = [];
++  let cur: string[] = [], at = 0;
++  ws.forEach((w, k) => {
++    const gap = k > 0 ? w.at - ws[k - 1].at : 0;
++    if (cur.length && (cur.length >= 3 || (cur.join(' ') + ' ' + w.text).length > 14 || gap > 700)) { out.push({text: cur.join(' '), at, end: w.at, i: out.length}); cur = []; }
++    if (!cur.length) at = w.at;
++    cur.push(w.text);
 +  });
++  if (cur.length) out.push({text: cur.join(' '), at, end: at + 900, i: out.length});
 +  return out;
 +};
 +
-+export const Phrase = ({o, words, y, hi}: {o: number; words: Word[]; y: number; hi: Set<string>}) => {
++const Split = ({p}: {p: SP}) => {
 +  const frame = useCurrentFrame();
-+  const ph = phrases(words);
-+  let i = -1;
-+  ph.forEach((p, j) => { if (o >= p.at) i = j; });
-+  if (i < 0) return null;
-+  const p = ph[i];
-+  const k = fr(o) - fr(p.at);
-+  const pop = k < 4 ? 0.86 + 0.14 * (k / 4) : 1;
-+  return <div style={{position: 'absolute', left: 40, width: 1000, top: y - 60, textAlign: 'center', transform: `scale(${pop})`, lineHeight: 1.05}}>
-+    {p.words.map((w, j) => {
-+      const H = hi.has(w.text);
-+      const t = w.text.toUpperCase();
-+      const said = o >= w.at;
-+      if (H) {
-+        // light band sweeps left→right every ~1.2 s
-+        const sweep = ((frame * 4) % 160) - 30;
-+        return <span key={j} style={{fontFamily: POP, fontStyle: 'italic', fontWeight: 800, fontSize: 66, margin: "0 7px", display: 'inline-block',
-+          backgroundImage: `linear-gradient(105deg, transparent ${sweep - 12}%, rgba(255,255,255,0.95) ${sweep}%, transparent ${sweep + 12}%), linear-gradient(180deg, #B8FF6A 0%, #4CF02A 45%, #18C21A 100%)`,
-+          WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-+          filter: `drop-shadow(0 0 ${18 + 8 * Math.sin(frame / 5)}px rgba(70,255,60,0.9)) drop-shadow(0 4px 6px rgba(0,0,0,0.6))`, opacity: said ? 1 : 0.0}}>{t}</span>;
-+      }
-+      return <span key={j} style={{fontFamily: MONT, fontWeight: 800, fontSize: 64, margin: "0 7px", display: 'inline-block',
-+        backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 50%, #CFD3DA 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-+        filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.75)) drop-shadow(0 0 2px rgba(0,0,0,0.5))', opacity: said ? 1 : 0.0}}>{t}</span>;
-+    })}
-+  </div>;
++  const o = (frame / FPS) * 1000;
++  const tl = timeline(p.segs);
++  const src = tl.srcAt(o);
++  const si = Math.max(0, tl.segOut.reduce((a, t, i) => (o >= t ? i : a), 0));
++  const c = p.crops.find((q) => src >= q[0] && src < q[1]) ?? p.crops[0];
++  const inW = (r?: [number, number][]) => (r ?? []).some(([a, b]) => src >= a && src < b);
++  const gray = inW(p.gray), full = inW(p.full);
++  const ws = p.words.filter((w) => w.text && p.segs.some(([a, b]) => w.startMs >= a && w.startMs < b))
++    .map((w) => ({text: w.text.replace(/[.,!?]+$/g, '').toUpperCase(), at: tl.out(w.startMs)}));
++  const ph = phrases(ws);
++  const cur = [...ph].reverse().find((q) => o >= q.at && o < Math.max(q.end, q.at + 350));
++  const note = (p.notes ?? []).find((n) => src >= n.at && src < n.to && tl.playing(o));
++  const nk = note ? o - tl.out(note.at) : 0;
++  const shake = full ? Math.sin(frame * 2.1) * 6 : 0;
++  return <AbsoluteFill style={{background: 'black'}}>
++    {p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
++      {full ? <div style={{transform: `translate(${shake}px, ${-shake}px)`}}><Panel src={p.src} from={a} cx={c[2]} cy={c[3]} s={c[4] * 2} w={1080} h={1920} gray={gray} /></div> : <>
++        <Panel src={p.src} from={a} cx={c[2]} cy={c[3]} s={c[4]} w={1080} h={960} gray={gray} />
++        <div style={{position: 'absolute', top: 960}}><Panel src={p.src} from={a} cx={c[5]} cy={c[6]} s={c[7]} w={1080} h={960} gray={gray} /></div>
++        <div style={{position: 'absolute', top: 957, width: 1080, height: 6, background: 'white'}} />
++      </>}
++      <Audio src={staticFile(p.src)} trimBefore={f(a)} />
++    </Sequence>)}
++    {note ? <div style={{position: 'absolute', top: full ? 1250 : 900, width: 1080, textAlign: 'center'}}>
++      {note.emo && <Img src={staticFile(`emoji-ios/${note.emo}.png`)} style={{width: 120, height: 120, display: 'block', margin: '0 auto 6px', transform: `scale(${Math.min(1, nk / 150) * (1 + 0.15 * Math.max(0, 1 - nk / 300))})`}} />}
++      <span style={{fontFamily: MONT, fontWeight: 800, fontStyle: 'italic', fontSize: full ? 48 : 60, color: '#FF2A2A', letterSpacing: 1,
++        textShadow: '0 0 4px #fff, 0 0 14px rgba(255,255,255,0.55), 3px 3px 0 #300'}}>{('*' + note.text + '*').slice(0, Math.max(1, Math.floor(nk / 35)))}</span>
++    </div> : cur && <div style={{position: 'absolute', top: 905, width: 1080, textAlign: 'center'}}>
++      <span style={{display: 'inline-block', fontFamily: MONT, fontWeight: 800, fontSize: 92, color: COLORS[cur.i % COLORS.length], WebkitTextStroke: '3px rgba(0,0,0,0.55)',
++        textShadow: `0 0 16px ${COLORS[cur.i % COLORS.length]}, 0 0 4px #000, 4px 5px 0 rgba(0,0,0,0.6)`, transform: `scale(${1.25 - 0.25 * Math.min(1, (o - cur.at) / 120)})`}}>{cur.text}</span>
++    </div>}
++    <Music file={p.music.file} songFrom={p.music.beat} level={(t) => p.music.level * Math.min(1, (tl.total - t) / 400)} />
++    <SfxTrack list={(p.fx ?? []).map(([n, t, v]) => sfx(n, tl.out(t), v))} />
++  </AbsoluteFill>;
 +};
++export const SPLIT = (plans as unknown as SP[]).map((p) => {
++  const tl = timeline(p.segs);
++  return [`S1-${p.id}`, () => <Split p={p} />, tl.total] as const;
++});
