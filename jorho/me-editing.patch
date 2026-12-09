@@ -36,10 +36,10 @@ index b04e24b..b0b79a6 100644
  );
 diff --git a/src/jorho/deag.tsx b/src/jorho/deag.tsx
 new file mode 100644
-index 0000000..bcf01e3
+index 0000000..fbcf800
 --- /dev/null
 +++ b/src/jorho/deag.tsx
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,181 @@
 +// full-bleed vertical edit in the deagzzz caption style: Lemon Milk word-by-word captions with rotating glow styles,
 +// name tags, a highlight ring, warm grade with light leaks, and a gold *asterisk* ending slam
 +import React from 'react';
@@ -60,7 +60,7 @@ index 0000000..bcf01e3
 +type Hold = {at: number; tag: string; x: number; y: number; r: number; zs: number; more?: {tag: string; x: number; y: number; r: number}[]};
 +type DG = {id: string; src: string; title: string; cta?: [string, string]; fz: string; holds?: Hold[]; segs: [number, number, number?][]; words: {text: string; startMs: number}[]; crops: Crop[];
 +  tags?: Tag[]; rings?: Ring[]; leaks?: number[]; end?: {text: string; emo?: string};
-+  music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number}; fx?: [string, number, number][]};
++  music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number}; fx?: [string, number, number, number?][]; hit?: number};
 +const f = (ms: number) => Math.round((ms / 1000) * FPS);
 +const cl = (x: number) => Math.max(0, Math.min(1, x));
 +
@@ -151,6 +151,8 @@ index 0000000..bcf01e3
 +  let cx = c[2], cy = c[3];
 +  if (hold) { const e = ease(padK / 260); cx += (hold.x - cx) * e; cy += (hold.y - cy) * e; s *= 1 + (hold.zs - 1) * e; }
 +  if (inPad && last) s *= 1 + 0.08 * ease(padK / 250);
++  const hk = p.hit !== undefined ? o - tl.out(p.hit) : -1;
++  if (hk >= 0) s *= 1 + 0.14 * Math.exp(-hk / 260);
 +  const k = (BH / 1080) * s;
 +  cx = Math.max(540 / k, Math.min(1920 - 540 / k, cx)); cy = Math.max(BH / 2 / k, Math.min(1080 - BH / 2 / k, cy));
 +  const X = (x: number) => 540 + (x - cx) * k, Y = (y: number) => BH / 2 + (y - cy) * k;
@@ -161,13 +163,14 @@ index 0000000..bcf01e3
 +  const end = inPad && last ? p.end : undefined;
 +  const ek = end ? padK : 0;
 +  const leak = Math.max(0, ...(p.leaks ?? []).map((t) => { const d = (o - tl.out(t)) / 320; return Math.exp(-d * d); }));
-+  const shake = end ? (Math.sin(frame * 2.3) * 9 + Math.sin(frame * 3.7) * 5) * Math.max(0.35, 1 - ek / 700) : 0;
++  const hs = hk >= 0 ? (Math.sin(frame * 2.9) * 10) * Math.exp(-hk / 220) : 0;
++  const shake = hs + (end ? (Math.sin(frame * 2.3) * 9 + Math.sin(frame * 3.7) * 5) * Math.max(0.35, 1 - ek / 700) : 0);
 +  const vstyle = {position: 'absolute' as const, width: 1920 * k, height: 1080 * k, left: 540 - cx * k, top: BH / 2 - cy * k,
 +    filter: 'contrast(1.13) saturate(1.18) sepia(0.14) brightness(0.97)'};
 +  const holdFx = p.segs.flatMap(([a, b, pad], i) => (pad && (p.holds ?? []).some((h) => h.at === b)) ? [sfx('jorho-ting', tl.segOut[i] + b - a + 110, 0.55)] : []);
 +  return <AbsoluteFill style={{background: 'black', overflow: 'hidden'}}>
 +    <div style={{position: 'absolute', top: BT, width: 1080, height: BH, overflow: 'hidden'}}>
-+      <div style={{position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake * 0.7}px) rotate(${shake * 0.06}deg) scale(${end ? 1.03 : 1})`}}>
++      <div style={{position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake * 0.7}px) rotate(${shake * 0.06}deg) scale(${end ? 1.03 : hk >= 0 ? 1 + 0.03 * Math.exp(-hk / 220) : 1})`}}>
 +        {p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
 +          <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)} style={vstyle} />
 +        </Sequence>)}
@@ -175,6 +178,7 @@ index 0000000..bcf01e3
 +      </div>
 +      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)'}} />
 +      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,120,40,0.06), rgba(120,40,160,0.05))', mixBlendMode: 'screen'}} />
++      {hk >= 0 && hk < 600 && <AbsoluteFill style={{background: 'white', opacity: 0.75 * Math.exp(-hk / 110)}} />}
 +      <Tints o={o} list={tl.segOut.slice(1).map((t) => [t, GREEN] as [number, string])} />
 +      {leak > 0.01 && <AbsoluteFill style={{opacity: leak, mixBlendMode: 'screen',
 +        background: 'radial-gradient(ellipse at 80% 35%, rgba(255,170,70,0.95) 0%, rgba(255,110,30,0.6) 35%, rgba(255,60,0,0) 75%)'}} />}
@@ -210,7 +214,7 @@ index 0000000..bcf01e3
 +    </Sequence>)}
 +    <Music file={p.music.file} songFrom={p.music.beat}
 +      level={(t) => (t >= p.music.dropAt ? p.music.dropLevel : t >= p.music.dropAt - 380 ? 0 : p.music.level * Math.min(1, (p.music.dropAt - 380 - t) / 60)) * Math.min(1, (tl.total - t) / 300)} />
-+    <SfxTrack list={[...(p.fx ?? []).map(([n, t, v]) => sfx(n, tl.out(t), v)), ...holdFx, ...tl.segOut.slice(1).map((t) => sfx('jorho-swish', t, 0.5))]} />
++    <SfxTrack list={[...(p.fx ?? []).map(([n, t, v, mx]) => sfx(n, tl.out(t), v, mx)), ...holdFx, ...tl.segOut.slice(1).map((t) => sfx('jorho-swish', t, 0.5))]} />
 +  </AbsoluteFill>;
 +};
 +export const DEAG = (plans as unknown as DG[]).map((p) => {
