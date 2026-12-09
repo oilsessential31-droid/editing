@@ -60,7 +60,7 @@ for p in P:
     f, beat, lv = p['mu']
     out.append({'id': p['id'], 'src': 'gd/gervais.mp4', 'segs': sg, 'top': p['top'], 'emo': p['emo'], 'words': W, 'green': p['green'], 'red': [],
                 'strobeSegs': p['strobe'], 'fix': {}, 'colors': p['colors'], 'music': {'file': f, 'beat': beat, 'level': lv},
-                'cams': cams, 'fx': [], 'cuts': [], 'caps': 'a7', 'wordY': 1400, 'loud': True, 'label': 'FINDING MASTERY PODCAST'})
+                'cams': cams, 'fx': [], 'cuts': [], 'caps': 'a7', 'wordY': 1400, 'loud': True})
     print(p['id'], round(sum(b - a for a, b in sg) / 1000, 1), 's  guru', round(100 * g / n), '%  bad', bad[:4])
 ids = {o['id'] for o in out}
 json.dump([q for q in json.load(open(OUT)) if q['id'] not in ids] + out, open(OUT, 'w'))
