@@ -803,10 +803,10 @@ index 2f8a13f..50bdb7e 100644
      {p < 1 && <Img src={staticFile(`img/jorho/${file}`)} style={{position: 'absolute', left: 0, top: 0, height: '100%',
 diff --git a/src/jorho/pdx.tsx b/src/jorho/pdx.tsx
 new file mode 100644
-index 0000000..6f5d12b
+index 0000000..51d7966
 --- /dev/null
 +++ b/src/jorho/pdx.tsx
-@@ -0,0 +1,148 @@
+@@ -0,0 +1,149 @@
 +// Popdarts short in the reference style: celebration cold-open with red arrow labels, full-bleed 9:16 crop,
 +// CHAMPION vs PRO freeze, slow-mo dart zoom with a shing, +points pop, live score pill, phonk under the game audio
 +import React from 'react';
@@ -819,7 +819,7 @@ index 0000000..6f5d12b
 +type Cam = [number, number, number, number]; // file ms, cx, cy, s (source 1920x1080 px)
 +type Arrow = {at: number; to: number; text: string; emo?: string; pts: [number, number, number][]; lx?: number; ly?: number};
 +type PX = {id: string; src: string; fz: string; title: string; titleFrom?: number; titleEmo?: string; cta: [string, string, string?];
-+  segs: [number, number, number?][]; cams: Cam[]; arrows: Arrow[]; notes?: {at: number; to: number; text: string; emo?: string}[];
++  segs: [number, number, number?][]; lead?: number[]; cams: Cam[]; arrows: Arrow[]; notes?: {at: number; to: number; text: string; emo?: string}[];
 +  vs?: {at: number; a: {text: string; x: number; y: number}; b: {text: string; x: number; y: number}};
 +  pops: {at: number; text: string; x: number; y: number}[]; hit?: number;
 +  score?: {from: number; names: [string, string]; steps: [number, number, number][]};
@@ -942,9 +942,10 @@ index 0000000..6f5d12b
 +      <div><span style={{fontFamily: MONT, fontWeight: 900, fontSize: 54, color: 'white', textShadow: OUT}}>{p.cta[0]}</span><Emo e={p.cta[2]} s={58} /></div>
 +      <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 32, color: '#FFE600', textShadow: OUT, marginTop: 6, letterSpacing: 2}}>{p.cta[1]}</div>
 +    </div>
-+    {p.segs.map(([a, b], i) => <Sequence key={'a' + i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
-+      <Audio src={staticFile(p.src)} trimBefore={f(a)} />
-+    </Sequence>)}
++    {p.segs.map(([a, b], i) => { const L = p.lead?.[i] ?? 0, nx = p.lead?.[i + 1] ?? 0;
++      return <Sequence key={'a' + i} from={f(tl.segOut[i] - L)} durationInFrames={f(b - a + L - (p.segs[i][2] ? 0 : nx))}>
++      <Audio src={staticFile(p.src)} trimBefore={f(a - L)} />
++    </Sequence>; })}
 +    <Music file={p.music.file} songFrom={p.music.from}
 +      level={(x) => p.music.steps.reduce((v, [fm, lv]) => (x >= tl.out(fm) - (fm === 0 ? 1 : 0) ? lv : v), p.music.steps[0][1]) * Math.min(1, x / 150) * Math.min(1, (tl.total - x) / 400)} />
 +    <SfxTrack list={[...p.fx.map(([n, at, v]) => sfx(n, tl.out(at), v)), ...tl.segOut.slice(1).map((x) => sfx('jorho-swish', x, 0.35)),
@@ -1078,10 +1079,10 @@ index 0000000..8063dcb
 \ No newline at end of file
 diff --git a/src/plans/pdx/plans.json b/src/plans/pdx/plans.json
 new file mode 100644
-index 0000000..328fbef
+index 0000000..8c02c0a
 --- /dev/null
 +++ b/src/plans/pdx/plans.json
-@@ -0,0 +1,438 @@
+@@ -0,0 +1,449 @@
 +[
 + {
 +  "id": "pd-px",
@@ -1126,7 +1127,7 @@ index 0000000..328fbef
 +    14575
 +   ],
 +   [
-+    14575,
++    14700,
 +    16175
 +   ],
 +   [
@@ -1134,6 +1135,17 @@ index 0000000..328fbef
 +    19625,
 +    1500
 +   ]
++  ],
++  "lead": [
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   0,
++   125,
++   0
 +  ],
 +  "hit": 11380,
 +  "cams": [
@@ -1288,7 +1300,7 @@ index 0000000..328fbef
 +    2.4
 +   ],
 +   [
-+    14575,
++    14700,
 +    980,
 +    540,
 +    1.1
@@ -1428,7 +1440,7 @@ index 0000000..328fbef
 +    "emo": "1f633"
 +   },
 +   {
-+    "at": 14635,
++    "at": 14700,
 +    "to": 16175,
 +    "text": "\"WHAT BETTER WAY TO END IT?\""
 +   },
@@ -1448,12 +1460,12 @@ index 0000000..328fbef
 +   "at": 7950,
 +   "a": {
 +    "text": "CHAMPION",
-+    "x": 836,
++    "x": 885,
 +    "y": 300
 +   },
 +   "b": {
 +    "text": "PRO",
-+    "x": 1074,
++    "x": 1065,
 +    "y": 300
 +   }
 +  },
