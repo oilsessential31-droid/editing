@@ -1,4 +1,5 @@
 # Popdarts phonk short (pd-px): celebration cold-open with arrow labels, CHAMPION vs PRO freeze, slow-mo knobber, +10, Christmas CTA
+# source: python3 -P src.py wc5.mp4 public/pd/px.mp4 '[[276.7,279.6,1],[243.55,245.0,1],[275.95,276.95,1],[234.6,238.1,1],[249.0,250.3,1],[250.3,251.35,0.4],[251.35,252.15,1],[252.4,254.7,1],[257.9,259.5,1],[264.7,268.15,1]]'
 import json, sys
 OUT = sys.argv[1]
 segs = [[0, 1600], [4250, 7550], [7800, 7950, 1200], [7950, 12275], [12275, 14575], [14700, 16175], [16175, 19625, 1500]]
