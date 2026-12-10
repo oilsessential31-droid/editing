@@ -803,10 +803,10 @@ index 2f8a13f..50bdb7e 100644
      {p < 1 && <Img src={staticFile(`img/jorho/${file}`)} style={{position: 'absolute', left: 0, top: 0, height: '100%',
 diff --git a/src/jorho/pdx.tsx b/src/jorho/pdx.tsx
 new file mode 100644
-index 0000000..69d9676
+index 0000000..ecc110b
 --- /dev/null
 +++ b/src/jorho/pdx.tsx
-@@ -0,0 +1,151 @@
+@@ -0,0 +1,152 @@
 +// Popdarts short in the reference style: celebration cold-open with red arrow labels, full-bleed 9:16 crop,
 +// CHAMPION vs PRO freeze, slow-mo dart zoom with a shing, +points pop, live score pill, phonk under the game audio
 +import React from 'react';
@@ -817,12 +817,12 @@ index 0000000..69d9676
 +import plans from '../plans/pdx/plans.json';
 +
 +type Cam = [number, number, number, number]; // file ms, cx, cy, s (source 1920x1080 px)
-+type Arrow = {at: number; to: number; text: string; emo?: string; size?: number; pts: [number, number, number][]; lx?: number; ly?: number};
++type Arrow = {at: number; to: number; text: string; emo?: string; size?: number; fixed?: [number, number]; pts: [number, number, number][]; lx?: number; ly?: number};
 +type PX = {id: string; src: string; fz: string; title: string; titleFrom?: number; titleEmo?: string; cta: [string, string, string?];
 +  segs: [number, number, number?][]; lead?: number[]; cams: Cam[]; arrows: Arrow[]; notes?: {at: number; to: number; text: string; emo?: string}[];
 +  vs?: {at: number; a: {text: string; x: number; y: number}; b: {text: string; x: number; y: number}};
 +  pops: {at: number; text: string; x: number; y: number}[]; hit?: number;
-+  score?: {from: number; names: [string, string]; steps: [number, number, number][]};
++  score?: {from: number; to?: number; names: [string, string]; steps: [number, number, number][]};
 +  music: {file: string; from: number; steps: [number, number][]}; fx: [string, number, number][]};
 +const f = (ms: number) => Math.round((ms / 1000) * FPS);
 +const cl = (x: number) => Math.max(0, Math.min(1, x));
@@ -865,7 +865,7 @@ index 0000000..69d9676
 +  const vstyle = {position: 'absolute' as const, width: 1920 * k, height: 1080 * k, left: 540 - cx * k, top: 960 - cy * k,
 +    filter: 'contrast(1.12) saturate(1.22) brightness(1.02)'};
 +  const fileIn = (a: number, b: number) => !inPad ? t >= a && t < b : sb >= a && sb <= b;
-+  const sc = p.score && t >= p.score.from ? p.score.steps.reduce((v, st) => (t >= st[0] ? st : v), p.score.steps[0]) : undefined;
++  const sc = p.score && t >= p.score.from && t < (p.score.to ?? 1e9) ? p.score.steps.reduce((v, st) => (t >= st[0] ? st : v), p.score.steps[0]) : undefined;
 +  const scK = sc ? o - tl.out(sc[0]) : 0;
 +  return <AbsoluteFill style={{background: 'black', overflow: 'hidden'}}>
 +    <div style={{position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake * 0.6}px) scale(${hk >= 0 ? 1 + 0.03 * Math.exp(-hk / 200) : 1})`}}>
@@ -885,16 +885,17 @@ index 0000000..69d9676
 +      const tt = inPad ? sb : t, q = a.pts.reduce((m, r, j) => (r[0] <= tt ? j : m), 0), r0 = a.pts[q], r1 = a.pts[Math.min(q + 1, a.pts.length - 1)];
 +      const u = r1[0] > r0[0] ? cl((tt - r0[0]) / (r1[0] - r0[0])) : 0;
 +      const px = X(r0[1] + (r1[1] - r0[1]) * u), py = Y(r0[2] + (r1[2] - r0[2]) * u);
-+      const lx = a.lx !== undefined ? X(a.lx) : px, ly = Math.max(330, a.ly !== undefined ? Y(a.ly) : py - 230);
-+      const dn = ly < py ? 1 : -1, y0 = ly + 50 * dn, y1 = py - 30 * dn;
++      const lx = a.fixed ? a.fixed[0] : a.lx !== undefined ? X(a.lx) : px, ly = a.fixed ? a.fixed[1] : Math.max(330, a.ly !== undefined ? Y(a.ly) : py - 230);
++      const dn = ly < py ? 1 : -1, y0 = ly + (a.fixed ? 75 : 50) * dn, y1 = py - (a.fixed ? 125 : 30) * dn;
++      const x0 = a.fixed ? lx + (px - lx) * 0.3 : lx;
 +      const sc2 = pop(ak);
 +      return <React.Fragment key={i}>
 +        <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: cl(ak / 120)}}>
 +          <defs><marker id={`h${i}`} markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#ff2626" /></marker></defs>
-+          <path d={`M${lx},${y0} Q${(lx + px) / 2 + 60},${(y0 + y1) / 2} ${px},${y1}`} stroke="#ff2626" strokeWidth={10} fill="none" markerEnd={`url(#h${i})`}
-+            strokeDasharray={600} strokeDashoffset={600 * (1 - cl(ak / 220))} style={{filter: 'drop-shadow(0 3px 4px rgba(0,0,0,0.6))'}} />
++          <path d={`M${x0},${y0} Q${(x0 + px) / 2 - 70},${(y0 + y1) / 2} ${px},${y1}`} stroke="#ff2626" strokeWidth={10} fill="none" markerEnd={`url(#h${i})`}
++            strokeDasharray={1400} strokeDashoffset={1400 * (1 - cl(ak / 220))} style={{filter: 'drop-shadow(0 3px 4px rgba(0,0,0,0.6))'}} />
 +        </svg>
-+        <div style={{position: 'absolute', left: Math.max(10, Math.min(1070 - 1000, lx - 500)), width: 1000, top: ly - 40, textAlign: 'center', transform: `scale(${sc2}) rotate(-4deg)`}}>
++        <div style={{position: 'absolute', left: a.fixed ? lx - 500 : Math.max(10, Math.min(1070 - 1000, lx - 500)), width: 1000, top: ly - (a.fixed ? 70 : 40), textAlign: 'center', transform: `scale(${sc2}) rotate(-4deg)`}}>
 +          <span style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: a.size ?? 76, color: '#ff2626', textShadow: '-3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff, 3px 3px 0 #fff, 0 6px 14px rgba(0,0,0,0.6)'}}>{a.text}</span><Emo e={a.emo} s={(a.size ?? 76) * 1.13} />
 +        </div>
 +      </React.Fragment>;
@@ -1081,10 +1082,10 @@ index 0000000..8063dcb
 \ No newline at end of file
 diff --git a/src/plans/pdx/plans.json b/src/plans/pdx/plans.json
 new file mode 100644
-index 0000000..168592f
+index 0000000..646a9d2
 --- /dev/null
 +++ b/src/plans/pdx/plans.json
-@@ -0,0 +1,367 @@
+@@ -0,0 +1,495 @@
 +[
 + {
 +  "id": "pd-px",
@@ -1296,32 +1297,159 @@ index 0000000..168592f
 +    "pts": [
 +     [
 +      0,
++      982,
++      268
++     ],
++     [
++      100,
 +      990,
-+      330
++      248
++     ],
++     [
++      200,
++      1018,
++      234
++     ],
++     [
++      300,
++      1040,
++      240
++     ],
++     [
++      400,
++      1048,
++      248
++     ],
++     [
++      500,
++      1048,
++      264
++     ],
++     [
++      600,
++      1038,
++      258
++     ],
++     [
++      700,
++      1028,
++      246
++     ],
++     [
++      800,
++      1018,
++      238
++     ],
++     [
++      900,
++      1018,
++      228
 +     ],
 +     [
 +      1000,
-+      985,
-+      300
++      1010,
++      190
++     ],
++     [
++      1100,
++      1000,
++      164
++     ],
++     [
++      1200,
++      992,
++      152
 +     ],
 +     [
 +      1300,
-+      990,
-+      300
++      974,
++      138
++     ],
++     [
++      1400,
++      958,
++      120
++     ],
++     [
++      1500,
++      946,
++      92
++     ],
++     [
++      1600,
++      934,
++      62
++     ],
++     [
++      1700,
++      944,
++      62
++     ],
++     [
++      1800,
++      960,
++      62
++     ],
++     [
++      1900,
++      988,
++      72
++     ],
++     [
++      2000,
++      1010,
++      106
 +     ],
 +     [
 +      2100,
-+      1005,
-+      260
++      1008,
++      140
++     ],
++     [
++      2200,
++      1002,
++      158
++     ],
++     [
++      2300,
++      998,
++      158
++     ],
++     [
++      2400,
++      992,
++      152
++     ],
++     [
++      2500,
++      996,
++      164
++     ],
++     [
++      2600,
++      1004,
++      166
++     ],
++     [
++      2700,
++      1006,
++      168
++     ],
++     [
++      2800,
++      1002,
++      174
 +     ],
 +     [
 +      2900,
-+      986,
-+      260
++      1002,
++      174
 +     ]
 +    ],
-+    "lx": 760,
-+    "ly": 170
++    "fixed": [
++     430,
++     1130
++    ]
 +   },
 +   {
 +    "at": 14850,
@@ -1414,7 +1542,8 @@ index 0000000..168592f
 +     21,
 +     11
 +    ]
-+   ]
++   ],
++   "to": 16000
 +  },
 +  "music": {
 +   "file": "pd-uranium.mp3",

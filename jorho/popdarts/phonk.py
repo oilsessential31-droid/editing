@@ -36,7 +36,10 @@ SH = 1300
 def sh(x): return x + SH if x >= 1600 else x
 p['segs'] = [[0, 1600 + SH]] + [[sh(s[0]), sh(s[1])] + s[2:] for s in segs[1:]]
 p['cams'] = [[0, 990, 415, 1.3], [1300, 990, 415, 1.3], [2900, 985, 415, 1.36]] + [[sh(c[0])] + c[1:] for c in p['cams'][2:]]
-p['arrows'][0].update(to=2900, pts=[[0, 990, 330], [1000, 985, 300], [1300, 990, 300], [2100, 1005, 260], [2900, 986, 260]])
+# head centre of the champion through the take (MIL tracker, faces.py, every 100 ms); label sits fixed, arrow tip tracks the head
+p['arrows'][0].update(to=2900, fixed=[430, 1130], pts=[[0, 982, 268], [100, 990, 248], [200, 1018, 234], [300, 1040, 240], [400, 1048, 248], [500, 1048, 264], [600, 1038, 258], [700, 1028, 246], [800, 1018, 238], [900, 1018, 228], [1000, 1010, 190], [1100, 1000, 164], [1200, 992, 152], [1300, 974, 138], [1400, 958, 120], [1500, 946, 92], [1600, 934, 62], [1700, 944, 62], [1800, 960, 62], [1900, 988, 72], [2000, 1010, 106], [2100, 1008, 140], [2200, 1002, 158], [2300, 998, 158], [2400, 992, 152], [2500, 996, 164], [2600, 1004, 166], [2700, 1006, 168], [2800, 1002, 174], [2900, 1002, 174]])
+p['arrows'][0].pop('lx', None); p['arrows'][0].pop('ly', None)
+p['score']['to'] = 16000  # hide the score pill for the post-game trophy + interview
 for a in p['arrows'][1:]: a.update(at=sh(a['at']), to=sh(a['to']), pts=[[sh(q[0])] + q[1:] for q in a['pts']])
 for n in p['notes']: n.update(at=sh(n['at']), to=sh(n['to']))
 p['vs']['at'] = sh(p['vs']['at']); p['hit'] = sh(HIT); p['titleFrom'] = sh(p['titleFrom'])
