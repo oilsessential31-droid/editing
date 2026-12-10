@@ -803,10 +803,10 @@ index 2f8a13f..50bdb7e 100644
      {p < 1 && <Img src={staticFile(`img/jorho/${file}`)} style={{position: 'absolute', left: 0, top: 0, height: '100%',
 diff --git a/src/jorho/pdx.tsx b/src/jorho/pdx.tsx
 new file mode 100644
-index 0000000..ecc110b
+index 0000000..8444c1e
 --- /dev/null
 +++ b/src/jorho/pdx.tsx
-@@ -0,0 +1,152 @@
+@@ -0,0 +1,159 @@
 +// Popdarts short in the reference style: celebration cold-open with red arrow labels, full-bleed 9:16 crop,
 +// CHAMPION vs PRO freeze, slow-mo dart zoom with a shing, +points pop, live score pill, phonk under the game audio
 +import React from 'react';
@@ -818,12 +818,12 @@ index 0000000..ecc110b
 +
 +type Cam = [number, number, number, number]; // file ms, cx, cy, s (source 1920x1080 px)
 +type Arrow = {at: number; to: number; text: string; emo?: string; size?: number; fixed?: [number, number]; pts: [number, number, number][]; lx?: number; ly?: number};
-+type PX = {id: string; src: string; fz: string; title: string; titleFrom?: number; titleEmo?: string; cta: [string, string, string?];
++type PX = {id: string; src: string; fz: string; title: string; titleFrom?: number; titleSize?: number; titleEmo?: string; cta: [string, string, string?];
 +  segs: [number, number, number?][]; lead?: number[]; cams: Cam[]; arrows: Arrow[]; notes?: {at: number; to: number; text: string; emo?: string}[];
-+  vs?: {at: number; a: {text: string; x: number; y: number}; b: {text: string; x: number; y: number}};
++  vs?: {at: number; size?: number; w?: number; a: {text: string; x: number; y: number}; b: {text: string; x: number; y: number}};
 +  pops: {at: number; text: string; x: number; y: number}[]; hit?: number;
 +  score?: {from: number; to?: number; names: [string, string]; steps: [number, number, number][]};
-+  music: {file: string; from: number; steps: [number, number][]}; fx: [string, number, number][]};
++  music: {file: string; from: number; steps: [number, number][]; intro?: [number, number]}; fx: [string, number, number][]};
 +const f = (ms: number) => Math.round((ms / 1000) * FPS);
 +const cl = (x: number) => Math.max(0, Math.min(1, x));
 +const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
@@ -912,12 +912,13 @@ index 0000000..ecc110b
 +      const vk = vsOn ? padK : 1300 + (o - tl.segOut[si]);
 +      const out = vsOn ? 1 : cl(1 - (o - tl.segOut[si]) / 500);
 +      const blink = vk < 520 ? (Math.floor(vk / 87) % 2 === 0 ? 1 : 0.15) : 1;
-+      const L = (q: {text: string; x: number; y: number}, col: string, d: number) => <div style={{position: 'absolute', left: X(q.x) - 300, width: 600, top: Y(q.y) - 170, textAlign: 'center',
-+        transform: `scale(${pop(vk - d, 140)})`, opacity: blink * out}}>
-+        <span style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 80, color: col, textShadow: OUT, letterSpacing: 1}}>{q.text}</span>
++      const vw = p.vs!.w ?? 600, lc = (q: {x: number}) => Math.max(10 + vw / 2, Math.min(1070 - vw / 2, X(q.x)));
++      const L = (q: {text: string; x: number; y: number}, col: string, d: number) => <div style={{position: 'absolute', left: lc(q) - vw / 2, width: vw, top: Y(q.y) - 170, textAlign: 'center',
++        transform: `scale(${pop(vk - d, 140)})`, opacity: blink * out, lineHeight: 1.05}}>
++        <span style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: p.vs!.size ?? 80, color: col, textShadow: OUT, letterSpacing: 1}}>{q.text}</span>
 +      </div>;
 +      return <>{L(p.vs!.a, '#ffffff', 0)}{L(p.vs!.b, '#FFE600', 90)}
-+        <div style={{position: 'absolute', left: (X(p.vs!.a.x) + X(p.vs!.b.x)) / 2 - 100, width: 200, top: Y(p.vs!.a.y) - 40, textAlign: 'center', transform: `scale(${pop(vk - 180, 120)})`, opacity: out}}>
++        <div style={{position: 'absolute', left: (lc(p.vs!.a) + lc(p.vs!.b)) / 2 - 100, width: 200, top: Y(p.vs!.a.y) - 40, textAlign: 'center', transform: `scale(${pop(vk - 180, 120)})`, opacity: out}}>
 +          <span style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 80, color: '#ff2626', textShadow: OUT}}>VS</span></div></>;
 +    })()}
 +    {/* +points */}
@@ -930,7 +931,7 @@ index 0000000..ecc110b
 +    })}
 +    {/* title + score pill */}
 +    {t >= (p.titleFrom ?? 0) && <div style={{position: 'absolute', top: 120, width: 1080, textAlign: 'center', padding: '0 50px', boxSizing: 'border-box', transform: `scale(${pop(o - tl.out(Math.max(p.titleFrom ?? 0, 0)), 160)})`}}>
-+      <span style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 62, color: 'white', textShadow: OUT, textTransform: 'uppercase'}}>{p.title}</span><Emo e={p.titleEmo} s={66} />
++      <span style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: p.titleSize ?? 62, color: 'white', textShadow: OUT, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{p.title}</span><Emo e={p.titleEmo} s={(p.titleSize ?? 62) * 1.06} />
 +    </div>}
 +    {sc && <div style={{position: 'absolute', top: 228, width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: cl((o - tl.out(p.score!.from)) / 200)}}>
 +      {[0, 1].map((j) => <div key={j} style={{display: 'flex', flexDirection: j ? 'row-reverse' : 'row', alignItems: 'center', background: j ? '#E3191B' : '#1E6BFF', borderRadius: 14,
@@ -949,8 +950,14 @@ index 0000000..ecc110b
 +      return <Sequence key={'a' + i} from={f(tl.segOut[i] - L)} durationInFrames={f(b - a + L - (p.segs[i][2] ? 0 : nx))}>
 +      <Audio src={staticFile(p.src)} trimBefore={f(a - L)} />
 +    </Sequence>; })}
-+    <Music file={p.music.file} songFrom={p.music.from}
-+      level={(x) => p.music.steps.reduce((v, [fm, lv]) => (x >= tl.out(fm) - (fm === 0 ? 1 : 0) ? lv : v), p.music.steps[0][1]) * Math.min(1, x / 150) * Math.min(1, (tl.total - x) / 400)} />
++    {p.music.intro && <Sequence durationInFrames={f(p.music.intro[1])}>
++      <Music file={p.music.file} songFrom={p.music.intro[0]} level={(x) => p.music.steps[0][1] * Math.min(1, x / 150) * Math.min(1, (p.music.intro![1] - x) / 120)} />
++    </Sequence>}
++    <Sequence from={f(p.music.intro?.[1] ?? 0)}>
++      <Music file={p.music.file} songFrom={p.music.from + (p.music.intro?.[1] ?? 0)}
++        level={(y) => { const x = y + (p.music.intro?.[1] ?? 0); return p.music.steps.reduce((v, [fm, lv]) => (x >= tl.out(fm) - (fm === 0 ? 1 : 0) ? lv : v), p.music.steps[0][1])
++          * Math.min(1, y / 150) * Math.min(1, (tl.total - x) / 400); }} />
++    </Sequence>
 +    <SfxTrack list={[...p.fx.map(([n, at, v]) => sfx(n, tl.out(at), v)), ...tl.segOut.slice(1).map((x) => sfx('jorho-swish', x, 0.35)),
 +      ...(p.vs ? [sfx('jorho-ting', tl.out(p.vs.at) + 60, 0.5)] : [])]} />
 +  </AbsoluteFill>;
@@ -1082,10 +1089,10 @@ index 0000000..8063dcb
 \ No newline at end of file
 diff --git a/src/plans/pdx/plans.json b/src/plans/pdx/plans.json
 new file mode 100644
-index 0000000..646a9d2
+index 0000000..c1b7a8f
 --- /dev/null
 +++ b/src/plans/pdx/plans.json
-@@ -0,0 +1,495 @@
+@@ -0,0 +1,849 @@
 +[
 + {
 +  "id": "pd-px",
@@ -1576,6 +1583,360 @@ index 0000000..646a9d2
 +   [
 +    "jorho-flash",
 +    12680,
++    0.45
++   ]
++  ]
++ },
++ {
++  "id": "pd-dad",
++  "src": "pd/dad.mp4",
++  "fz": "pd/fzd",
++  "title": "HE HIT THIS ON HIS FIRST DART",
++  "titleEmo": "1f92f",
++  "titleFrom": 2650,
++  "titleSize": 50,
++  "cta": [
++   "GET POPDARTS FOR CHRISTMAS",
++   "GIVE THE GIFT OF POPDARTS",
++   "1f381"
++  ],
++  "segs": [
++   [
++    0,
++    2650
++   ],
++   [
++    2650,
++    2820,
++    1200
++   ],
++   [
++    2820,
++    8220
++   ],
++   [
++    8220,
++    9770
++   ],
++   [
++    9770,
++    13420,
++    1500
++   ]
++  ],
++  "hit": 6000,
++  "cams": [
++   [
++    0,
++    880,
++    450,
++    1.2
++   ],
++   [
++    1300,
++    800,
++    450,
++    1.2
++   ],
++   [
++    2000,
++    1060,
++    450,
++    1.2
++   ],
++   [
++    2650,
++    1180,
++    450,
++    1.25
++   ],
++   [
++    2650,
++    935,
++    420,
++    1.3
++   ],
++   [
++    2820,
++    935,
++    420,
++    1.3
++   ],
++   [
++    2820,
++    935,
++    420,
++    1.3
++   ],
++   [
++    3800,
++    950,
++    380,
++    1.3
++   ],
++   [
++    4300,
++    950,
++    360,
++    1.5
++   ],
++   [
++    4600,
++    975,
++    470,
++    1.8
++   ],
++   [
++    4800,
++    995,
++    640,
++    2.2
++   ],
++   [
++    5950,
++    1005,
++    650,
++    2.3
++   ],
++   [
++    6150,
++    990,
++    600,
++    1.6
++   ],
++   [
++    6450,
++    940,
++    520,
++    1.15
++   ],
++   [
++    8220,
++    940,
++    520,
++    1.2
++   ],
++   [
++    8220,
++    700,
++    540,
++    1.0
++   ],
++   [
++    9770,
++    650,
++    540,
++    1.05
++   ],
++   [
++    9770,
++    800,
++    540,
++    1.05
++   ],
++   [
++    13420,
++    790,
++    540,
++    1.1
++   ]
++  ],
++  "arrows": [
++   {
++    "at": 0,
++    "to": 2650,
++    "text": "THE REF LOST IT",
++    "emo": "1f62d",
++    "size": 96,
++    "fixed": [
++     520,
++     1250
++    ],
++    "pts": [
++     [
++      0,
++      900,
++      250
++     ],
++     [
++      700,
++      877,
++      224
++     ],
++     [
++      800,
++      848,
++      219
++     ],
++     [
++      900,
++      820,
++      221
++     ],
++     [
++      1000,
++      793,
++      224
++     ],
++     [
++      1100,
++      763,
++      230
++     ],
++     [
++      1200,
++      755,
++      241
++     ],
++     [
++      1300,
++      765,
++      252
++     ],
++     [
++      1400,
++      784,
++      256
++     ],
++     [
++      1500,
++      831,
++      267
++     ],
++     [
++      1600,
++      898,
++      261
++     ],
++     [
++      1700,
++      966,
++      228
++     ],
++     [
++      1800,
++      1019,
++      195
++     ],
++     [
++      1900,
++      1069,
++      177
++     ],
++     [
++      2000,
++      1112,
++      171
++     ],
++     [
++      2100,
++      1153,
++      170
++     ],
++     [
++      2200,
++      1175,
++      173
++     ],
++     [
++      2300,
++      1185,
++      157
++     ],
++     [
++      2400,
++      1193,
++      138
++     ],
++     [
++      2500,
++      1204,
++      125
++     ],
++     [
++      2650,
++      1215,
++      129
++     ]
++    ]
++   }
++  ],
++  "notes": [
++   {
++    "at": 6000,
++    "to": 8220,
++    "text": "T-KNOBBER",
++    "emo": "1f3af"
++   },
++   {
++    "at": 10250,
++    "to": 12450,
++    "text": "\"IT WAS GREAT TO COME OUT WITH THAT T-KNOBBER FIRST DART\""
++   },
++   {
++    "at": 12850,
++    "to": 13420,
++    "text": "\"UNBELIEVABLE.\""
++   }
++  ],
++  "vs": {
++   "at": 2820,
++   "size": 62,
++   "w": 470,
++   "a": {
++    "text": "CAT HEAD DAD",
++    "x": 815,
++    "y": 300
++   },
++   "b": {
++    "text": "B. SLAYMAKER",
++    "x": 1052,
++    "y": 300
++   }
++  },
++  "pops": [
++   {
++    "at": 6000,
++    "text": "+10",
++    "x": 1012,
++    "y": 640
++   }
++  ],
++  "music": {
++   "file": "pd-uranium.mp3",
++   "steps": [
++    [
++     0,
++     0.1
++    ],
++    [
++     2650,
++     0.08
++    ],
++    [
++     2820,
++     0.18
++    ],
++    [
++     6000,
++     0.16
++    ]
++   ],
++   "from": 29730,
++   "intro": [
++    21500,
++    2650
++   ]
++  },
++  "fx": [
++   [
++    "pd-shing",
++    4200,
++    0.55
++   ],
++   [
++    "jorho-flash",
++    6000,
 +    0.45
 +   ]
 +  ]

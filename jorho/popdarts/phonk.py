@@ -52,5 +52,6 @@ for s in p['segs']:
     if s[0] <= p['hit'] < s[1]: hout = t + p['hit'] - s[0]
     t += s[1] - s[0] + (s[2] if len(s) > 2 else 0)
 p['music']['from'] = 36930 - hout
-json.dump([p], open(OUT, 'w'), indent=1)
+old = json.load(open(OUT)) if __import__('os').path.exists(OUT) else []
+json.dump([q for q in old if q['id'] != p['id']] + [p], open(OUT, 'w'), indent=1)
 print('hit out', hout, 'songFrom', p['music']['from'], 'total', t, 'freeze', [s[1] for s in p['segs'] if len(s) > 2])
