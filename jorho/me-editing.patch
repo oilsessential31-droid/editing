@@ -803,7 +803,7 @@ index 2f8a13f..50bdb7e 100644
      {p < 1 && <Img src={staticFile(`img/jorho/${file}`)} style={{position: 'absolute', left: 0, top: 0, height: '100%',
 diff --git a/src/jorho/pdx.tsx b/src/jorho/pdx.tsx
 new file mode 100644
-index 0000000..5e6c563
+index 0000000..1158ab9
 --- /dev/null
 +++ b/src/jorho/pdx.tsx
 @@ -0,0 +1,159 @@
@@ -823,7 +823,7 @@ index 0000000..5e6c563
 +  vs?: {at: number; size?: number; w?: number; a: {text: string; x: number; y: number}; b: {text: string; x: number; y: number}};
 +  pops: {at: number; text: string; x: number; y: number; dur?: number}[]; hit?: number;
 +  score?: {from: number; to?: number; names: [string, string]; steps: [number, number, number][]};
-+  music: {file: string; from: number; steps: [number, number][]; intro?: [number, number]}; fx: [string, number, number][]};
++  music: {file: string; from: number; steps: [number, number][]; intro?: [number, number]}; fx: [string, number, number][]; smooth?: number[]};
 +const f = (ms: number) => Math.round((ms / 1000) * FPS);
 +const cl = (x: number) => Math.max(0, Math.min(1, x));
 +const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
@@ -878,7 +878,7 @@ index 0000000..5e6c563
 +    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.45) 100%)'}} />
 +    {o < 300 && <AbsoluteFill style={{background: 'white', opacity: 0.8 * (1 - o / 300)}} />}
 +    {hk >= 0 && hk < 600 && <AbsoluteFill style={{background: 'white', opacity: 0.7 * Math.exp(-hk / 110)}} />}
-+    <Tints o={o} list={tl.segOut.slice(1).map((x) => [x, GREEN] as [number, string])} />
++    <Tints o={o} list={tl.segOut.slice(1).filter((x, i) => !(p.smooth ?? []).includes(p.segs[i + 1][0])).map((x) => [x, GREEN] as [number, string])} />
 +    {/* red arrow labels on the celebrations */}
 +    {p.arrows.filter((a) => fileIn(a.at, a.to)).map((a, i) => {
 +      const ak = o - tl.out(Math.max(a.at, sa));
@@ -958,7 +958,7 @@ index 0000000..5e6c563
 +        level={(y) => { const x = y + (p.music.intro?.[1] ?? 0); return p.music.steps.reduce((v, [fm, lv]) => (x >= tl.out(fm) - (fm === 0 ? 1 : 0) ? lv : v), p.music.steps[0][1])
 +          * Math.min(1, y / 150) * Math.min(1, (tl.total - x) / 400); }} />
 +    </Sequence>
-+    <SfxTrack list={[...p.fx.map(([n, at, v]) => sfx(n, tl.out(at), v)), ...tl.segOut.slice(1).map((x) => sfx('jorho-swish', x, 0.35)),
++    <SfxTrack list={[...p.fx.map(([n, at, v]) => sfx(n, tl.out(at), v)), ...tl.segOut.slice(1).filter((x, i) => !(p.smooth ?? []).includes(p.segs[i + 1][0])).map((x) => sfx('jorho-swish', x, 0.35)),
 +      ...(p.vs ? [sfx('jorho-ting', tl.out(p.vs.at) + 60, 0.5)] : [])]} />
 +  </AbsoluteFill>;
 +};
@@ -1089,10 +1089,10 @@ index 0000000..8063dcb
 \ No newline at end of file
 diff --git a/src/plans/pdx/plans.json b/src/plans/pdx/plans.json
 new file mode 100644
-index 0000000..a945830
+index 0000000..b28e3a1
 --- /dev/null
 +++ b/src/plans/pdx/plans.json
-@@ -0,0 +1,3930 @@
+@@ -0,0 +1,4190 @@
 +[
 + {
 +  "id": "pd-px",
@@ -5018,6 +5018,266 @@ index 0000000..a945830
 +   [
 +    "jorho-flash",
 +    18750,
++    0.45
++   ]
++  ]
++ },
++ {
++  "id": "pd-fin2",
++  "src": "pd/fin2.mp4",
++  "fz": "pd/fzf2",
++  "title": "THIS FINAL WAS INSANE",
++  "titleEmo": "1f92f",
++  "titleFrom": 1600,
++  "titleSize": 58,
++  "cta": [
++   "GET POPDARTS FOR CHRISTMAS",
++   "GIVE THE GIFT OF POPDARTS",
++   "1f381"
++  ],
++  "segs": [
++   [
++    0,
++    1600
++   ],
++   [
++    1600,
++    6600
++   ],
++   [
++    6600,
++    6900,
++    1200
++   ],
++   [
++    6900,
++    7800
++   ],
++   [
++    7800,
++    10425
++   ],
++   [
++    10425,
++    11225,
++    1500
++   ]
++  ],
++  "hit": 10330,
++  "smooth": [
++   7800,
++   10425
++  ],
++  "cams": [
++   [
++    0,
++    880,
++    400,
++    1.45
++   ],
++   [
++    1600,
++    900,
++    410,
++    1.35
++   ],
++   [
++    1600,
++    990,
++    415,
++    1.32
++   ],
++   [
++    6600,
++    990,
++    415,
++    1.32
++   ],
++   [
++    6600,
++    955,
++    400,
++    1.4
++   ],
++   [
++    6900,
++    955,
++    400,
++    1.4
++   ],
++   [
++    6900,
++    955,
++    400,
++    1.4
++   ],
++   [
++    7800,
++    965,
++    450,
++    1.15
++   ],
++   [
++    8150,
++    975,
++    350,
++    1.6
++   ],
++   [
++    8450,
++    995,
++    520,
++    1.9
++   ],
++   [
++    8650,
++    1000,
++    690,
++    2.2
++   ],
++   [
++    10250,
++    997,
++    690,
++    2.3
++   ],
++   [
++    10450,
++    985,
++    640,
++    1.5
++   ],
++   [
++    10850,
++    960,
++    540,
++    1.0
++   ],
++   [
++    11225,
++    960,
++    540,
++    1.0
++   ]
++  ],
++  "arrows": [
++   {
++    "at": 0,
++    "to": 1600,
++    "text": "HE JUST WON THE FINAL",
++    "emo": "1f3c6",
++    "size": 80,
++    "fixed": [
++     540,
++     520
++    ],
++    "pts": [
++     [
++      0,
++      842,
++      330
++     ],
++     [
++      1600,
++      842,
++      330
++     ]
++    ]
++   }
++  ],
++  "notes": [
++   {
++    "at": 1700,
++    "to": 4000,
++    "text": "ALL TIED UP 11-11",
++    "emo": "1f633"
++   }
++  ],
++  "vs": {
++   "at": 6900,
++   "a": {
++    "text": "SLAYMAKER",
++    "x": 885,
++    "y": 300
++   },
++   "b": {
++    "text": "MR. T",
++    "x": 1065,
++    "y": 300
++   },
++   "size": 70,
++   "w": 520
++  },
++  "pops": [
++   {
++    "at": 10330,
++    "text": "+10",
++    "x": 997,
++    "y": 690,
++    "dur": 880
++   }
++  ],
++  "score": {
++   "from": 1600,
++   "to": 11225,
++   "names": [
++    "SLAYMAKER",
++    "MR. T"
++   ],
++   "steps": [
++    [
++     1600,
++     11,
++     11
++    ],
++    [
++     10330,
++     21,
++     11
++    ]
++   ]
++  },
++  "music": {
++   "file": "pd-uranium.mp3",
++   "steps": [
++    [
++     0,
++     0.11
++    ],
++    [
++     1600,
++     0.07
++    ],
++    [
++     6900,
++     0.16
++    ],
++    [
++     10330,
++     0.16
++    ]
++   ],
++   "from": 25400
++  },
++  "fx": [
++   [
++    "fast-whoosh",
++    3150,
++    0.6
++   ],
++   [
++    "fast-whoosh",
++    5900,
++    0.6
++   ],
++   [
++    "fast-whoosh",
++    7980,
++    0.7
++   ],
++   [
++    "jorho-flash",
++    10330,
 +    0.45
 +   ]
 +  ]
