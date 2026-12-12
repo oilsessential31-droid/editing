@@ -10,13 +10,13 @@ P = {
    ranges=[(1080.0, 1092.85), (106.7, 112.75), (1092.95, 1106.1)], pads=[1100, 0, 2300],
    holds=[(0, 'MARLON', 1725, 330, 110)],  # hold at end of range 0, Marlon in the studio
    crops=[(1080.0, 1092.85, 1440, 540, 1), (106.7, 108.48, 975, 450, 1), (108.48, 109.99, 1000, 450, 1), (109.99, 112.75, 860, 450, 1), (1092.95, 1106.1, 1440, 540, 1)],
-   end=('*FREE EDUCATION*', '1f4da'), music=('experience-einaudi.mp3', 30000, 0.12, 0.3)),
+   end=('*FREE EDUCATION*', '1f4da'), music=('experience-einaudi.mp3', 30000, 0.168, 0.39)),
  'mr-safari': dict(title='Marlon learned what *diamonds* did for Botswana [1f48e]',
    ranges=[(2364.3, 2378.5), (2387.05, 2392.0), (2402.7, 2409.2)], pads=[0, 1100, 2300],
    holds=[(1, 'MARLON', 1200, 320, 120)],
    crops=[(2364.3, 2368.95, 860, 460, 1), (2368.95, 2369.55, 1150, 480, 1), (2369.55, 2378.5, 860, 460, 1), (2387.05, 2392.0, 1150, 500, 1),
           (2402.7, 2406.62, 860, 460, 1), (2406.62, 2409.2, 1250, 540, 1)],
-   end=('*ALL ABOUT THE DIAMONDS*', '1f48e'), music=('blue-yung-kai.mp3', 20000, 0.12, 0.3)),
+   end=('*ALL ABOUT THE DIAMONDS*', '1f48e'), music=('blue-yung-kai.mp3', 20000, 0.168, 0.39)),
 }
 pid = sys.argv[3]; q = P[pid]
 offs = []; t = 0
