@@ -1,0 +1,45 @@
+# Marlon x Reach, deag (ZipString) style. builds a cut file per plan from vlog ranges and merges the plan into src/plans/deag/plans.json.
+# usage: python3 -P mk.py <vlog_tx.json> <plans.json> <id>   (prints the src.py ranges to cut)
+import json, sys
+W0 = json.load(open(sys.argv[1]))
+fixes = {2365.8: "they've", 2366.06: 'really', 2372.04: 'conservation', 1083.34: 'tertiary', 2363.84: '', 2363.12: '', 2363.44: '', 2363.7: ''}
+for w in W0:
+    if w['s'] in fixes: w['w'] = fixes[w['s']]
+P = {
+ 'mr-school': dict(title='Marlon found out how *diamonds* pay for school in Botswana [1f4da]',
+   ranges=[(1080.0, 1092.85), (106.7, 112.75), (1092.95, 1106.1)], pads=[1100, 0, 2300],
+   holds=[(0, 'MARLON', 1725, 330, 110)],  # hold at end of range 0, Marlon in the studio
+   crops=[(1080.0, 1092.85, 1440, 540, 1), (106.7, 108.48, 975, 450, 1), (108.48, 109.99, 1000, 450, 1), (109.99, 112.75, 860, 450, 1), (1092.95, 1106.1, 1440, 540, 1)],
+   end=('*FREE EDUCATION*', '1f4da'), music=('experience-einaudi.mp3', 30000, 0.12, 0.3)),
+ 'mr-safari': dict(title='Marlon learned what *diamonds* did for Botswana [1f48e]',
+   ranges=[(2364.3, 2378.5), (2387.05, 2392.0), (2402.7, 2409.2)], pads=[0, 1100, 2300],
+   holds=[(1, 'MARLON', 1200, 320, 120)],
+   crops=[(2364.3, 2368.95, 860, 460, 1), (2368.95, 2369.55, 1150, 480, 1), (2369.55, 2378.5, 860, 460, 1), (2387.05, 2392.0, 1150, 500, 1),
+          (2402.7, 2406.62, 860, 460, 1), (2406.62, 2409.2, 1250, 540, 1)],
+   end=('*ALL ABOUT THE DIAMONDS*', '1f48e'), music=('blue-yung-kai.mp3', 20000, 0.12, 0.3)),
+}
+pid = sys.argv[3]; q = P[pid]
+offs = []; t = 0
+for a, b in q['ranges']: offs.append((a, b, t)); t += int(round((b - a) * 1000))
+def fm(s):
+    for a, b, o in offs:
+        if a - 1e-6 <= s < b + 1e-6: return o + int(round((s - a) * 1000))
+    return None
+words = []
+for a, b, o in offs:
+    for w in W0:
+        if a <= w['s'] < b and w['w']: words.append({'text': w['w'], 'startMs': o + int(round((w['s'] - a) * 1000))})
+segs = [[o, o + int(round((b - a) * 1000))] + ([q['pads'][i]] if q['pads'][i] else []) for i, (a, b, o) in enumerate(offs)]
+holds = [{'at': segs[i][1], 'tag': tg, 'x': x, 'y': y, 'r': r, 'zs': 1.4} for i, tg, x, y, r in q['holds']]
+crops = []
+for a, b, cx, cy, s in q['crops']:
+    o0, o1 = fm(a), fm(b - 0.001)
+    crops.append([o0 - (300 if o0 == 0 else 0), o1 + 300, cx, cy, s])
+T = sum(s[1] - s[0] + (s[2] if len(s) > 2 else 0) for s in segs) - (segs[-1][2] if len(segs[-1]) > 2 else 0)
+f, beat, lv, dl = q['music']
+plan = {'id': pid, 'src': f'mar/{pid}.mp4', 'fz': f'mar/fz-{pid}', 'title': q['title'], 'segs': segs, 'holds': holds, 'words': words, 'crops': crops,
+        'leaks': [], 'end': {'text': q['end'][0], 'emo': q['end'][1]}, 'music': {'file': f, 'beat': beat, 'level': lv, 'dropAt': T, 'dropLevel': dl}, 'fx': []}
+old = json.load(open(sys.argv[2])); old = [p for p in old if p['id'] != pid] + [plan]
+json.dump(old, open(sys.argv[2], 'w'))
+print(json.dumps([[a, b, 1] for a, b in q['ranges']]))
+print('segs', segs, 'holds', [h['at'] for h in holds], 'T', T)
