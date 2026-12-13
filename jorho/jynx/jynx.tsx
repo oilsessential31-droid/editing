@@ -11,7 +11,7 @@ type Box = [number, number, number]; // source cx, cy, width (1920x1080 px); hei
 type JX = {id: string; src: string; fz: string; title: string; segs: [number, number, number?][]; words: {text: string; startMs: number}[];
   face: Box; game: [number, number, number, number, number, number?][]; // src t0, t1, cx, cy, width, optional shift (ms) to show other stream footage
   acts?: {at: number; text: string; dur?: number}[]; pops?: {at: number; emo: string}[];
-  end: {text: string; emo?: string[]; face: Box}; music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number}};
+  end: {text: string; emo?: string[]; face: Box}; music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number}};
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - cl(x), 3);
@@ -99,8 +99,10 @@ const Jynx = ({p}: {p: JX}) => {
     {p.segs.map(([a, b], i) => <Sequence key={'a' + i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
       <Audio src={staticFile(p.src)} trimBefore={f(a)} />
     </Sequence>)}
-    <Music file={p.music.file} songFrom={p.music.beat}
-      level={(t) => (t >= p.music.dropAt ? p.music.dropLevel : t >= p.music.dropAt - 380 ? 0 : p.music.level * Math.min(1, (p.music.dropAt - 380 - t) / 60)) * Math.min(1, (tl.total - t) / 300)} />
+    <Sequence from={f(p.music.startAt ?? 0)}>
+      <Music file={p.music.file} songFrom={p.music.beat} level={(u) => { const t = u + (p.music.startAt ?? 0);
+        return (t >= p.music.dropAt ? p.music.dropLevel : t >= p.music.dropAt - 380 ? 0 : p.music.level * Math.min(1, (p.music.dropAt - 380 - t) / 60, u / 400)) * Math.min(1, (tl.total - t) / 250); }} />
+    </Sequence>
     <SfxTrack list={[...typing, ...pops.map((q) => sfx('jorho-pop', q.t, 0.55)), ...tl.segOut.slice(1).map((t) => sfx('jorho-swish', t, 0.35))]} />
   </AbsoluteFill>;
 };
