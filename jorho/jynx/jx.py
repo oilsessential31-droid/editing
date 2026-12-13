@@ -13,22 +13,22 @@ P = {
    end=('*POSTY IS A COWBOYS FAN*', ['1f62d', '1f480']), music=('pd-uranium.mp3', 9280, 0.35, 0.85, 1000)),
  'jx-1v4': dict(file='jyn/v1v4.mp4', off=1380.0,
    title='Jynxzi lost a 1v4 for the win as Post Malone [1f62d]',
-   ranges=[(1402.0, 1410.6), (1413.3, 1420.1), (1421.15, 1423.3)],
-   game=[(1402.0, 1403.6, 1100, 450, 1000), (1403.6, 1406.0, 1250, 330, 1000), (1406.0, 1410.6, 1100, 450, 1000), (1413.3, 1420.1, 1100, 450, 1000, -8800), (1421.15, 1423.3, 1100, 450, 1000, -12350)],
+   ranges=[(1421.15, 1423.3), (1402.0, 1408.6), (1416.3, 1420.1)],
+   game=[(1421.15, 1423.3, 1250, 330, 1000, -17550), (1402.0, 1403.6, 1100, 450, 1000), (1403.6, 1406.0, 1250, 330, 1000), (1406.0, 1408.6, 1100, 450, 1000), (1416.3, 1420.1, 1100, 450, 1000, -7700)],
    face=(250, 850, 540), endface=(220, 840, 300),
-   acts=[(1405.6, '*gets eliminated*', 1600), (1408.8, '*sees 2nd place*', 1600)],
-   pops=[(1406.0, '1f480'), (1409.0, '1f62d')],
+   acts=[(1402.0, '*10 seconds earlier*', 1100), (1403.15, '*1v4 for the dub*', 1300), (1405.6, '*gets eliminated*', 1400), (1407.1, '*places 2nd*', 1400), (1416.3, '*chat says he choked*', 1700)],
+   pops=[(1402.1, '23ea'), (1405.8, '1f480'), (1407.3, '1f62d')],
    fix={1419.8: 'CLUTCHED', 1423.04: 'CLUTCHED'},
-   end=('*SO CLOSE TO THE DUB*', ['1f62d', '1f480']), music=('funk-do-balkan.mp3', 41950, 0.18, 0.48, 20000)),
+   end=('*WOULD YOU HAVE CLUTCHED IT?*', ['1f62d', '1f480']), clip=(23600, 0.5), music=('funk-do-balkan.mp3', 41950, 0.18, 0.48, 20000)),
  'jx-snipe': dict(file='jyn/vsnipe.mp4', off=3040.0,
    title='16 people came for Jynxzi as Post Malone [1f480]',
-   ranges=[(3043.0, 3049.4), (3053.3, 3056.4), (3114.9, 3118.4)],
-   game=[(3043.0, 3049.4, 1100, 450, 1000), (3053.3, 3056.4, 1100, 450, 1000, -8300), (3114.9, 3118.4, 1150, 480, 900)],
-   face=(250, 850, 540), endface=(220, 840, 300),
-   acts=[(3045.0, '*gets jumped*', 1500), (3048.9, '*gets eliminated*', 1500)],
-   pops=[(3054.0, '1f631'), (3115.8, '1f62d')],
+   ranges=[(3053.3, 3056.4), (3043.0, 3049.4), (3114.9, 3118.4)],
+   game=[(3053.3, 3056.4, 1100, 450, 1000, -8300), (3043.0, 3049.4, 1100, 450, 1000), (3114.9, 3118.4, 1150, 480, 900)],
+   face=(250, 850, 540), endface=(240, 880, 260),
+   acts=[(3043.0, '*moments earlier*', 1200), (3044.4, '*gets jumped*', 1500), (3048.8, '*gets eliminated*', 1400), (3114.9, '*back in the lobby*', 1500)],
+   pops=[(3043.1, '23ea'), (3047.0, '1f631'), (3049.0, '1f480'), (3116.0, '1f62d')],
    fix={},
-   end=('*FREAKIN RIDICULOUS*', ['1f62d', '1f480']), music=('tipo-insta-buzeira.mp3', 57700, 0.15, 0.62, 20000)),
+   end=('*16 PEOPLE ON POSTY*', ['1f62d', '1f480']), clip=(6200, 0.4), music=('tipo-insta-buzeira.mp3', 57700, 0.15, 0.62, 20000)),
 }
 pid = sys.argv[3]; q = P[pid]; off = q['off']
 ms = lambda s: int(round((s - off) * 1000))
@@ -39,7 +39,7 @@ T = sum(s[1] - s[0] for s in segs)
 plan = {'id': pid, 'src': q['file'], 'fz': f'jyn/fz-{pid}', 'title': q['title'], 'segs': segs, 'words': words,
         'face': list(q['face']), 'game': [[ms(a), ms(b), *g] for a, b, *g in q['game']],
         'acts': [{'at': ms(t), 'text': x, 'dur': d} for t, x, d in q['acts']], 'pops': [{'at': ms(t), 'emo': e} for t, e in q['pops']],
-        'end': {'text': q['end'][0], 'emo': q['end'][1], 'face': list(q['endface'])},
+        'end': {'text': q['end'][0], 'emo': q['end'][1], 'face': list(q['endface']), **({'clip': list(q['clip'])} if 'clip' in q else {})},
         'music': {'file': q['music'][0], 'beat': q['music'][1] - T, 'level': q['music'][2], 'dropAt': T, 'dropLevel': q['music'][3]}}
 lo = q['music'][4] if len(q['music']) > 4 else 0  # earliest song time to play (skip an intro hit)
 if plan['music']['beat'] < lo: plan['music'].update(startAt=lo - plan['music']['beat'], beat=lo)

@@ -11,7 +11,7 @@ type Box = [number, number, number]; // source cx, cy, width (1920x1080 px); hei
 type JX = {id: string; src: string; fz: string; title: string; segs: [number, number, number?][]; words: {text: string; startMs: number}[];
   face: Box; game: [number, number, number, number, number, number?][]; // src t0, t1, cx, cy, width, optional shift (ms) to show other stream footage
   acts?: {at: number; text: string; dur?: number}[]; pops?: {at: number; emo: string}[];
-  end: {text: string; emo?: string[]; face: Box}; music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number}};
+  end: {text: string; emo?: string[]; face: Box; clip?: [number, number]}; music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number}};
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - cl(x), 3);
@@ -43,7 +43,7 @@ const Jynx = ({p}: {p: JX}) => {
   const ws = p.words.filter((w) => w.text && p.segs.some(([a, b]) => w.startMs >= a && w.startMs < b))
     .map((w) => ({text: w.text.replace(/[.,!?]+$/g, '').toUpperCase(), at: tl.out(w.startMs)}));
   const ph = phrases(ws);
-  const pi = padK >= 0 ? -1 : ph.findIndex((q, j) => o >= q.at && o < Math.max(q.end, q.at + 400) && !(ph[j + 1] && o >= ph[j + 1].at));
+  const pi = padK >= 0 ? -1 : ph.findIndex((q, j) => o >= q.at && o < Math.min(Math.max(q.end, q.at + 400), q.at + 1800) && tl.segOut.filter((t) => q.at >= t).length - 1 === si && !(ph[j + 1] && o >= ph[j + 1].at));
   const acts = (p.acts ?? []).map((a) => ({...a, t: tl.out(a.at), dur: a.dur ?? 1700}));
   const act = acts.find((a) => o >= a.t && o < a.t + a.dur);
   const ek = ending ? padK : 0;
@@ -69,8 +69,12 @@ const Jynx = ({p}: {p: JX}) => {
     </>}
     {ending && <div style={{position: 'absolute', top: TB, width: 1080, height: 1920 - TB, overflow: 'hidden',
       transform: `translate(${shake}px, ${shake * 0.6}px)`}}>
-      <Img src={staticFile(`${p.fz}/${sb}.jpg`)} style={{...pane(p.end.face, 1080, 1920 - TB, 1.0 + 0.12 * ease(ek / 2200)), filter: 'contrast(1.1) saturate(1.2) blur(0.6px)'}} />
+      {p.end.clip
+        ? <Sequence from={f(tl.segOut[si] + sb - sa)}><OffthreadVideo muted src={staticFile(p.src)} trimBefore={f(p.end.clip[0])} playbackRate={p.end.clip[1]}
+            style={{...pane(p.end.face, 1080, 1920 - TB, 1.05 + 0.08 * (1 - cl(ek / 250)) + 0.2 * ease(ek / 2800)), filter: 'contrast(1.12) saturate(1.25)'}} /></Sequence>
+        : <Img src={staticFile(`${p.fz}/${sb}.jpg`)} style={{...pane(p.end.face, 1080, 1920 - TB, 1.0 + 0.12 * ease(ek / 2200)), filter: 'contrast(1.1) saturate(1.2) blur(0.6px)'}} />}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%)'}} />
+      <AbsoluteFill style={{background: 'white', opacity: 0.85 * (1 - cl(ek / 140))}} />
     </div>}
     {pi >= 0 && <Caption ph={ph[pi]} i={pi} o={o} top={TB + FH - 46} />}
     {act && (() => {
