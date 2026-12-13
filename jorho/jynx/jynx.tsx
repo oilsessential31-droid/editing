@@ -40,8 +40,9 @@ const Jynx = ({p}: {p: JX}) => {
   const g = p.game.find((q) => src >= q[0] && src < q[1]) ?? p.game[0];
   const shot = Math.max(g[0], sa);
   const gz = 1 + 0.06 * cl((src - shot) / 5000);
-  const ws = p.words.filter((w) => w.text && p.segs.some(([a, b]) => w.startMs >= a && w.startMs < b))
-    .map((w) => ({text: w.text.replace(/[.,!?]+$/g, '').toUpperCase(), at: tl.out(w.startMs)}));
+  // per seg, so a line used in both the hook and the flashback gets captions in both
+  const ws = p.segs.flatMap(([a, b], i) => p.words.filter((w) => w.text && w.startMs >= a && w.startMs < b)
+    .map((w) => ({text: w.text.replace(/[.,!?]+$/g, '').toUpperCase(), at: tl.segOut[i] + w.startMs - a})));
   const ph = phrases(ws);
   const pi = padK >= 0 ? -1 : ph.findIndex((q, j) => o >= q.at && o < Math.min(Math.max(q.end, q.at + 400), q.at + 1800) && tl.segOut.filter((t) => q.at >= t).length - 1 === si && !(ph[j + 1] && o >= ph[j + 1].at));
   const acts = (p.acts ?? []).map((a) => ({...a, t: tl.out(a.at), dur: a.dur ?? 1700}));
