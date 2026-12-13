@@ -563,10 +563,10 @@ index 0000000..a718a03
 +export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
 diff --git a/src/jorho/deag.tsx b/src/jorho/deag.tsx
 new file mode 100644
-index 0000000..4997843
+index 0000000..da2cba7
 --- /dev/null
 +++ b/src/jorho/deag.tsx
-@@ -0,0 +1,192 @@
+@@ -0,0 +1,194 @@
 +// full-bleed vertical edit in the deagzzz caption style: Lemon Milk word-by-word captions with rotating glow styles,
 +// name tags, a highlight ring, warm grade with light leaks, and a gold *asterisk* ending slam
 +import React from 'react';
@@ -588,7 +588,7 @@ index 0000000..4997843
 +type DG = {id: string; src: string; title: string; cta?: [string, string]; fz: string; holds?: Hold[]; segs: [number, number, number?][]; words: {text: string; startMs: number}[]; crops: Crop[];
 +  tags?: Tag[]; rings?: Ring[]; leaks?: number[]; end?: {text: string; emo?: string};
 +  music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number}; fx?: [string, number, number, number?][]; hit?: number;
-+  pops?: {emo: string; re: string}; tw?: boolean};
++  pops?: {emo: string; re: string} | {emo: string; re: string}[]; tw?: boolean};
 +const f = (ms: number) => Math.round((ms / 1000) * FPS);
 +const cl = (x: number) => Math.max(0, Math.min(1, x));
 +
@@ -679,7 +679,9 @@ index 0000000..4997843
 +  let cx = c[2], cy = c[3];
 +  if (hold) { const e = ease(padK / 260); cx += (hold.x - cx) * e; cy += (hold.y - cy) * e; s *= 1 + (hold.zs - 1) * e; }
 +  if (inPad && last) s *= 1 + 0.08 * ease(padK / 250);
-+  const popT = p.pops ? p.words.filter((w) => new RegExp(p.pops!.re, 'i').test(w.text) && p.segs.some(([a, b]) => w.startMs >= a && w.startMs < b)).map((w) => tl.out(w.startMs)) : [];
++  const popL = p.pops ? ([] as {emo: string; re: string}[]).concat(p.pops) : [];
++  const popE = p.words.filter((w) => p.segs.some(([a, b]) => w.startMs >= a && w.startMs < b)).flatMap((w) => { const q = popL.find((x) => new RegExp(x.re, 'i').test(w.text)); return q ? [{t: tl.out(w.startMs), emo: q.emo}] : []; });
++  const popT = popE.map((e) => e.t);
 +  const pk = Math.min(9e9, ...popT.map((t) => (o >= t ? o - t : 9e9)));
 +  if (pk < 600) s *= 1 + 0.06 * Math.exp(-pk / 180);
 +  const hk = p.hit !== undefined ? o - tl.out(p.hit) : -1;
@@ -739,7 +741,7 @@ index 0000000..4997843
 +      return <div key={'p' + i} style={{position: 'absolute', left: 540 - 110 + (i % 2 ? 150 : -150), top: 830 - d * 0.05, width: 220, height: 220,
 +        opacity: cl((1000 - d) / 200), transform: `scale(${sc}) rotate(${Math.sin(d / 90) * 10 * Math.exp(-d / 500)}deg)`}}>
 +        <div style={{position: 'absolute', inset: -40, borderRadius: '50%', background: 'radial-gradient(circle, rgba(120,220,255,0.7) 0%, rgba(120,220,255,0) 65%)'}} />
-+        <Img src={staticFile(`emoji-ios/${p.pops!.emo}.png`)} style={{position: 'absolute', inset: 0, width: 220, height: 220, filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.6))'}} />
++        <Img src={staticFile(`emoji-ios/${popE[i].emo}.png`)} style={{position: 'absolute', inset: 0, width: 220, height: 220, filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.6))'}} />
 +      </div>; })}
 +    <Title t={p.title} w={p.tw} />
 +    {p.cta && <div style={{position: 'absolute', top: BT + BH, height: 1920 - BT - BH, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6}}>
