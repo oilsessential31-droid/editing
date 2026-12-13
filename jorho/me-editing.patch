@@ -1,8 +1,8 @@
 diff --git a/src/Root.tsx b/src/Root.tsx
-index b04e24b..b8be852 100644
+index b04e24b..b9ef083 100644
 --- a/src/Root.tsx
 +++ b/src/Root.tsx
-@@ -23,7 +23,14 @@ import {SpitShort, SpitStills, SPIT_MS} from './inside/SpitShort';
+@@ -23,7 +23,15 @@ import {SpitShort, SpitStills, SPIT_MS} from './inside/SpitShort';
  import {Max2Test} from './inside/Max2Test';
  import {RoadsterShort, RoadsterStills, ROADSTER_MS} from './inside/RoadsterShort';
  import {GLASS_MEMORY_MS, GlassMemory} from './glass/memory';
@@ -10,6 +10,7 @@ index b04e24b..b8be852 100644
 +import {GOAT31_MS, JorhoGoat31, GOAT30_MS, JorhoGoat30, GOAT28_MS, JorhoGoat28, GOAT26_MS, JorhoGoat26, RED25_MS, JorhoRedeem25, GOAT24_MS, JorhoGoat24, GOAT22_MS, JorhoGoat22, GOAT21A_MS, JorhoGoat21A, GOAT21B_MS, JorhoGoat21B, GOAT19_MS, JorhoGoat19, JorhoGoatInk, JorhoGoatJourney, JorhoGoatPixel, JorhoGoatCollage, JorhoGoatNeon, JorhoGoatPremium, JorhoGoat14, JorhoGoatArcade, JorhoGoatChalk, JorhoGoatChat, JorhoGoatComic, JorhoGoatWhiteboard, JorhoGoat12, JorhoTT11, TT11_MS, GOLF10_MS, JorhoGolf10, JorhoPlaybook10, PB10_MS, JorhoLefty9, JorhoLefty8, LEFTY8_MS, CELLY7_MS, GIFT7_MS, JorhoCelly7, JorhoGift7, JorhoNeck7, NECK7_MS, JOSH3D_MS, JorhoGoat3D, JorhoJosh3D, JorhoRedeem3D, REDEEM3D_MS, GOAT_MS, JorhoGoat, JorhoPen, JorhoPen3D, PEN_MS, JorhoLefty, JorhoPlaybook, LEFTY_J_MS, PLAYBOOK_J_MS, COEN_MS, GOLF_MS, JorhoCoen, JorhoGolf, JorhoPeyton, JorhoRedeem, PEYTON_MS, REDEEM_MS, JorhoGold40, GOLD40_MS, B41} from './jorho/clips';
 +import {SPLIT} from './jorho/split';
 +import {DEAG} from './jorho/deag';
++import {JYNX} from './jorho/jynx';
 +import {PDX} from './jorho/pdx';
 +import {CARD42} from './jorho/cardv';
 +import {COMBO44} from './jorho/combo';
@@ -18,7 +19,7 @@ index b04e24b..b8be852 100644
  
  export const RemotionRoot = () => (
    <>
-@@ -95,8 +102,16 @@ export const RemotionRoot = () => (
+@@ -95,8 +103,17 @@ export const RemotionRoot = () => (
    <Composition id="Redeem29" component={Redeem29} fps={30} width={1080} height={1920} durationInFrames={Math.round((RED29_MS / 1000) * 30)} />
    <Composition id="NewsGoat" component={NewsGoat} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEWSGOAT_MS / 1000) * 30)} />
    <Composition id="GoatExplainer" component={GoatExplainer} fps={30} width={1080} height={1920} durationInFrames={Math.round((GOATX_MS / 1000) * 30)} />
@@ -29,6 +30,7 @@ index b04e24b..b8be852 100644
 +  {SPLIT.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {PDX.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {DEAG.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
++  {JYNX.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 +  {B41.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
    {E3_CLIPS.map(([id, C, ms]) => <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />)}
 -  {([['JorhoPeyton', JorhoPeyton, PEYTON_MS], ['JorhoGolf', JorhoGolf, GOLF_MS], ['JorhoRedeem', JorhoRedeem, REDEEM_MS], ['JorhoCoen', JorhoCoen, COEN_MS], ['JorhoGoat', JorhoGoat, GOAT_MS], ['JorhoLefty', JorhoLefty, LEFTY_J_MS], ['JorhoPlaybook', JorhoPlaybook, PLAYBOOK_J_MS], ['JorhoPen', JorhoPen, PEN_MS], ['JorhoPen3D', JorhoPen3D, PEN_MS], ['JorhoGoat3D', JorhoGoat3D, GOAT_MS], ['JorhoRedeem3D', JorhoRedeem3D, REDEEM3D_MS], ['JorhoJosh3D', JorhoJosh3D, JOSH3D_MS], ['JorhoGift7', JorhoGift7, GIFT7_MS], ['JorhoCelly7', JorhoCelly7, CELLY7_MS], ['JorhoNeck7', JorhoNeck7, NECK7_MS], ['JorhoLefty8', JorhoLefty8, LEFTY8_MS], ['JorhoLefty9', JorhoLefty9, LEFTY8_MS], ['JorhoPlaybook10', JorhoPlaybook10, PB10_MS], ['JorhoGolf10', JorhoGolf10, GOLF10_MS], ['JorhoTT11', JorhoTT11, TT11_MS], ['JorhoGoat12', JorhoGoat12, GOAT_MS], ['JorhoGoatWhiteboard', JorhoGoatWhiteboard, GOAT_MS], ['JorhoGoatChalk', JorhoGoatChalk, GOAT_MS], ['JorhoGoatComic', JorhoGoatComic, GOAT_MS], ['JorhoGoatArcade', JorhoGoatArcade, GOAT_MS], ['JorhoGoatChat', JorhoGoatChat, GOAT_MS], ['JorhoGoat14', JorhoGoat14, GOAT_MS], ['JorhoGoatPremium', JorhoGoatPremium, GOAT_MS], ['JorhoGoatCollage', JorhoGoatCollage, GOAT_MS], ['JorhoGoatNeon', JorhoGoatNeon, GOAT_MS], ['JorhoGoatPixel', JorhoGoatPixel, GOAT_MS], ['JorhoGoatJourney', JorhoGoatJourney, GOAT_MS], ['JorhoGoatInk', JorhoGoatInk, GOAT_MS], ['JorhoGoat19', JorhoGoat19, GOAT19_MS], ['JorhoGoat21A', JorhoGoat21A, GOAT21A_MS], ['JorhoGoat21B', JorhoGoat21B, GOAT21B_MS], ['JorhoGoat22', JorhoGoat22, GOAT22_MS], ['JorhoGoat24', JorhoGoat24, GOAT24_MS], ['JorhoRedeem25', JorhoRedeem25, RED25_MS], ['JorhoGoat26', JorhoGoat26, GOAT26_MS], ['JorhoGoat28', JorhoGoat28, GOAT28_MS], ['JorhoGoat30', JorhoGoat30, GOAT30_MS], ['JorhoGoat31', JorhoGoat31, GOAT31_MS]] as const).map(([id, C, ms]) => (
@@ -563,7 +565,7 @@ index 0000000..a718a03
 +export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
 diff --git a/src/jorho/deag.tsx b/src/jorho/deag.tsx
 new file mode 100644
-index 0000000..3b69e1d
+index 0000000..bce82de
 --- /dev/null
 +++ b/src/jorho/deag.tsx
 @@ -0,0 +1,194 @@
@@ -577,7 +579,7 @@ index 0000000..3b69e1d
 +import {GREEN, Tints} from './kit';
 +import plans from '../plans/deag/plans.json';
 +
-+const LM = 'LemonMilk';
++export const LM = 'LemonMilk';
 +loadFont({family: LM, url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700', style: 'normal'});
 +loadFont({family: LM, url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700', style: 'italic'});
 +
@@ -596,7 +598,7 @@ index 0000000..3b69e1d
 +type Look = {italic: boolean; grad: string; fill?: string; glow: string; stroke?: string};
 +const G = (...s: string[]) => `linear-gradient(180deg, ${s.join(', ')})`;
 +const sh = (dx: number, dy: number, b: number, c: string) => `drop-shadow(${dx}px ${dy}px ${b}px ${c})`;
-+const LOOK: Record<string, Look> = {
++export const LOOK: Record<string, Look> = {
 +  yellow: {fill: '#fefc8a', italic: false, grad: G('#fdfeff', '#fefefa 25%', '#fefcc6 50%', '#fdfc3a 75%', '#fefd18'),
 +    glow: [sh(0, 0, 8, '#a8c000'), sh(0, 0, 14, '#625b00'), sh(9, 9.6, 6, '#472900'), sh(24, 10, 14, 'rgba(25,30,0,0.55)')].join(' ')},
 +  pink: {fill: '#fd0ae8', italic: true, grad: G('#f514e3', '#fd0ce8 25%', '#fd09e9 75%', '#fd06e6'),
@@ -614,13 +616,13 @@ index 0000000..3b69e1d
 +  gold: {fill: '#fffd72', italic: false, grad: G('#fffd9a', '#fffd72 50%', '#fffc52'),
 +    glow: [sh(0, 0, 3.4, '#ff8814'), sh(0, 0, 18, '#ff2d04'), sh(0, 0, 23, '#ac0000'), sh(21, 12, 15, '#4a0000'), sh(9, 8, 3.6, '#3f0807')].join(' ')},
 +};
-+const Word = ({t, look, size, op = 1}: {t: string; look: Look; size: number; op?: number}) =>
++export const Word = ({t, look, size, op = 1}: {t: string; look: Look; size: number; op?: number}) =>
 +  <span style={{display: 'inline-block', fontFamily: LM, fontWeight: 700, fontStyle: look.italic ? 'italic' : 'normal', fontSize: size,
 +    letterSpacing: '0.1em', lineHeight: 1.18, opacity: op, filter: look.glow, padding: '0 0.08em'}}>
 +    <span style={{color: look.fill, WebkitTextStroke: look.stroke, paintOrder: 'stroke fill'}}>{t}</span>
 +  </span>;
 +
-+const phrases = (ws: {text: string; at: number}[]) => {
++export const phrases = (ws: {text: string; at: number}[]) => {
 +  const out: {w: {text: string; at: number}[]; at: number; end: number}[] = [];
 +  let cur: {text: string; at: number}[] = [];
 +  ws.forEach((w, k) => {
@@ -632,9 +634,9 @@ index 0000000..3b69e1d
 +  if (cur.length) out.push({w: cur, at: cur[0].at, end: cur[cur.length - 1].at + 700});
 +  return out;
 +};
-+const ROT = ['yellow', 'pink', 'cyan', 'white', 'two'];
++export const ROT = ['yellow', 'pink', 'cyan', 'white', 'two'];
 +
-+const Caption = ({ph, i, o}: {ph: {w: {text: string; at: number}[]; at: number}; i: number; o: number}) => {
++export const Caption = ({ph, i, o, top = 1080}: {ph: {w: {text: string; at: number}[]; at: number}; i: number; o: number; top?: number}) => {
 +  const kind = ROT[i % ROT.length];
 +  const k = o - ph.at;
 +  const sc = 0.99 + 0.03 * cl(k / 1500);
@@ -642,7 +644,7 @@ index 0000000..3b69e1d
 +  const op = (w: {at: number}) => cl((o - w.at) / 110);
 +  const two = kind === 'two' && ph.w.length >= 3;
 +  const lines = two ? [ph.w.slice(0, Math.ceil(ph.w.length / 2)), ph.w.slice(Math.ceil(ph.w.length / 2))] : [ph.w];
-+  return <div style={{position: 'absolute', top: 1080, width: 1080, textAlign: 'center', transform: `translateY(${fl}px) rotate(${fl * 0.08}deg) scale(${sc})`}}>
++  return <div style={{position: 'absolute', top, width: 1080, textAlign: 'center', transform: `translateY(${fl}px) rotate(${fl * 0.08}deg) scale(${sc})`}}>
 +    {lines.map((ln, li) => <div key={li}>{ln.map((w, wi) => {
 +      const look = two ? (li === 0 ? LOOK.coral : LOOK.lime)
 +        : kind === 'white' || (kind === 'two') ? (wi === ln.length - 1 && ln.length > 1 ? LOOK.accent : LOOK.white) : LOOK[kind];
