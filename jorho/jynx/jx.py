@@ -29,6 +29,24 @@ P = {
    pops=[(3043.1, '23ea'), (3047.0, '1f631'), (3049.0, '1f480'), (3116.0, '1f62d')],
    fix={},
    end=('*16 PEOPLE ON POSTY*', ['1f62d', '1f480']), clip=(6200, 0.4), music=('tipo-insta-buzeira.mp3', 57700, 0.15, 0.62, 20000)),
+ 'jx-mute': dict(file='jyn/vmute.mp4', off=1925.0,
+   title='Random teammate muted Jynxzi while he played as Post Malone [1f62d]',
+   ranges=[(1934.28, 1937.95), (1930.1, 1932.75), (1946.3, 1948.35), (2036.8, 2039.5), (2063.8, 2069.95), (2071.7, 2075.2)],
+   game=[(1930.0, 2080.0, 1100, 450, 1000)],
+   face=(260, 830, 560), endface=(230, 800, 320),
+   acts=[(1930.1, '*moments earlier*', 1300), (1946.3, '*begs to get unmuted*', 1900), (2036.8, '*still muted*', 1500), (2063.8, '*tries one more time*', 1800)],
+   pops=[(1930.2, '23ea'), (1934.9, '1f633'), (1947.9, '1f64f'), (2037.5, '1f62d'), (2074.5, '1f480')],
+   fix={1932.42: 'F*CK'},
+   end=('*MUTED BY A RANDOM*', ['1f62d', '1f480']), still=2069.2, music=('funk-abnormal.mp3', 43650, 0.16, 0.55, 20000)),
+ 'jx-tilt': dict(file='jyn/vtilt.mp4', off=3580.0,
+   title='Kid wanted to 1v1 Jynxzi at Tilted in First Person [1f480]',
+   ranges=[(3604.54, 3608.95), (3598.28, 3603.9), (3610.18, 3622.4)],
+   game=[(3590.0, 3640.0, 1000, 520, 1150)],
+   face=(260, 830, 560), endface=(320, 800, 420),
+   acts=[(3598.28, '*10 seconds earlier*', 1500), (3613.4, '*looks down*', 1800), (3618.98, '*sees tilted*', 1500)],
+   pops=[(3598.4, '23ea'), (3601.1, '1f94a'), (3611.2, '1f440'), (3619.6, '1f631')],
+   fix={},
+   end=('*OKAY YOU GOT ME*', ['1f62d', '1f480']), still=3617.5, music=('vem-pere-reka.mp3', 63500, 0.16, 0.55, 20000)),
 }
 pid = sys.argv[3]; q = P[pid]; off = q['off']
 ms = lambda s: int(round((s - off) * 1000))
@@ -39,10 +57,15 @@ T = sum(s[1] - s[0] for s in segs)
 plan = {'id': pid, 'src': q['file'], 'fz': f'jyn/fz-{pid}', 'title': q['title'], 'segs': segs, 'words': words,
         'face': list(q['face']), 'game': [[ms(a), ms(b), *g] for a, b, *g in q['game']],
         'acts': [{'at': ms(t), 'text': x, 'dur': d} for t, x, d in q['acts']], 'pops': [{'at': ms(t), 'emo': e} for t, e in q['pops']],
-        'end': {'text': q['end'][0], 'emo': q['end'][1], 'face': list(q['endface']), **({'clip': list(q['clip'])} if 'clip' in q else {})},
+        'end': {'text': q['end'][0], 'emo': q['end'][1], 'face': list(q['endface']), **({'clip': list(q['clip'])} if 'clip' in q else {}), **({'still': f'jyn/fz-{pid}/end.jpg'} if 'still' in q else {})},
         'music': {'file': q['music'][0], 'beat': q['music'][1] - T, 'level': q['music'][2], 'dropAt': T, 'dropLevel': q['music'][3]}}
 lo = q['music'][4] if len(q['music']) > 4 else 0  # earliest song time to play (skip an intro hit)
 if plan['music']['beat'] < lo: plan['music'].update(startAt=lo - plan['music']['beat'], beat=lo)
 old = json.load(open(sys.argv[2])); old = [p for p in old if p['id'] != pid] + [plan]
 json.dump(old, open(sys.argv[2], 'w'))
+for a, b in q['ranges']:
+  for w in W:
+    if a <= w['s'] < b and w['e'] > b + 0.05: print('CUT WORD', w['w'], w['s'], w['e'], 'range end', b)
+    if a - 0.3 < w['e'] and w['s'] < a - 0.05: print('CUT START', w['w'], w['s'], 'range start', a)
+if 'still' in q: print('STILL file ms', ms(q['still']))
 print('segs', segs, 'T', T, 'total', T + 3000, 'freeze at', segs[-1][1])

@@ -11,7 +11,7 @@ type Box = [number, number, number]; // source cx, cy, width (1920x1080 px); hei
 type JX = {id: string; src: string; fz: string; title: string; segs: [number, number, number?][]; words: {text: string; startMs: number}[];
   face: Box; game: [number, number, number, number, number, number?][]; // src t0, t1, cx, cy, width, optional shift (ms) to show other stream footage
   acts?: {at: number; text: string; dur?: number}[]; pops?: {at: number; emo: string}[];
-  end: {text: string; emo?: string[]; face: Box; clip?: [number, number]}; music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number}};
+  end: {text: string; emo?: string[]; face: Box; clip?: [number, number]; still?: string}; music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number}};
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - cl(x), 3);
@@ -47,7 +47,7 @@ const Jynx = ({p}: {p: JX}) => {
   const acts = (p.acts ?? []).map((a) => ({...a, t: tl.out(a.at), dur: a.dur ?? 1700}));
   const act = acts.find((a) => o >= a.t && o < a.t + a.dur);
   const ek = ending ? padK : 0;
-  const shake = ending ? (Math.sin(frame * 2.3) * 8 + Math.sin(frame * 3.7) * 4) * Math.max(0.3, 1 - ek / 600) : 0;
+  const shake = ending ? (Math.sin(frame * 2.3) * 10 + Math.sin(frame * 3.7) * 5) * (p.end.still ? Math.max(0, 1 - ek / 260) : Math.max(0.3, 1 - ek / 600)) : 0;
   const pops = (p.pops ?? []).map((q) => ({...q, t: tl.out(q.at)}));
   const typing = acts.map((a) => sfx('keyboard-typing', a.t, 0.55, Math.min(a.dur - 300, a.text.length * 45 + 150)));
   return <AbsoluteFill style={{background: 'black', overflow: 'hidden'}}>
@@ -69,7 +69,8 @@ const Jynx = ({p}: {p: JX}) => {
     </>}
     {ending && <div style={{position: 'absolute', top: TB, width: 1080, height: 1920 - TB, overflow: 'hidden',
       transform: `translate(${shake}px, ${shake * 0.6}px)`}}>
-      {p.end.clip
+      {p.end.still ? <Img src={staticFile(p.end.still)} style={{...pane(p.end.face, 1080, 1920 - TB, 1.12 + 0.1 * (1 - cl(ek / 160))), filter: 'contrast(1.12) saturate(1.25)'}} />
+        : p.end.clip
         ? <Sequence from={f(tl.segOut[si] + sb - sa)}><OffthreadVideo muted src={staticFile(p.src)} trimBefore={f(p.end.clip[0])} playbackRate={p.end.clip[1]}
             style={{...pane(p.end.face, 1080, 1920 - TB, 1.05 + 0.08 * (1 - cl(ek / 250)) + 0.2 * ease(ek / 2800)), filter: 'contrast(1.12) saturate(1.25)'}} /></Sequence>
         : <Img src={staticFile(`${p.fz}/${sb}.jpg`)} style={{...pane(p.end.face, 1080, 1920 - TB, 1.0 + 0.12 * ease(ek / 2200)), filter: 'contrast(1.1) saturate(1.2) blur(0.6px)'}} />}
@@ -89,7 +90,7 @@ const Jynx = ({p}: {p: JX}) => {
       return <Img key={'p' + i} src={staticFile(`emoji-ios/${q.emo}.png`)} style={{position: 'absolute', left: 540 - 95, top: TB + FH + 260 - d * 0.05, width: 190, height: 190,
         opacity: cl((1100 - d) / 200), transform: `scale(${sc}) rotate(${Math.sin(d / 90) * 10 * Math.exp(-d / 500)}deg)`, filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.6))'}} />; })}
     {ending && <div style={{position: 'absolute', top: TB + 860, width: 1080, textAlign: 'center',
-      transform: `translate(${shake * 0.5}px, ${Math.sin(ek / 380) * 6}px) scale(${(1.35 - 0.35 * cl(ek / 160))}) scaleY(${1 + 0.35 * (1 - cl(ek / 220))})`,
+      transform: `translate(${shake * 0.5}px, ${p.end.still ? 0 : Math.sin(ek / 380) * 6}px) scale(${(1.35 - 0.35 * cl(ek / 160))}) scaleY(${1 + 0.35 * (1 - cl(ek / 220))})`,
       filter: `blur(${4 * (1 - cl(ek / 220))}px)`, opacity: cl(ek / 70)}}>
       {p.end.emo && <div style={{marginBottom: 6}}>{p.end.emo.map((e, i) => <Img key={i} src={staticFile(`emoji-ios/${e}.png`)} style={{width: 110, height: 110, margin: '0 6px',
         transform: `scale(${cl((ek - 90 - i * 80) / 140) * (1 + 0.15 * Math.max(0, 1 - (ek - 90 - i * 80) / 300))})`}} />)}</div>}
