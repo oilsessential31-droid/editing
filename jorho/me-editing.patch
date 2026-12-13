@@ -563,7 +563,7 @@ index 0000000..a718a03
 +export const COMBO44 = (plans as unknown as ComboPlan[]).map(make);
 diff --git a/src/jorho/deag.tsx b/src/jorho/deag.tsx
 new file mode 100644
-index 0000000..da2cba7
+index 0000000..3b69e1d
 --- /dev/null
 +++ b/src/jorho/deag.tsx
 @@ -0,0 +1,194 @@
@@ -653,7 +653,7 @@ index 0000000..da2cba7
 +
 +const BT = 300, BH = 1440; // black caption-bait bar on top, video box below
 +const ease = (x: number) => 1 - Math.pow(1 - cl(x), 3);
-+const Title = ({t, w}: {t: string; w?: boolean}) => <div style={{position: 'absolute', top: 0, height: BT, width: 1080, display: 'flex', alignItems: 'center', justifyContent: 'center', background: w ? 'white' : undefined}}>
++const Title = ({t, w}: {t: string; w?: boolean}) => <div style={{position: 'absolute', top: 0, height: BT, width: 1080, display: 'flex', alignItems: w ? 'flex-end' : 'center', justifyContent: 'center', background: w ? 'white' : undefined, paddingBottom: w ? 22 : 0, boxSizing: 'border-box'}}>
 +  <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 56, lineHeight: 1.14, color: w ? '#111' : 'white', textAlign: 'center', padding: '0 60px'}}>
 +    {t.split(/(\*[^*]+\*|\[[0-9a-f-]+\])/).map((x, i) => x.startsWith('*') && x.endsWith('*') && x.length > 2
 +      ? <span key={i} style={{color: '#E3191B'}}>{x.slice(1, -1)}</span>
