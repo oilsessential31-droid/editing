@@ -22,9 +22,9 @@ plan = {
            {'at': 26600, 'text': '*WAGERS 1V1S FOR $50*', 'dur': 1900}],
   'pops': [{'at': 181180, 'emo': '1f4b0'}, {'at': 1950, 'emo': '23ea'}, {'at': 8100, 'emo': '1f633'},
            {'at': 16800, 'emo': '1f480'}, {'at': 32900, 'emo': '1f92f'}],
-  'wm': 'wm.png',
-  'end': {'text': '*PAID HIS DAD BACK IN 2 WEEKS*', 'emo': ['1f62d', '1f480'], 'face': [845, 440, 540], 'still': 'rtr/end.jpg'},
-  'music': {'file': 'music/sp-runaway.mp3', 'beat': 53780 - drop, 'level': 0.12, 'dropAt': drop, 'dropLevel': 0.6},
+  'wm': 'wmb.png',
+  'end': {'text': '*PAID IT ALL BACK IN 2 WEEKS*', 'emo': ['1f62d', '1f480'], 'face': [845, 440, 540], 'still': 'rtr/end.jpg'},
+  'music': {'file': 'music/sp-runaway-hot.mp3', 'beat': 53780 - drop, 'level': 0.04, 'dropAt': drop, 'dropLevel': 1.0},
 }
 json.dump([plan], open(S + '/ed/src/plans.json', 'w'))
 print('T', T, 'drop', drop, 'beat', 53780 - drop)

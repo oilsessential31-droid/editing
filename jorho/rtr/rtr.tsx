@@ -100,7 +100,7 @@ const Edit = ({p}: {p: P}) => {
         <AbsoluteFill style={{background: 'white', opacity: 0.85 * (1 - cl(ek / 140))}} />
       </>}
     </div>
-    <Img src={staticFile(p.wm)} style={{position: 'absolute', left: 1080 - 330, top: TB + 28, width: 300, opacity: 0.92, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))'}} />
+    <Img src={staticFile(p.wm)} style={{position: 'absolute', left: 1080 - 330, top: TB + 28, width: 300, opacity: 0.92, filter: 'drop-shadow(0 1px 3px rgba(255,255,255,0.6))'}} />
     {pi >= 0 && <Caption ph={ph[pi]} i={pi} o={o} top={capTop} />}
     {act && (() => { const k = o - act.t; const n = Math.min(act.text.length, Math.floor(k / 45) + 1);
       return <div style={{position: 'absolute', top: capTop - 120, width: 1080, textAlign: 'center', opacity: cl((act.t + act.dur - o) / 150)}}>
@@ -114,7 +114,7 @@ const Edit = ({p}: {p: P}) => {
       filter: `blur(${4 * (1 - cl(ek / 220))}px)`, opacity: cl(ek / 70)}}>
       {p.end.emo && <div style={{marginBottom: 6}}>{p.end.emo.map((e, i) => <Img key={i} src={staticFile(`emoji-ios/${e}.png`)} style={{width: 110, height: 110, margin: '0 6px',
         transform: `scale(${cl((ek - 90 - i * 80) / 140) * (1 + 0.15 * Math.max(0, 1 - (ek - 90 - i * 80) / 300))})`}} />)}</div>}
-      <div style={{padding: '0 40px'}}><Word t={p.end.text} look={LOOK.gold} size={66} /></div>
+      <div style={{padding: '0 40px'}}><Word t={p.end.text} look={LOOK.gold} size={58} /></div>
     </div>}
     <div style={{position: 'absolute', top: 0, height: TB, width: 1080, background: 'white', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 20, boxSizing: 'border-box'}}>
       <div style={{fontFamily: MONT, fontWeight: 800, fontStyle: 'italic', fontSize: 50, lineHeight: 1.12, color: '#111', textAlign: 'center', padding: '0 50px', textTransform: 'uppercase'}}>
