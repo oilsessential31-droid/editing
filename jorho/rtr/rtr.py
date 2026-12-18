@@ -19,7 +19,7 @@ def plan(id, src, off, segs, music, hit, level, drop_level, **kw):
     print(id, 'T', T, 'drop', drop)
     return {'id': id, 'src': src, 'segs': segs, 'wm': 'wmb.png', 'music': m, **kw}
 
-CL2, KZ = [470, 470, 640], [1040, 500, 660]  # two-shot Clix pane / Kuzma single
+CL2, KZ = [470, 540, 640], [1040, 540, 660]  # two-shot Clix pane / Kuzma single
 plans = [
   plan('clix-pc', 'rtr/pc.mp4', 250, [[179920, 181900], [1900, 4300], [7080, 9280], [11840, 21100], [25000, 33900, 3000]],
        'sp-runaway-hot.mp3', 53780, 0.04, 1.0,
@@ -33,15 +33,15 @@ plans = [
        'sp-iwonder.mp3', 35180, 0.10, 0.75,
        title="No way he paid his HATER'S rent [2620]",
        words=words(3375, 3375, 3451, {56510: 'in', 56630: 'with'}),
-       crops=[[62000, 68000, 470, 430, 560], [6300, 26567, 940, 480, 700], [0, 6300] + CL2, [26567, 80000] + CL2],
+       crops=[[62000, 68000, 470, 470, 560], [6300, 26567, 940, 540, 680], [0, 6300] + CL2, [26567, 80000] + CL2],
        acts=[{'at': 6500, 'text': '*MOMENTS EARLIER*', 'dur': 1500}, {'at': 20550, 'text': '*CALLS HIS HATER ON DISCORD*', 'dur': 2000},
              {'at': 54900, 'text': '*GETS A NEW PENTHOUSE*', 'dur': 1800}],
        pops=[{'at': 66430, 'emo': '1f4b8'}, {'at': 6550, 'emo': '23ea'}, {'at': 11750, 'emo': '1f480'}, {'at': 22670, 'emo': '1f633'}, {'at': 57600, 'emo': '1f97a'}],
        end={'text': '*FROM HATER TO ROOMMATE*', 'emo': ['1f62d', '1f480'], 'face': [470, 400, 540], 'still': 'rtr/lacey-end.jpg'}),
   plan('clix-josh', 'rtr/josh.mp4', 2230, [[21700, 23950], [5800, 9500], [9800, 15600], [16800, 18200], [88200, 91650, 3000]],
-       'sp-bluesped.mp3', 44370, 0.14, 0.7,
+       'sp-bluesped-hot.mp3', 44370, 0.07, 1.0,
        title='He gave a random kid a free PC [1f633]', words=words(2230, 2230, 2325),
-       crops=[[21000, 24500, 470, 430, 560], [0, 44900] + CL2, [44900, 90570] + KZ, [90570, 99000] + CL2],
+       crops=[[21000, 24500, 470, 470, 560], [0, 44900] + CL2, [44900, 90570] + KZ, [90570, 99000] + CL2],
        acts=[{'at': 5800, 'text': '*MOMENTS EARLIER*', 'dur': 1500}, {'at': 88200, 'text': '*KUZMA REACTS*', 'dur': 1600}],
        pops=[{'at': 22500, 'emo': '1f525'}, {'at': 5850, 'emo': '23ea'}, {'at': 8150, 'emo': '1f97a'}, {'at': 14700, 'emo': '1f4b0'}, {'at': 17600, 'emo': '1f3c0'}],
        end={'text': '*FROM NOBODY TO PRO*', 'emo': ['1f62d', '1f480'], 'face': [560, 400, 540], 'still': 'rtr/josh-end.jpg'}),
