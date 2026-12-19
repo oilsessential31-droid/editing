@@ -14,8 +14,10 @@ def words(off, a, b, fix={}):
 
 def plan(id, src, off, segs, music, hit, level, drop_level, **kw):
     T = sum(s[1] - s[0] + (s[2] if len(s) > 2 else 0) for s in segs); drop = T - 3000
+    mute_level = kw.pop('mute_level', None)
     m = {'file': 'music/' + music, 'beat': hit - drop, 'level': level, 'dropAt': drop, 'dropLevel': drop_level}
     if m['beat'] < 0: m['startAt'] = -m['beat']; m['beat'] = 0
+    if mute_level: m['muteLevel'] = mute_level
     print(id, 'T', T, 'drop', drop)
     return {'id': id, 'src': src, 'segs': segs, 'wm': 'wmb.png', 'music': m, **kw}
 
@@ -90,6 +92,33 @@ plans.append(plan('adam-mma', 'amino/mma.mp4', 0,
           {'at': 55900, 'emo': '1f3c6'}, {'at': 60000, 'emo': '1f624'}, {'at': 69800, 'emo': '1f440'}],
     wm_over='amino.png',
     end={'text': '*MMA REMATCH IN JANUARY*', 'emo': ['1f62d', '1f480'], 'face': [1460, 420, 460], 'still': 'amino/mma-end.jpg'}))
+
+CH3 = [('pc4', 72, 0, 6), ('fn3', 24, 6067, 5), ('fn7', 102, 11134, 4), ('fn8', 2, 15201, 6), ('fn8', 91, 21268, 15)]
+plans.append(plan('adam-weeks', 'amino/weeks.mp4', 0,
+    [[23168, 26718], [1800, 4850], [7067, 10467], [12534, 14534], [17001, 19901], [27418, 29048], [31818, 34450, 3000]],
+    'sp-yungkai-hot.mp3', 48360, 0.08, 1.0,
+    title='He said this AFTER losing [2620]', words=chunk_words(CH3, {17841: 'cake'}),
+    crops=[[0, 6067, 880, 445, 560], [6067, 11134, 1180, 470, 600], [11134, 15201, 900, 540, 680], [15201, 21268, 560, 540, 680],
+           [21268, 27000, 500, 540, 680], [27000, 30000, 800, 540, 680], [30000, 40000, 450, 540, 680]],
+    acts=[{'at': 1800, 'text': '*THE DAY BEFORE*', 'dur': 1500}, {'at': 7067, 'text': '*FIGHT NIGHT*', 'dur': 1500},
+          {'at': 17001, 'text': '*ADAM AFTER THE WIN*', 'dur': 1700}],
+    pops=[{'at': 23600, 'emo': '1f440'}, {'at': 2300, 'emo': '1f480'}, {'at': 8000, 'emo': '1f94a'}, {'at': 13400, 'emo': '1f3c6'},
+          {'at': 18800, 'emo': '1f4af'}, {'at': 28200, 'emo': '1f633'}, {'at': 32800, 'emo': '1f624'}],
+    wm_over='amino.png',
+    end={'text': '*ONLY TRAINED 2 WEEKS*', 'emo': ['1f62d', '1f480'], 'face': [450, 430, 540], 'still': 'amino/weeks-end.jpg'}))
+CH4 = [('fn1', 27, 0, 6), ('pc4', 46, 6067, 3), ('fn2', 128, 9134, 4), ('fn7', 102, 13201, 9), ('fn8', 19, 22268, 13)]
+plans.append(plan('adam-unbeat', 'amino/unbeat.mp4', 0,
+    [[2200, 6000, 0, 1], [7017, 8717], [9884, 12984], [14601, 16601], [20201, 21701], [23468, 28168], [32068, 34868, 3000]],
+    'sp-runaway-hot.mp3', 53780, 0.04, 1.0, mute_level=0.35,
+    title='Bro is still UNDEFEATED [1f633]', words=chunk_words(CH4, {11594: 'there', 24728: 'in'}),
+    crops=[[0, 6067, 950, 445, 560], [6067, 9134, 890, 445, 560], [9134, 11688, 1000, 470, 600], [11688, 13201, 1050, 470, 600],
+           [13201, 19654, 900, 540, 680], [19654, 40000, 570, 540, 680]],
+    acts=[{'at': 2200, 'text': '*ADAM SALEH WALKS OUT*', 'dur': 1900}, {'at': 6917, 'text': '*THE DAY BEFORE*', 'dur': 1400},
+          {'at': 9884, 'text': '*FIGHT NIGHT*', 'dur': 1400}],
+    pops=[{'at': 2600, 'emo': '1f525'}, {'at': 7600, 'emo': '1f4af'}, {'at': 11300, 'emo': '1f94a'}, {'at': 15300, 'emo': '1f3c6'},
+          {'at': 20500, 'emo': '1f633'}, {'at': 26100, 'emo': '1f440'}],
+    wm_over='amino.png',
+    end={'text': '*STILL UNDEFEATED*', 'emo': ['1f62d', '1f480'], 'face': [590, 420, 540], 'still': 'amino/unbeat-end.jpg'}))
 for q in plans:
     if 'wm_over' in q: q['wm'] = q.pop('wm_over')
 json.dump(plans, open(S + '/ed/src/plans.json', 'w'))

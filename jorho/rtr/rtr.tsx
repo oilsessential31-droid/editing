@@ -10,17 +10,17 @@ const MONT = 'Mont';
 loadFont({family: MONT, url: staticFile('fonts/mont.woff2'), weight: '100 900', style: 'normal'});
 loadFont({family: MONT, url: staticFile('fonts/monti.woff2'), weight: '100 900', style: 'italic'});
 type Box = [number, number, number]; // source cx, cy, width (1920x1080); height follows the pane aspect
-type P = {id: string; src: string; title: string; segs: [number, number, number?][]; words: {text: string; startMs: number}[];
+type P = {id: string; src: string; title: string; segs: [number, number, number?, number?][]; words: {text: string; startMs: number}[];
   crops: [number, number, number, number, number][]; // src t0, t1, cx, cy, w
   acts?: {at: number; text: string; dur?: number}[]; blurs?: [number, number, number, number, number, number][]; pops?: {at: number; emo: string}[]; wm: string;
   end: {text: string; emo?: string[]; face: Box; still: string};
-  music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number}};
+  music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number; muteLevel?: number}};
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - cl(x), 3);
 const TB = 210, VH = 1920 - TB;
 
-const timeline = (segs: [number, number, number?][]) => {
+const timeline = (segs: [number, number, number?, number?][]) => {
   const segOut: number[] = []; let t = 0;
   for (const s of segs) { segOut.push(t); t += s[1] - s[0] + (s[2] ?? 0); }
   const out = (src: number) => { const i = segs.findIndex(([a, b]) => src >= a && src < b); return i < 0 ? -1 : segOut[i] + src - segs[i][0]; };
@@ -92,7 +92,7 @@ const Edit = ({p}: {p: P}) => {
   return <AbsoluteFill style={{background: 'black', overflow: 'hidden'}}>
     <div style={{position: 'absolute', top: TB, width: 1080, height: VH, overflow: 'hidden', transform: `translate(${shake}px, ${shake * 0.6}px)`}}>
       {!ending && p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
-        <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)} style={pane([c[2], c[3], c[4]], 1080, VH, zoom)} />
+        <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)} volume={p.segs[i][3] ? 0 : 1} style={pane([c[2], c[3], c[4]], 1080, VH, zoom)} />
       </Sequence>)}
       {(p.blurs ?? []).filter((q) => src >= q[0] && src < q[1]).map((q, i) => { const b = ending ? p.end.face : [c[2], c[3], c[4]];
         const k = (1080 / b[2]) * (ending ? 1.1 + 0.1 * (1 - cl(ek / 160)) : zoom);
@@ -126,7 +126,8 @@ const Edit = ({p}: {p: P}) => {
     </div>
     <Sequence from={f(p.music.startAt ?? 0)}>
       <Audio src={staticFile(p.music.file)} trimBefore={f(p.music.beat)} volume={(fr) => { const t = (fr / FPS) * 1000 + (p.music.startAt ?? 0); const m = p.music;
-        return (t >= m.dropAt ? m.dropLevel : t >= m.dropAt - 300 ? m.level * 0.4 : m.level * Math.min(1, fr / 12)) * Math.min(1, (tl.total - t) / 300); }} />
+        const mi = tl.segOut.filter((x) => t >= x).length - 1; const muted = !!(p.segs[mi] && p.segs[mi][3]) && t < tl.segOut[mi] + p.segs[mi][1] - p.segs[mi][0];
+        return (t >= m.dropAt ? m.dropLevel : t >= m.dropAt - 300 ? m.level * 0.4 : muted ? (m.muteLevel ?? 0.5) : m.level * Math.min(1, fr / 12)) * Math.min(1, (tl.total - t) / 300); }} />
     </Sequence>
     {acts.map((a, i) => <Sequence key={'k' + i} from={f(a.t)} durationInFrames={Math.max(1, f(Math.min(a.dur - 300, a.text.length * 45 + 150)))}><Audio src={staticFile('sfx/typing.wav')} volume={0.5} /></Sequence>)}
     {pops.map((q, i) => <Sequence key={'s' + i} from={f(q.t)} durationInFrames={10}><Audio src={staticFile('sfx/pop.wav')} volume={0.45} /></Sequence>)}
