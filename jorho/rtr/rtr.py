@@ -19,7 +19,8 @@ def plan(id, src, off, segs, music, hit, level, drop_level, **kw):
     if m['beat'] < 0: m['startAt'] = -m['beat']; m['beat'] = 0
     if mute_level: m['muteLevel'] = mute_level
     print(id, 'T', T, 'drop', drop)
-    return {'id': id, 'src': src, 'segs': segs, 'wm': 'wmb.png', 'music': m, **kw}
+    kw.setdefault('wm', 'wmb.png')
+    return {'id': id, 'src': src, 'segs': segs, 'music': m, **kw}
 
 CL2, KZ = [470, 540, 640], [1040, 540, 660]  # two-shot Clix pane / Kuzma single
 plans = [
@@ -137,12 +138,12 @@ plans.append(plan('adam-spidey-phonk', 'amino/spidey.mp4', 0,
     [[4500, 7550], [1200, 3700], [15650, 16700], [19067, 22067, 0, 1], [24134, 27134, 0, 1], [29601, 31551], [33568, 35468], [37435, 38385, 3000]],
     'sp-raya.mp3', RAYA_HIT, 0.06, 0.6, mute_level=0.22,
     title="He didn't even know who he was fighting [2620]", words=chunk_words(CH5, {33618: 'Huge'}),
-    crops=[[0, 18067, 920, 445, 560], [18067, 23134, 950, 445, 560], [23134, 25500, 960, 470, 600], [25500, 28201, 1000, 470, 600],
+    crops=[[0, 18067, 920, 445, 560], [18067, 23134, 880, 445, 560], [23134, 25500, 720, 470, 600], [25500, 28201, 820, 470, 600],
            [28201, 32268, 900, 540, 680], [32268, 40000, 700, 540, 680]],
     acts=[{'at': 1200, 'text': '*HIS OPPONENT WEARS A MASK*', 'dur': 1900}, {'at': 19067, 'text': '*FIGHT NIGHT*', 'dur': 1500},
           {'at': 33318, 'text': '*ADAM AFTER THE WIN*', 'dur': 1600}],
     pops=[{'at': 5800, 'emo': '1f602'}, {'at': 2400, 'emo': '1f633'}, {'at': 15900, 'emo': '2620'}, {'at': 19500, 'emo': '1f977'},
           {'at': 24800, 'emo': '1f94a'}, {'at': 30000, 'emo': '1f3c6'}, {'at': 34000, 'emo': '1f64f'}],
-    wm_over='amino.png',
+    wm='amino.png',
     end={'text': '*FROM TRASH TALK TO RESPECT*', 'emo': ['1f62d', '1f480'], 'face': [710, 420, 540], 'still': 'amino/spidey-end.jpg'}))
 json.dump(plans, open(S + '/ed/src/plans.json', 'w'))
