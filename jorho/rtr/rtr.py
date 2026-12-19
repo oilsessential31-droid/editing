@@ -51,7 +51,7 @@ plans = [
 import re
 CH = [('fn2', 52, 0, 8), ('pc4', 19, 8067, 9), ('fn2', 25, 17133, 11), ('fn2', 136, 28200, 7), ('fn7', 96, 35267, 11), ('fn7', 130, 46333, 5)]
 FIX = {'belly': 'balaclava', 'sellers': 'Saleh', 'salah': 'Saleh', "larsen's": 'Licence', 'fuck': 'f*ck', 'fucking': 'f*cking'}
-def chunk_words():
+def chunk_words(CH=CH, fix={}):
     out = []
     for n, a, off, ln in CH:
         for x in json.load(open(f'{S}/amino/tx/{n}.json')):
@@ -59,7 +59,8 @@ def chunk_words():
                 t = x['w'].strip(); core = re.sub(r'[^\w\']', '', t).lower()
                 if core in FIX: t = t.lower().replace(core, FIX[core])
                 if t.startswith('-') and out: out[-1]['text'] += t; continue
-                out.append({'text': t, 'startMs': round(off + (x['s'] - a) * 1000)})
+                ms = round(off + (x['s'] - a) * 1000)
+                out.append({'text': fix.get(ms, t), 'startMs': ms})
     return out
 plans.append(plan('adam-mask', 'amino/adam.mp4', 0,
     [[2400, 5450], [9167, 15667], [18683, 20783], [25933, 26833], [28200, 31500], [36967, 38667], [42667, 44767], [48133, 49933, 3000]],
@@ -74,6 +75,20 @@ plans.append(plan('adam-mask', 'amino/adam.mp4', 0,
           {'at': 29000, 'emo': '1f94a'}, {'at': 43300, 'emo': '1f3c6'}, {'at': 48900, 'emo': '1f976'}],
     wm_over='amino.png',
     end={'text': '*STILL WON IN A SKI MASK*', 'emo': ['1f62d', '1f480'], 'face': [690, 430, 540], 'still': 'amino/adam-end.jpg'}))
+
+CH2 = [('pc4', 58, 0, 49), ('fn2', 135, 49067, 5), ('fn7', 102, 54133, 4), ('fn8', 73, 58200, 15)]
+plans.append(plan('adam-mma', 'amino/mma.mp4', 0,
+    [[43400, 45450], [45500, 48100], [1400, 4700], [50067, 53367], [55533, 57533], [59450, 61900], [62100, 63150], [68550, 71800, 3000]],
+    'sp-runaway-hot.mp3', 53780, 0.04, 1.0,
+    title='No way he said this to his face [2620]', words=chunk_words(CH2, {47300: 'in'}),
+    crops=[[0, 7855, 880, 445, 560], [38000, 44388, 820, 445, 560], [44388, 49067, 700, 445, 560], [49067, 54133, 1230, 540, 680],
+           [54133, 58200, 900, 540, 680], [58200, 66954, 1150, 540, 680], [66954, 75000, 1000, 540, 680]],
+    acts=[{'at': 1400, 'text': '*ASKED ABOUT AN AMBULANCE*', 'dur': 1900}, {'at': 50067, 'text': '*FIGHT NIGHT*', 'dur': 1500},
+          {'at': 59450, 'text': '*LICENCE AFTER LOSING*', 'dur': 1800}],
+    pops=[{'at': 44200, 'emo': '2620'}, {'at': 47000, 'emo': '1f94a'}, {'at': 3500, 'emo': '1f480'}, {'at': 51000, 'emo': '1f525'},
+          {'at': 55900, 'emo': '1f3c6'}, {'at': 60000, 'emo': '1f624'}, {'at': 69800, 'emo': '1f440'}],
+    wm_over='amino.png',
+    end={'text': '*MMA REMATCH IN JANUARY*', 'emo': ['1f62d', '1f480'], 'face': [1230, 450, 540], 'still': 'amino/mma-end.jpg'}))
 for q in plans:
     if 'wm_over' in q: q['wm'] = q.pop('wm_over')
 json.dump(plans, open(S + '/ed/src/plans.json', 'w'))
