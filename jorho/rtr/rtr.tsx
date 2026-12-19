@@ -94,8 +94,9 @@ const Edit = ({p}: {p: P}) => {
       {!ending && p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
         <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)} style={pane([c[2], c[3], c[4]], 1080, VH, zoom)} />
       </Sequence>)}
-      {!ending && (p.blurs ?? []).filter((q) => src >= q[0] && src < q[1]).map((q, i) => { const k = (1080 / c[4]) * zoom;
-        return <div key={'b' + i} style={{position: 'absolute', left: 540 - c[2] * k + q[2] * k, top: VH / 2 - c[3] * k + q[3] * k, width: q[4] * k, height: q[5] * k,
+      {(p.blurs ?? []).filter((q) => src >= q[0] && src < q[1]).map((q, i) => { const b = ending ? p.end.face : [c[2], c[3], c[4]];
+        const k = (1080 / b[2]) * (ending ? 1.1 + 0.1 * (1 - cl(ek / 160)) : zoom);
+        return <div key={'b' + i} style={{position: 'absolute', left: 540 - b[0] * k + q[2] * k, top: VH / 2 - b[1] * k + q[3] * k, width: q[4] * k, height: q[5] * k, zIndex: 2,
           backdropFilter: 'blur(22px)', WebkitBackdropFilter: 'blur(22px)', borderRadius: 18}} />; })}
       {ending && <>
         <Img src={staticFile(p.end.still)} style={{...pane(p.end.face, 1080, VH, 1.1 + 0.1 * (1 - cl(ek / 160))), filter: 'contrast(1.12) saturate(1.25)'}} />

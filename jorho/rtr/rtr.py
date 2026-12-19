@@ -82,13 +82,14 @@ plans.append(plan('adam-mma', 'amino/mma.mp4', 0,
     'sp-runaway-hot.mp3', 53780, 0.04, 1.0,
     title='No way he said this to his face [2620]', words=chunk_words(CH2, {47300: 'in'}),
     crops=[[0, 7855, 880, 445, 560], [38000, 44388, 820, 445, 560], [44388, 49067, 700, 445, 560], [49067, 54133, 1230, 540, 680],
-           [54133, 58200, 900, 540, 680], [58200, 66954, 1150, 540, 680], [66954, 75000, 1000, 540, 680]],
+           [54133, 58200, 900, 540, 680], [58200, 66954, 1150, 540, 680], [66954, 75000, 1460, 420, 460]],
+    blurs=[[69300, 75000, 1150, 500, 190, 100], [69300, 75000, 1170, 668, 190, 100], [69300, 75000, 1160, 925, 190, 100]],
     acts=[{'at': 1400, 'text': '*ASKED ABOUT AN AMBULANCE*', 'dur': 1900}, {'at': 50067, 'text': '*FIGHT NIGHT*', 'dur': 1500},
           {'at': 59450, 'text': '*LICENCE AFTER LOSING*', 'dur': 1800}],
     pops=[{'at': 44200, 'emo': '2620'}, {'at': 47000, 'emo': '1f94a'}, {'at': 3500, 'emo': '1f480'}, {'at': 51000, 'emo': '1f525'},
           {'at': 55900, 'emo': '1f3c6'}, {'at': 60000, 'emo': '1f624'}, {'at': 69800, 'emo': '1f440'}],
     wm_over='amino.png',
-    end={'text': '*MMA REMATCH IN JANUARY*', 'emo': ['1f62d', '1f480'], 'face': [1230, 450, 540], 'still': 'amino/mma-end.jpg'}))
+    end={'text': '*MMA REMATCH IN JANUARY*', 'emo': ['1f62d', '1f480'], 'face': [1460, 420, 460], 'still': 'amino/mma-end.jpg'}))
 for q in plans:
     if 'wm_over' in q: q['wm'] = q.pop('wm_over')
 json.dump(plans, open(S + '/ed/src/plans.json', 'w'))
