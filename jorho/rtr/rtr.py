@@ -136,17 +136,18 @@ for src_id in ['adam-mma', 'adam-weeks']:
 
 # Popdarts-style build (v3): talk at a low bed, a freeze before the payoff where the song builds, the Raya chorus (48.0s)
 # drops on the payoff moment and rides through the aftermath into the frozen end. Every seg ends >=250ms after its last word.
-def plan_pd(id, src, segs, k, after, at=None, **kw):
+def plan_pd(id, src, segs, k, after, at=None, song='sp-raya.mp3', hit=None, bed=0.06, fzl=0.08, pre=0.24, dropl=0.55, endl=0.6, mute=0.2, **kw):
+    hit = hit or RAYA_HIT
     out = []; t = 0
     for s_ in segs: out.append(t); t += s_[1] - s_[0] + (s_[2] if len(s_) > 2 else 0)
     drop = out[k] + (at - segs[k][0] if at else 0); fz = out[k - 1] + segs[k - 1][1] - segs[k - 1][0]; endf = out[-1] + segs[-1][1] - segs[-1][0]
-    steps = [[0, 0.06]]
+    steps = [[0, bed]]
     for i, s_ in enumerate(segs[:k]):
-        if len(s_) > 3 and s_[3]: steps += [[out[i], 0.2], [out[i] + s_[1] - s_[0], 0.06]]
-    steps += [[fz, 0.08], [drop - 40, 0.24, 1], [drop, 0.55]] + after(drop, out) + [[endf, 0.6]]
-    print(id, 'T', t, 'drop', drop, 'beat', RAYA_HIT - drop)
-    return {'id': id, 'src': src, 'segs': segs, 'music': {'file': 'music/sp-raya.mp3', 'beat': RAYA_HIT - drop, 'level': 0.06, 'dropAt': drop,
-            'dropLevel': 0.55, 'steps': steps}, 'wm': 'amino.png', **kw}
+        if len(s_) > 3 and s_[3]: steps += [[out[i], mute], [out[i] + s_[1] - s_[0], bed]]
+    steps += [[fz, fzl], [drop - 40, pre, 1], [drop, dropl]] + after(drop, out) + [[endf, endl]]
+    print(id, 'T', t, 'drop', drop, 'beat', hit - drop)
+    return {'id': id, 'src': src, 'segs': segs, 'music': {'file': 'music/' + song, 'beat': hit - drop, 'level': bed, 'dropAt': drop,
+            'dropLevel': dropl, 'steps': steps}, 'wm': 'amino.png', **kw}
 
 CH6 = [('pc4', 46.8, 0, 4.4), ('fn2', 127.0, 4467, 5), ('fn7', 108.8, 9534, 2.1), ('fn8', 25.3, 11701, 6.7)]
 plans.append(plan_pd('adam-unbeat-phonk', 'amino/unbeat2.mp4',
@@ -174,4 +175,32 @@ plans.append(plan_pd('adam-spidey-phonk', 'amino/spidey2.mp4',
     pops=[{'at': 5000, 'emo': '1f602'}, {'at': 2400, 'emo': '1f977'}, {'at': 14800, 'emo': '2620'}, {'at': 23800, 'emo': '1f94a'},
           {'at': 29300, 'emo': '1f3c6'}, {'at': 37000, 'emo': '1f64f'}],
     end={'text': '*FROM TRASH TALK TO RESPECT*', 'emo': ['1f62d', '1f480'], 'face': [710, 420, 540], 'still': 'amino/spidey-end.jpg'}))
+
+# new phonks (Internet Archive / Jamendo, CC BY 3.0 and CC BY-SA 3.0), chorus found from the bass envelope:
+#   MKHLSDRV - This Is Phonk: silence 30.40-30.65, chorus slam 30.68s;  D-Forest - Dr Livesey Phonk: gap 56.7-57.3, chorus 57.33s
+CH8 = [('fn6', 59.4, 0, 9.1), ('fn7', 101.8, 9167, 9.2)]
+plans.append(plan_pd('adam-ring-phonk', 'amino/ring.mp4',
+    [[200, 6200], [7050, 9050], [9767, 10717, 1000], [10717, 13517], [16367, 18217, 2500]], 3,
+    lambda d, o: [[o[4], 0.11]], at=12017, song='pf-thisis-hot.mp3', hit=30680, bed=0.2, fzl=0.25, pre=0.8, dropl=0.55, endl=0.6,
+    title='Bro rolled OUT of the ring mid fight [1f62d]', words=chunk_words(CH8),
+    crops=[[0, 687, 1040, 445, 560], [687, 5700, 860, 475, 600], [5700, 7421, 640, 445, 560], [7421, 9167, 1150, 445, 560], [9167, 16450, 900, 540, 680], [16450, 20000, 640, 540, 680]],
+    acts=[{'at': 200, 'text': '*ROUND 4*', 'dur': 1200}, {'at': 9767, 'text': '*THE DECISION*', 'dur': 1500}],
+    blurs=[[5700, 7421, 360, 0, 560, 250], [5700, 7421, 360, 260, 190, 320]],
+    pops=[{'at': 1500, 'emo': '1f633'}, {'at': 4600, 'emo': '1f480'}, {'at': 7600, 'emo': '1f602'}, {'at': 12100, 'emo': '1f3c6'}, {'at': 16900, 'emo': '1f525'}],
+    end={'text': '*AND STILL WON*', 'emo': ['1f62d', '1f480'], 'face': [600, 470, 540], 'still': 'amino/ring-end.jpg'}))
+
+CH9 = [('fn7', 75.8, 0, 3.9), ('fn1', 103, 3967, 5), ('fn2', 132.9, 9034, 1.9), ('fn6', 122.2, 11001, 4.2), ('fn7', 96.8, 15268, 4.4),
+       ('fn8', 38.1, 19735, 5.9), ('fn8', 74.1, 25702, 1.2)]
+plans.append(plan_pd('adam-debut-phonk', 'amino/debut.mp4',
+    [[150, 3700], [5067, 7067, 0, 1], [9234, 10570], [11201, 15101], [15418, 16168, 1200], [16168, 19468], [19885, 25535], [25852, 26852, 2500]], 5,
+    lambda d, o: [[o[6], 0.11]], at=18018, song='pf-livesey-hot.mp3', hit=57330, bed=0.2, fzl=0.25, pre=0.8, dropl=0.9, endl=0.95, mute=0.45,
+    title='His opponent had NEVER boxed before [1f62d]', words=chunk_words(CH9, {240: "Licence's", 11971: 'Licence'}),
+    crops=[[0, 3967, 1480, 540, 680], [3967, 9034, 880, 445, 560], [9034, 11001, 920, 445, 560], [11001, 15268, 1120, 470, 600],
+           [15268, 16388, 1160, 540, 680], [16388, 19735, 780, 540, 680], [19735, 25702, 1050, 540, 680], [25702, 28000, 1000, 540, 680]],
+    blurs=[[9034, 11001, 900, 640, 280, 110], [13551, 15268, 1080, 0, 560, 200], [13551, 15268, 800, 830, 650, 130],
+           [16388, 19735, 1030, 360, 140, 420], [16388, 19735, 380, 795, 760, 60], [16388, 19735, 380, 920, 760, 65]],
+    acts=[{'at': 5067, 'text': '*HIS FIRST EVER WALKOUT*', 'dur': 1900}, {'at': 15418, 'text': '*THE DECISION*', 'dur': 1500}],
+    pops=[{'at': 1800, 'emo': '1f633'}, {'at': 9800, 'emo': '1f94a'}, {'at': 13300, 'emo': '1f440'}, {'at': 18100, 'emo': '1f3c6'},
+          {'at': 22400, 'emo': '1f64f'}, {'at': 26200, 'emo': '1f624'}],
+    end={'text': '*NOW HE WANTS THE REMATCH*', 'emo': ['1f62d', '1f480'], 'face': [880, 430, 540], 'still': 'amino/debut-end.jpg'}))
 json.dump(plans, open(S + '/ed/src/plans.json', 'w'))
