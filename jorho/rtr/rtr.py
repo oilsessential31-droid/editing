@@ -176,12 +176,12 @@ plans.append(plan_pd('adam-spidey-phonk', 'amino/spidey2.mp4',
           {'at': 29300, 'emo': '1f3c6'}, {'at': 37000, 'emo': '1f64f'}],
     end={'text': '*FROM TRASH TALK TO RESPECT*', 'emo': ['1f62d', '1f480'], 'face': [710, 420, 540], 'still': 'amino/spidey-end.jpg'}))
 
-# new phonks (Internet Archive / Jamendo, CC BY 3.0 and CC BY-SA 3.0), chorus found from the bass envelope:
+# (user preferred Raya; ring/debut now use the Raya chorus at 48s) old notes: new phonks (Internet Archive / Jamendo, CC BY 3.0 and CC BY-SA 3.0), chorus found from the bass envelope:
 #   MKHLSDRV - This Is Phonk: silence 30.40-30.65, chorus slam 30.68s;  D-Forest - Dr Livesey Phonk: gap 56.7-57.3, chorus 57.33s
 CH8 = [('fn6', 59.4, 0, 9.1), ('fn7', 101.8, 9167, 9.2)]
 plans.append(plan_pd('adam-ring-phonk', 'amino/ring.mp4',
     [[200, 6200], [7050, 9050], [9767, 10717, 1000], [10717, 13517], [16367, 18217, 2500]], 3,
-    lambda d, o: [[o[4], 0.11]], at=12017, song='pf-thisis-hot.mp3', hit=30680, bed=0.2, fzl=0.25, pre=0.8, dropl=0.55, endl=0.6,
+    lambda d, o: [[o[4], 0.11]], at=12017,
     title='Bro rolled OUT of the ring mid fight [1f62d]', words=chunk_words(CH8),
     crops=[[0, 687, 1040, 445, 560], [687, 5700, 860, 475, 600], [5700, 7421, 640, 445, 560], [7421, 9167, 1150, 445, 560], [9167, 16450, 900, 540, 680], [16450, 20000, 640, 540, 680]],
     acts=[{'at': 200, 'text': '*ROUND 4*', 'dur': 1200}, {'at': 9767, 'text': '*THE DECISION*', 'dur': 1500}],
@@ -193,7 +193,7 @@ CH9 = [('fn7', 75.8, 0, 3.9), ('fn1', 103, 3967, 5), ('fn2', 132.9, 9034, 1.9), 
        ('fn8', 38.1, 19735, 5.9), ('fn8', 74.1, 25702, 1.2)]
 plans.append(plan_pd('adam-debut-phonk', 'amino/debut.mp4',
     [[150, 3700], [5067, 7067, 0, 1], [9234, 10570], [11201, 15101], [15418, 16168, 1200], [16168, 19468], [19885, 25535], [25852, 26852, 2500]], 5,
-    lambda d, o: [[o[6], 0.11]], at=18018, song='pf-livesey-hot.mp3', hit=57330, bed=0.2, fzl=0.25, pre=0.8, dropl=0.9, endl=0.95, mute=0.45,
+    lambda d, o: [[o[6], 0.11]], at=18018,
     title='His opponent had NEVER boxed before [1f62d]', words=chunk_words(CH9, {240: "Licence's", 11971: 'Licence'}),
     crops=[[0, 3967, 1480, 540, 680], [3967, 9034, 880, 445, 560], [9034, 11001, 920, 445, 560], [11001, 15268, 1120, 470, 600],
            [15268, 16388, 1160, 540, 680], [16388, 19735, 780, 540, 680], [19735, 25702, 1050, 540, 680], [25702, 28000, 1000, 540, 680]],
