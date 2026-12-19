@@ -127,23 +127,51 @@ for q in plans:
 # phonk versions (Raya slowed), drop on the chorus at 48.0s
 RAYA_HIT = 48000
 import copy
-for src_id in ['adam-mma', 'adam-weeks', 'adam-unbeat']:
+for src_id in ['adam-mma', 'adam-weeks']:
     q = copy.deepcopy(next(x for x in plans if x['id'] == src_id)); q['id'] = src_id + '-phonk'
     m = q['music']; drop = m['dropAt']
     q['music'] = {'file': 'music/sp-raya.mp3', 'beat': RAYA_HIT - drop, 'level': 0.06, 'dropAt': drop, 'dropLevel': 0.6, 'muteLevel': 0.22}
     plans.append(q)
 
-CH5 = [('pc4', 19, 0, 18), ('fn1', 103, 18067, 5), ('fn5', 55, 23134, 5), ('fn7', 102, 28201, 4), ('fn7', 128, 32268, 4), ('fn8', 11, 36335, 3)]
-plans.append(plan('adam-spidey-phonk', 'amino/spidey.mp4', 0,
-    [[4500, 7550], [1200, 3700], [15650, 16700], [19067, 22067, 0, 1], [24134, 27134, 0, 1], [29601, 31551], [33568, 35468], [37435, 38385, 3000]],
-    'sp-raya.mp3', RAYA_HIT, 0.06, 0.6, mute_level=0.22,
-    title="He didn't even know who he was fighting [2620]", words=chunk_words(CH5, {33618: 'Huge'}),
-    crops=[[0, 18067, 920, 445, 560], [18067, 23134, 880, 445, 560], [23134, 25500, 720, 470, 600], [25500, 28201, 820, 470, 600],
-           [28201, 32268, 900, 540, 680], [32268, 40000, 700, 540, 680]],
-    acts=[{'at': 1200, 'text': '*HIS OPPONENT WEARS A MASK*', 'dur': 1900}, {'at': 19067, 'text': '*FIGHT NIGHT*', 'dur': 1500},
-          {'at': 33318, 'text': '*ADAM AFTER THE WIN*', 'dur': 1600}],
-    pops=[{'at': 5800, 'emo': '1f602'}, {'at': 2400, 'emo': '1f633'}, {'at': 15900, 'emo': '2620'}, {'at': 19500, 'emo': '1f977'},
-          {'at': 24800, 'emo': '1f94a'}, {'at': 30000, 'emo': '1f3c6'}, {'at': 34000, 'emo': '1f64f'}],
-    wm='amino.png',
+
+# Popdarts-style build (v3): talk at a low bed, a freeze before the payoff where the song builds, the Raya chorus (48.0s)
+# drops on the payoff moment and rides through the aftermath into the frozen end. Every seg ends >=250ms after its last word.
+def plan_pd(id, src, segs, k, after, at=None, **kw):
+    out = []; t = 0
+    for s_ in segs: out.append(t); t += s_[1] - s_[0] + (s_[2] if len(s_) > 2 else 0)
+    drop = out[k] + (at - segs[k][0] if at else 0); fz = out[k - 1] + segs[k - 1][1] - segs[k - 1][0]; endf = out[-1] + segs[-1][1] - segs[-1][0]
+    steps = [[0, 0.06]]
+    for i, s_ in enumerate(segs[:k]):
+        if len(s_) > 3 and s_[3]: steps += [[out[i], 0.2], [out[i] + s_[1] - s_[0], 0.06]]
+    steps += [[fz, 0.08], [drop - 40, 0.24, 1], [drop, 0.55]] + after(drop, out) + [[endf, 0.6]]
+    print(id, 'T', t, 'drop', drop, 'beat', RAYA_HIT - drop)
+    return {'id': id, 'src': src, 'segs': segs, 'music': {'file': 'music/sp-raya.mp3', 'beat': RAYA_HIT - drop, 'level': 0.06, 'dropAt': drop,
+            'dropLevel': 0.55, 'steps': steps}, 'wm': 'amino.png', **kw}
+
+CH6 = [('pc4', 46.8, 0, 4.4), ('fn2', 127.0, 4467, 5), ('fn7', 108.8, 9534, 2.1), ('fn8', 25.3, 11701, 6.7)]
+plans.append(plan_pd('adam-unbeat-phonk', 'amino/unbeat2.mp4',
+    [[170, 2280], [2470, 4200], [4617, 9440], [9734, 11620], [11851, 15001, 1000], [15221, 18001, 2500]], 5,
+    lambda d, o: [],
+    title='Bro is still UNDEFEATED [1f633]', words=chunk_words(CH6, {7927: 'there'}),
+    crops=[[0, 4467, 910, 445, 560], [4467, 8021, 1050, 445, 560], [8021, 9534, 1100, 445, 560], [9534, 11701, 640, 540, 680], [11701, 20000, 600, 540, 680]],
+    acts=[{'at': 2470, 'text': '*THE DAY BEFORE*', 'dur': 1500}, {'at': 4617, 'text': '*FIGHT NIGHT*', 'dur': 1500},
+          {'at': 14800, 'text': "*AND HE'S STILL...*", 'dur': 1400}],
+    pops=[{'at': 1200, 'emo': '1f4af'}, {'at': 3400, 'emo': '1f440'}, {'at': 7000, 'emo': '1f94a'}, {'at': 10400, 'emo': '1f3c6'},
+          {'at': 13600, 'emo': '1f631'}, {'at': 15400, 'emo': '1f525'}],
+    end={'text': '*STILL UNDEFEATED*', 'emo': ['1f62d', '1f480'], 'face': [430, 420, 540], 'still': 'amino/unbeat-end.jpg'}))
+
+CH7 = [('pc4', 20.0, 0, 16.6), ('fn1', 103, 16667, 5), ('fn5', 55, 21734, 5), ('fn7', 97.5, 26801, 8.7), ('fn7', 128.9, 35568, 2.7), ('fn8', 11.9, 38335, 1.7)]
+plans.append(plan_pd('adam-spidey-phonk', 'amino/spidey2.mp4',
+    [[3450, 6980], [150, 3150], [10850, 16250], [17300, 19000, 0, 1], [23250, 25750, 0, 1], [26901, 28051, 1200], [28051, 31701],
+     [35718, 38218], [38535, 39835, 2300]], 6,
+    lambda d, o: [[o[7], 0.11]], at=28851,
+    title="He didn't even know who he was fighting [2620]", words=chunk_words(CH7),
+    crops=[[0, 16667, 920, 445, 560], [16667, 21734, 880, 445, 560], [21734, 26801, 860, 470, 600], [26801, 27221, 1300, 540, 680],
+           [27221, 31188, 780, 540, 680], [31188, 35568, 900, 540, 680], [35568, 42000, 700, 540, 680]],
+    blurs=[[27221, 31188, 1030, 360, 140, 420], [27221, 31188, 380, 795, 760, 60], [27221, 31188, 380, 920, 760, 65]],
+    acts=[{'at': 150, 'text': '*THE DAY BEFORE*', 'dur': 1500}, {'at': 17300, 'text': '*FIGHT NIGHT*', 'dur': 1500},
+          {'at': 27850, 'text': '*WHO WON?*', 'dur': 1400}, {'at': 35718, 'text': '*ADAM AFTER THE WIN*', 'dur': 1600}],
+    pops=[{'at': 5000, 'emo': '1f602'}, {'at': 2400, 'emo': '1f977'}, {'at': 14800, 'emo': '2620'}, {'at': 23800, 'emo': '1f94a'},
+          {'at': 29300, 'emo': '1f3c6'}, {'at': 37000, 'emo': '1f64f'}],
     end={'text': '*FROM TRASH TALK TO RESPECT*', 'emo': ['1f62d', '1f480'], 'face': [710, 420, 540], 'still': 'amino/spidey-end.jpg'}))
 json.dump(plans, open(S + '/ed/src/plans.json', 'w'))

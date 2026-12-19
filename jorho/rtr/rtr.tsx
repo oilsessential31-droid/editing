@@ -1,7 +1,7 @@
 // podcast vertical edit (jynx format without the game split): white title bar, one speaker pane, word captions,
 // typed *action* lines with a keyboard sound, emoji pops, the show watermark, and a frozen end slam on the music peak
 import React from 'react';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 import plans from './plans.json';
 
@@ -14,7 +14,7 @@ type P = {id: string; src: string; title: string; segs: [number, number, number?
   crops: [number, number, number, number, number][]; // src t0, t1, cx, cy, w
   acts?: {at: number; text: string; dur?: number}[]; blurs?: [number, number, number, number, number, number][]; pops?: {at: number; emo: string}[]; wm: string;
   end: {text: string; emo?: string[]; face: Box; still: string};
-  music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number; muteLevel?: number}};
+  music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number; muteLevel?: number; steps?: [number, number, number?][]}};
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => 1 - Math.pow(1 - cl(x), 3);
@@ -77,7 +77,8 @@ const Edit = ({p}: {p: P}) => {
   const src = sa + Math.min(o - tl.segOut[si], sb - sa - 1);
   const c = p.crops.find((q) => src >= q[0] && src < q[1]) ?? p.crops[0];
   const shot = Math.max(c[0], sa);
-  const zoom = 1 + 0.05 * cl((src - shot) / 5000);
+  const hold = padK >= 0 && !ending; // mid-video freeze (build before the drop)
+  const zoom = (1 + 0.05 * cl((src - shot) / 5000)) * (hold ? 1 + 0.12 * ease(padK / 900) : 1);
   const ws = p.segs.flatMap(([a, b, , mu], i) => p.words.filter((w) => !mu && w.text && w.startMs >= a && w.startMs < b)
     .map((w) => ({text: w.text.replace(/[.,!?]+$/g, '').toUpperCase(), at: tl.segOut[i] + w.startMs - a})));
   const ph = phrases(ws);
@@ -94,6 +95,7 @@ const Edit = ({p}: {p: P}) => {
       {!ending && p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
         <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)} volume={p.segs[i][3] ? 0 : 1} style={pane([c[2], c[3], c[4]], 1080, VH, zoom)} />
       </Sequence>)}
+      {hold && <Freeze frame={0}><OffthreadVideo src={staticFile(p.src)} trimBefore={f(sb) - 1} muted style={{...pane([c[2], c[3], c[4]], 1080, VH, zoom), filter: 'contrast(1.12) saturate(0.6) brightness(0.85)'}} /></Freeze>}
       {(p.blurs ?? []).filter((q) => src >= q[0] && src < q[1]).map((q, i) => { const b = ending ? p.end.face : [c[2], c[3], c[4]];
         const k = (1080 / b[2]) * (ending ? 1.1 + 0.1 * (1 - cl(ek / 160)) : zoom);
         return <div key={'b' + i} style={{position: 'absolute', left: 540 - b[0] * k + q[2] * k, top: VH / 2 - b[1] * k + q[3] * k, width: q[4] * k, height: q[5] * k, zIndex: 2,
@@ -105,6 +107,7 @@ const Edit = ({p}: {p: P}) => {
       </>}
     </div>
     <Img src={staticFile(p.wm)} style={{position: 'absolute', left: 1080 - 330, top: TB + 28, width: 300, opacity: 0.92, filter: 'drop-shadow(0 1px 3px rgba(255,255,255,0.6))'}} />
+    {p.music.steps && o >= p.music.dropAt && o < p.music.dropAt + 200 && <AbsoluteFill style={{background: 'white', opacity: 0.75 * (1 - (o - p.music.dropAt) / 200)}} />}
     {pi >= 0 && <Caption ph={ph[pi]} i={pi} o={o} top={capTop} />}
     {act && (() => { const k = o - act.t; const n = Math.min(act.text.length, Math.floor(k / 45) + 1);
       return <div style={{position: 'absolute', top: capTop - 120, width: 1080, textAlign: 'center', opacity: cl((act.t + act.dur - o) / 150)}}>
@@ -127,6 +130,9 @@ const Edit = ({p}: {p: P}) => {
     <Sequence from={f(p.music.startAt ?? 0)}>
       <Audio src={staticFile(p.music.file)} trimBefore={f(p.music.beat)} volume={(fr) => { const t = (fr / FPS) * 1000 + (p.music.startAt ?? 0); const m = p.music;
         const mi = tl.segOut.filter((x) => t >= x).length - 1; const muted = !!(p.segs[mi] && p.segs[mi][3]) && t < tl.segOut[mi] + p.segs[mi][1] - p.segs[mi][0];
+        if (m.steps) { let v = m.steps[0][1];
+          m.steps.forEach(([at, lv, ramp], k) => { if (t >= at) v = lv; else if (ramp && k > 0 && t >= m.steps![k - 1][0]) { const [a0, l0] = m.steps![k - 1]; v = l0 + (lv - l0) * (t - a0) / (at - a0); } });
+          return v * Math.min(1, fr / 12) * Math.min(1, (tl.total - t) / 300); }
         return (t >= m.dropAt ? m.dropLevel : t >= m.dropAt - 300 ? m.level * 0.4 : muted ? (m.muteLevel ?? 0.5) : m.level * Math.min(1, fr / 12)) * Math.min(1, (tl.total - t) / 300); }} />
     </Sequence>
     {acts.map((a, i) => <Sequence key={'k' + i} from={f(a.t)} durationInFrames={Math.max(1, f(Math.min(a.dur - 300, a.text.length * 45 + 150)))}><Audio src={staticFile('sfx/typing.wav')} volume={0.5} /></Sequence>)}
