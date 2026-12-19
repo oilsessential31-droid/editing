@@ -78,7 +78,7 @@ const Edit = ({p}: {p: P}) => {
   const c = p.crops.find((q) => src >= q[0] && src < q[1]) ?? p.crops[0];
   const shot = Math.max(c[0], sa);
   const zoom = 1 + 0.05 * cl((src - shot) / 5000);
-  const ws = p.segs.flatMap(([a, b], i) => p.words.filter((w) => w.text && w.startMs >= a && w.startMs < b)
+  const ws = p.segs.flatMap(([a, b, , mu], i) => p.words.filter((w) => !mu && w.text && w.startMs >= a && w.startMs < b)
     .map((w) => ({text: w.text.replace(/[.,!?]+$/g, '').toUpperCase(), at: tl.segOut[i] + w.startMs - a})));
   const ph = phrases(ws);
   const segOf = (t: number) => tl.segOut.filter((s) => t >= s).length - 1;
