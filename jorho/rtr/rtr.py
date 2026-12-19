@@ -122,4 +122,12 @@ plans.append(plan('adam-unbeat', 'amino/unbeat.mp4', 0,
     end={'text': '*STILL UNDEFEATED*', 'emo': ['1f62d', '1f480'], 'face': [430, 420, 540], 'still': 'amino/unbeat-end.jpg'}))
 for q in plans:
     if 'wm_over' in q: q['wm'] = q.pop('wm_over')
+
+# phonk versions (Raya slowed), drop on its 78.18s hit
+import copy
+for src_id in ['adam-mma', 'adam-weeks', 'adam-unbeat']:
+    q = copy.deepcopy(next(x for x in plans if x['id'] == src_id)); q['id'] = src_id + '-phonk'
+    m = q['music']; drop = m['dropAt']
+    q['music'] = {'file': 'music/sp-raya.mp3', 'beat': 78180 - drop, 'level': 0.06, 'dropAt': drop, 'dropLevel': 0.6, 'muteLevel': 0.22}
+    plans.append(q)
 json.dump(plans, open(S + '/ed/src/plans.json', 'w'))
