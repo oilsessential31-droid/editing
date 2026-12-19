@@ -12,7 +12,7 @@ loadFont({family: MONT, url: staticFile('fonts/monti.woff2'), weight: '100 900',
 type Box = [number, number, number]; // source cx, cy, width (1920x1080); height follows the pane aspect
 type P = {id: string; src: string; title: string; segs: [number, number, number?][]; words: {text: string; startMs: number}[];
   crops: [number, number, number, number, number][]; // src t0, t1, cx, cy, w
-  acts?: {at: number; text: string; dur?: number}[]; pops?: {at: number; emo: string}[]; wm: string;
+  acts?: {at: number; text: string; dur?: number}[]; blurs?: [number, number, number, number, number, number][]; pops?: {at: number; emo: string}[]; wm: string;
   end: {text: string; emo?: string[]; face: Box; still: string};
   music: {file: string; beat: number; level: number; dropAt: number; dropLevel: number; startAt?: number}};
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
@@ -94,6 +94,9 @@ const Edit = ({p}: {p: P}) => {
       {!ending && p.segs.map(([a, b], i) => <Sequence key={i} from={f(tl.segOut[i])} durationInFrames={f(b - a)}>
         <OffthreadVideo src={staticFile(p.src)} trimBefore={f(a)} style={pane([c[2], c[3], c[4]], 1080, VH, zoom)} />
       </Sequence>)}
+      {!ending && (p.blurs ?? []).filter((q) => src >= q[0] && src < q[1]).map((q, i) => { const k = (1080 / c[4]) * zoom;
+        return <div key={'b' + i} style={{position: 'absolute', left: 540 - c[2] * k + q[2] * k, top: VH / 2 - c[3] * k + q[3] * k, width: q[4] * k, height: q[5] * k,
+          backdropFilter: 'blur(22px)', WebkitBackdropFilter: 'blur(22px)', borderRadius: 18}} />; })}
       {ending && <>
         <Img src={staticFile(p.end.still)} style={{...pane(p.end.face, 1080, VH, 1.1 + 0.1 * (1 - cl(ek / 160))), filter: 'contrast(1.12) saturate(1.25)'}} />
         <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%)'}} />
