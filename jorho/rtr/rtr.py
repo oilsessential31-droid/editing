@@ -100,7 +100,7 @@ plans.append(plan('adam-weeks', 'amino/weeks.mp4', 0,
     title='He said this AFTER losing [2620]', words=chunk_words(CH3, {17841: 'cake'}),
     crops=[[0, 6067, 880, 445, 560], [6067, 11134, 1150, 470, 600], [11134, 15201, 900, 540, 680], [15201, 21268, 560, 540, 680],
            [21268, 27000, 470, 540, 680], [27000, 40000, 880, 540, 680]],
-    blurs=[[8400, 9600, 1250, 690, 280, 130], [9600, 10467, 630, 820, 540, 170]],
+    blurs=[[8300, 10467, 820, 680, 760, 150], [9600, 10467, 630, 820, 540, 170]],
     acts=[{'at': 1800, 'text': '*THE DAY BEFORE*', 'dur': 1500}, {'at': 7067, 'text': '*FIGHT NIGHT*', 'dur': 1500},
           {'at': 17001, 'text': '*ADAM AFTER THE WIN*', 'dur': 1700}],
     pops=[{'at': 23600, 'emo': '1f440'}, {'at': 2300, 'emo': '1f480'}, {'at': 8000, 'emo': '1f94a'}, {'at': 13400, 'emo': '1f3c6'},
@@ -119,7 +119,7 @@ plans.append(plan('adam-unbeat', 'amino/unbeat.mp4', 0,
     pops=[{'at': 2600, 'emo': '1f525'}, {'at': 7600, 'emo': '1f4af'}, {'at': 11300, 'emo': '1f94a'}, {'at': 15300, 'emo': '1f3c6'},
           {'at': 20500, 'emo': '1f633'}, {'at': 26100, 'emo': '1f440'}],
     wm_over='amino.png',
-    end={'text': '*STILL UNDEFEATED*', 'emo': ['1f62d', '1f480'], 'face': [560, 430, 540], 'still': 'amino/unbeat-end.jpg'}))
+    end={'text': '*STILL UNDEFEATED*', 'emo': ['1f62d', '1f480'], 'face': [430, 420, 540], 'still': 'amino/unbeat-end.jpg'}))
 for q in plans:
     if 'wm_over' in q: q['wm'] = q.pop('wm_over')
 json.dump(plans, open(S + '/ed/src/plans.json', 'w'))
